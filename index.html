@@ -1216,6 +1216,8 @@ li<!DOCTYPE html>
 #nova-launcher:focus-visible,#nova-toolbar a:focus-visible,#nova-toolbar button:focus-visible{outline:3px solid #d2b36a;outline-offset:3px}
 @media(max-width:600px){#nova-launcher{right:14px;bottom:max(14px,env(safe-area-inset-bottom));padding:4px 12px 4px 4px}#nova-launcher img{width:50px;height:50px}#nova-window{right:10px;left:10px;width:auto;max-width:none;bottom:84px;height:min(700px,calc(100dvh - 100px));border-radius:18px}#nova-toolbar small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#nova-launcher{transition:none}}
+#nova-window[data-expanded="true"]{width:min(960px,calc(100vw - 48px));height:min(850px,calc(100dvh - 48px));bottom:24px;right:24px}
+@media(max-width:600px){#nova-window[data-expanded="true"]{width:auto;max-width:none;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));height:calc(100dvh - 24px)}}
 </style>
 <button id="nova-launcher" type="button" aria-expanded="false" aria-controls="nova-window" aria-label="Abrir el asistente NOVA 365">
  <img src="piloto-ai/nova-avatar.svg" alt="" width="60" height="60">
@@ -1225,13 +1227,15 @@ li<!DOCTYPE html>
  <div id="nova-toolbar">
   <img src="piloto-ai/nova-avatar.svg" alt="" width="48" height="48">
   <div><strong id="nova-widget-title">NOVA 365</strong><small>Asistente de Emprende UAEMéx 365</small></div>
-  <a href="piloto-ai/" target="_blank" rel="noopener noreferrer" aria-label="Abrir chat en una pestaña nueva" title="Ampliar chat">↗</a>
+  <button id="nova-expand" type="button" aria-pressed="false" aria-label="Ampliar chat" title="Ampliar chat">↗</button>
   <button id="nova-close" type="button" aria-label="Cerrar chat" title="Cerrar">×</button>
  </div>
- <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=38" referrerpolicy="same-origin"></iframe>
+ <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=38.1" referrerpolicy="same-origin"></iframe>
 </section>
 <script>
-(()=>{const trigger=document.getElementById("nova-launcher"),panel=document.getElementById("nova-window"),frame=document.getElementById("nova-frame"),close=document.getElementById("nova-close");
+(()=>{const trigger=document.getElementById("nova-launcher"),panel=document.getElementById("nova-window"),frame=document.getElementById("nova-frame"),close=document.getElementById("nova-close"),expand=document.getElementById("nova-expand");
+function resize(expanded){panel.dataset.expanded=String(expanded);expand.setAttribute("aria-pressed",String(expanded));const title=expanded?"Reducir chat":"Ampliar chat";expand.setAttribute("aria-label",title);expand.title=title;expand.textContent=expanded?"↙":"↗"}
+expand.addEventListener("click",()=>resize(panel.dataset.expanded!=="true"));
 function toggle(open){panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));trigger.setAttribute("aria-label",open?"Cerrar el asistente NOVA 365":"Abrir el asistente NOVA 365");if(open){if(!frame.hasAttribute("src"))frame.src=frame.dataset.src;close.focus()}else trigger.focus()}
 trigger.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
 })();
