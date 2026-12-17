@@ -164,8 +164,12 @@
     return followUp && /^(?:¿?y )?¿?(?:(?:los|las|el) )?(?:alumnos|estudiantes|responsables|asesores|alumnado|entregas|actividades)(?: tambien)?[?.! ]*$/.test(text);
   }
 
+  function normalize(question) {
+    return question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bmoddle\b/g, 'moodle');
+  }
+
   function consulta(question, detail, previous = '') {
-    const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bmoddle\b/g, 'moodle');
+    const text = normalize(question);
     if (/\b20(?!27)\d\d/.test(text)) return;
     if (question === academy?.pregunta) return academyAnswer(detail);
     if (phases.some(item => item.pregunta === question)) return;
@@ -234,15 +238,34 @@
     return {answer: lines.join('\n'), sources};
   }
 
+  // Solo al fallar la consulta, ofrece la ficha de una fase inequívoca.
+  // No asignes las reglas generales de la ruta a bachillerato ni a otros años.
+  const phaseNames = {
+    inspiration: /\b(inspiration|dias? de inspiracion)\b/,
+    hackathon: /\b(hackath?on|desafio interdisciplinario)\b/,
+    academy: /\b(academy|moodle)\b/,
+    bootcamp: /\b(boot ?camp|demo day)\b/,
+    alineacion: /\balineacion\b/,
+    pasarela: /\b(pasarela|encuentro con aliados)\b/
+  };
   function ficha(question) {
-    const phase = phases.find(item => item.pregunta === question);
+    const text = normalize(question);
+    if (/\b(20(?!27)\d\d|stem|prepas?|preparatorias?|bachillerato|medi[oa] superior)\b/.test(text)) return;
+    const matches = phases.filter(item => phaseNames[item.id]?.test(text));
+    const phase = phases.find(item => item.pregunta === question) || (matches.length === 1 && matches[0]);
     if (!phase) return;
     const lines = [
       '### ' + phase.mes + ' · ' + phaseName(phase),
       phase.preparacion, ...phase.tareas.map(task => '- ' + task),
       phase.equipo, '**Evidencias**. ' + phase.evidencia, phase.siguiente
     ];
-    return {answer: lines.join('\n'), sources: [source(1, 'Manual de ' + phase.nombre, phase.id, 2)]};
+    const manual = source(1, 'Manual de ' + phase.nombre, phase.id, 2);
+    // En el mapa, el visor abre la cita en la página indicada. Fuera del
+    // mapa, el chat independiente ofrece directamente el PDF.
+    if (!embedded && window.archivosUE?.[phase.id]) {
+      manual.url = new URL('../' + window.archivosUE[phase.id] + '#page=2', library).href;
+    }
+    return {answer: lines.join('\n'), sources: [manual]};
   }
   window.NovaRuta = {consulta, ficha};
 

@@ -872,33 +872,9 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') cerrarEsquemaEvento();
 });
 
-// accion abrir y cerrar PDf
-function abrirPDF(rutaPDF) {
-    const pdfModal = document.getElementById('pdfModal');
-    document.getElementById('pdfViewer').src = rutaPDF;
-    document.getElementById('pdfMobileLink').href = rutaPDF;
-    pdfModal.style.display = 'flex';
-    pdfModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-}
-
-function cerrarPDF() {
-    const pdfModal = document.getElementById('pdfModal');
-    pdfModal.style.display = 'none';
-    pdfModal.setAttribute('aria-hidden', 'true');
-    document.getElementById('pdfViewer').src = '';
-    document.getElementById('pdfMobileLink').href = '#';
-    document.body.classList.remove('modal-open');
-}
-
-document.getElementById('pdfModal')?.addEventListener('click', event => {
-  if (event.target.id === 'pdfModal') cerrarPDF();
-});
-
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   if (sidebar.classList.contains('open')) setMobileMenu(false);
-  if (document.getElementById('pdfModal')?.style.display === 'flex') cerrarPDF();
 });
 
 const inspirationVideo = document.querySelector('[data-inspiration-video]');
@@ -940,23 +916,3 @@ eventAnnouncementLink?.addEventListener('click', () => {
   hideEventAnnouncement();
   goTo('eventos');
 });
-
-// accion abrir y cerrar video
-function abrirVideo(url) {
-  const modal = document.getElementById("videoModal");
-  const video = document.getElementById("videoPlayer");
-
-  video.src = url;
-  modal.style.display = "block";
-  video.load();
-  video.play();
-}
-
-function cerrarVideo() {
-  const modal = document.getElementById("videoModal");
-  const video = document.getElementById("videoPlayer");
-
-  video.pause();
-  video.src = "";
-  modal.style.display = "none";
-}

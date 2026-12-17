@@ -1,0 +1,93 @@
+/* El diálogo nativo conserva la ruta debajo e impide interactuar con el fondo. */
+html:has(#ue-visor[open]) {overflow:hidden}
+#ue-visor {
+  position:fixed;inset:0;margin:auto;padding:0;
+  width:min(1120px,94vw);max-width:100vw;
+  height:93vh;height:93dvh;max-height:100dvh;
+  border:var(--borde);border-radius:20px;overflow:hidden;
+  color:var(--tinta);background:var(--fondo);box-shadow:0 24px 80px #001d1a50;
+}
+#ue-visor[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#ue-visor::backdrop {background:rgb(3 24 21 / .66);backdrop-filter:blur(4px)}
+.uv-cabecera,.uv-barra,.uv-grupo,#ue-visor :is(a,button) {display:flex;align-items:center}
+.uv-cabecera,.uv-barra {padding:.85rem 1.25rem;gap:1rem;border-bottom:var(--borde)}
+.uv-cabecera {justify-content:space-between}
+#ue-titulo-archivo {font-size:1.2rem;line-height:1.23;letter-spacing:-.02em;margin:.24rem 0 0}
+#ue-visor :is(a,button,select) {
+  justify-content:center;gap:.42rem;min-height:38px;min-width:38px;
+  border-radius:10px;font-weight:750;font-size:.88rem;white-space:nowrap;
+}
+#ue-visor :is(a,button):hover {background:var(--tenue);text-decoration:none}
+#ue-visor button:disabled {opacity:.38;cursor:default}
+#ue-visor #ue-cerrar-visor {background:#17573f;color:white;padding:.5rem .9rem;flex-shrink:0}
+#ue-visor #ue-cerrar-visor:hover {background:#0b4231}
+#ue-visor #ue-cerrar-visor:focus-visible {outline-color:#e5ac42}
+.uv-barra {font-size:.86rem;padding:.38rem 1.1rem;flex-wrap:wrap;gap:.2rem 1rem}
+.uv-grupo {gap:.25rem}
+.uv-grupo label {margin-right:.18rem}
+#ue-pagina {border:var(--borde);padding:0 .3rem;color:var(--tinta);background:var(--fondo);cursor:pointer}
+#ue-de-paginas {min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
+#ue-visor #ue-ampliacion {gap:0;border-left:var(--borde);padding-left:1rem}
+#ue-visor #ue-ampliacion button {font-size:1.25rem}
+#ue-visor #ue-ampliacion #ue-ajustar {font-size:.84rem;min-width:3.7rem}
+.uv-archivos {margin-left:auto;gap:.25rem}
+.uv-archivos a {padding:0 .65rem}
+.uv-contenido {position:relative;overflow:hidden;background:var(--tenue)}
+#ue-lectura,#ue-video {display:block;width:100%;height:100%}
+#ue-lectura {padding:16px;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+#ue-lectura:focus-visible {outline-offset:-4px}
+#ue-video {object-fit:contain;background:#0c1715}
+#ue-aviso-visor:not(:empty) {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:.8rem 1rem;width:max-content;max-width:90%;border-radius:12px;
+  color:var(--tinta);background:var(--fondo);box-shadow:var(--sombra);
+  font-size:.92rem;text-align:center;pointer-events:none;
+}
+.uv-hoja {position:relative;margin:0 auto;box-shadow:0 2px 12px #102d2626;background:white}
+.uv-hoja canvas {display:block;width:100%;height:100%}
+/* Capa de texto seleccionable. Adaptada de pdfjs-dist/web/pdf_viewer.css (Apache-2.0). */
+.uv-texto {
+  position:absolute;inset:0;overflow:clip;line-height:1;
+  text-size-adjust:none;-webkit-text-size-adjust:none;forced-color-adjust:none;
+  --min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+}
+.uv-texto :is(span,br) {
+  position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0;
+  user-select:text;-webkit-user-select:text;
+}
+.uv-texto span:not(.markedContent) {
+  font-size:calc(var(--text-scale-factor) * var(--font-height,0px));
+  transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size)));
+}
+.uv-texto .markedContent {display:contents}
+.uv-texto ::selection {background:rgb(47 142 228 / .3)}
+@media (max-width:790px),(max-height:520px) {
+  #ue-visor {width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}
+  .uv-cabecera {padding:.65rem .8rem;gap:.6rem}
+  #ue-titulo-archivo {font-size:1rem}
+  .uv-barra {padding:.25rem .55rem;gap:.1rem .35rem;justify-content:space-between}
+  #ue-visor #ue-ampliacion {border:0;padding-left:0}
+  #ue-lectura {padding:8px}
+}
+@media (max-width:645px) {
+  #ue-visor #ue-cerrar-visor {font-size:.78rem;gap:.25rem;padding:.55rem .62rem}
+  #ue-visor .ue-ceja {font-size:.64rem;letter-spacing:.06em;gap:.35rem}
+  #ue-visor .ue-ceja::before {width:18px}
+  #ue-visor .uv-archivos {width:100%;justify-content:center;gap:.4rem}
+  #ue-visor .uv-archivos a {padding:0 .3rem;font-size:.82rem}
+  #ue-paginacion {gap:0}
+  #ue-paginacion label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #ue-visor #ue-ajustar {min-width:3.1rem}
+  .uv-barra {padding:.2rem .3rem}
+}
+@media (max-width:375px) {
+  #ue-visor .uv-archivos {gap:0}
+  #ue-visor .uv-archivos a {font-size:.78rem}
+  #ue-visor #ue-ampliacion #ue-ajustar {min-width:3rem;font-size:.78rem}
+  #ue-visor #ue-descargar svg {display:none}
+  #ue-visor #ue-cerrar-visor svg {display:none}
+}
+@media (max-height:490px) {
+  #ue-visor .ue-ceja {display:none}
+  .uv-cabecera {padding-block:.25rem}
+}
