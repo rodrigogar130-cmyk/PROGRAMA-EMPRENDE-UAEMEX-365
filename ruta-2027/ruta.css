@@ -48,7 +48,7 @@ html[data-theme="actual"] .ue {
 .ue button {color:inherit; font:inherit; border:0; background:none}
 .ue a {color:var(--verde);text-underline-offset:3px;font-weight:700}
 .ue a:hover {text-decoration:underline}
-.ue svg:not(.ue-globo,.ue-sensor) {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;flex:none}
+.ue svg:not(.ue-globo) {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;flex:none}
 .ue :focus-visible {outline:3px solid #c47d0b;outline-offset:3px}
 .ue h2[tabindex="-1"]:focus {outline:none}
 .ue-encabezado,.ue-subtitulo,.ue-pasos,.ue-metodo li {
@@ -278,21 +278,6 @@ body.sidebar-open #nova-launcher {visibility:hidden}
   .ue h2 {font-size:1.55rem}
   #ue-paradas button {font-size:.645rem}
 }
-.ue-ejemplo {
-  margin-top:1.6rem;border-left:4px solid #cf9e36;padding:1.5rem;
-  background:var(--tenue);border-radius:0 16px 16px 0;
-}
-.ue-ejemplo p {max-width:94ch;margin:.75rem 0}
-.ue-ejemplo .ue-ceja {margin:0 0 .75rem}
-.ue-ejemplo .ue-botones {align-items:center;gap:1rem}
-#ue-fase-caso {display:inline-block;font-size:.9rem;margin-bottom:.65rem}
-#ue-caso-titulo:focus {outline:none}
-#ue-caso-titulo {font-size:1.15rem;line-height:1.35;max-width:80ch}
-#ue-caso {margin:.4rem 0 .8rem;border-bottom:var(--borde)}
-#ue-caso summary {color:var(--verde);font-weight:750;padding:.7rem 0;cursor:pointer}
-#ue-caso p {margin-top:0}
-#ue-continuar {display:inline-block;padding:.35rem 0}
-
 /* Bases de la convocatoria y guía para planteles de bachillerato. */
 #ue-titulo b {font-weight:inherit}
 #ue-etapa {border-right:1px solid var(--linea);padding-right:.65rem}
@@ -310,7 +295,7 @@ body.sidebar-open #nova-launcher {visibility:hidden}
 .ue-bloque li {margin:.32rem 0 0 1.15rem;padding-inline-start:.25rem}
 .ue-bloque li::marker {color:var(--verde);font-weight:800}
 .ue-bloque a {overflow-wrap:anywhere}
-.ue-botones,.ue-suelos {display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
+.ue-botones {display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
 .ue-botones .ue-accion {padding:.65rem .9rem}
 .ue-botones img {background:white;border-radius:50%}
 .ue-registro {background:var(--tenue);border-top:4px solid #daa33b}
@@ -327,42 +312,17 @@ body.sidebar-open #nova-launcher {visibility:hidden}
 .ue-pesos span+span {background:var(--dorado);color:#67460d}
 #ue-planteles {display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-bottom:1rem}
 #ue-planteles li {margin:0;padding:.4rem .75rem;border-radius:9px;color:var(--verde);background:var(--tenue);font-size:.9rem;font-weight:750}
-.ue-laboratorio {
-  grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:1.5rem;
-  background:var(--tenue);border:var(--borde);
-}
-.ue-laboratorio .ue-sensor {width:100%;height:auto;order:-1;display:block;stroke:none;fill:inherit}
-.ue-suelos button {border:var(--borde);background:var(--fondo);min-height:44px;padding:.5rem 1.1rem;font-size:.9rem;font-weight:750;border-radius:12px}
-.ue-suelos button[aria-pressed="true"] {color:white;background:#17573f;border-color:#17573f}
-.ue-laboratorio #ue-lectura {font-weight:650;color:var(--tinta);background:var(--fondo);border-radius:14px;padding:1rem;margin:1rem 0}
-.ue-foco {fill:#ffcc22}
-.ue-tierra {fill:#af6f38}
-.ue-gotas {opacity:0}
-.ue-halo {opacity:.8}
-#ue-huerto[data-estado="humedo"] .ue-gotas {opacity:1}
-#ue-huerto[data-estado="humedo"] .ue-halo {opacity:0}
-#ue-huerto[data-estado="humedo"] .ue-foco {fill:#c3d5d4;stroke:#416363}
-#ue-huerto[data-estado="humedo"] .ue-tierra {fill:#663d29}
-@media (prefers-reduced-motion:no-preference) {
-  .ue-gotas,.ue-halo,.ue-foco,.ue-tierra {transition:opacity .3s,fill .3s}
-  #ue-huerto[data-estado="humedo"] .ue-gotas {animation:ue-agua .65s ease-in-out}
-  #ue-huerto[data-estado="seco"] .ue-halo {animation:ue-luz .6s ease-out}
-  @keyframes ue-agua {from {transform:translateY(-25px)} to {transform:translateY(0)}}
-  @keyframes ue-luz {0% {opacity:0} 65% {opacity:1} 100% {opacity:.8}}
-}
 @media (max-width:1230px) {
   .ue-vistas button {padding-inline:.7rem}
 }
 @media (max-width:850px), (min-width:901px) and (max-width:1024px) {
   .ue-bases,.ue-dos-columnas {grid-template-columns:1fr;gap:1rem}
-  .ue-laboratorio {grid-column:auto;grid-row:auto;gap:.9rem}
-  .ue-laboratorio .ue-sensor {max-width:430px;align-self:center}
   .ue-bloque {font-size:.94rem}
 }
 @media (max-width:620px), (min-width:901px) and (max-width:978px) {
   .ue-vistas {display:grid;grid-template-columns:1fr 1fr;width:100%}
   .ue-vistas button {font-size:.85rem;padding-inline:.3rem;gap:.35rem}
-  .ue-botones .ue-accion,.ue-suelos button {flex:1 1 auto}
+  .ue-botones .ue-accion {flex:1 1 auto}
 }
 @media (max-width:370px) {
   .ue-vistas button {font-size:.8rem}

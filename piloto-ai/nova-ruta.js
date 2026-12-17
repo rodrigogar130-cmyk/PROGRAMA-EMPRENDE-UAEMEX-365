@@ -24,9 +24,11 @@
   const convocatoria = window.convocatoriaUE;
   const views = convocatoria ? [...phases, convocatoria, convocatoria.stem] : phases;
   const basesSource = id => source(id, 'Convocatoria Emprende UAEMéx 365 · Promoción 2027', 'convocatoria', 1);
+  const academy = phases.find(phase => phase.id === 'academy');
+  const academySource = id => source(id, 'Planeación 2027 · Formación del asesor en abril', 'planeacion', 11);
   const stages = [
     'El programa va de **febrero a septiembre de 2027**, en dos etapas de cuatro meses cada una.',
-    '- **Etapa I · Febrero a mayo**. Las unidades acompañan la construcción y validación de los proyectos en Inspiration Days, Hackathon, Emprende Academy 365 y Bootcamp.',
+    '- **Etapa I · Febrero a mayo**. Después de Inspiration Days y el Hackathon, los responsables de las unidades se capacitan en Moodle durante Emprende Academy 365 [3]. Con esa formación acompañan a los equipos estudiantiles rumbo al Bootcamp.',
     '- **Etapa II · Junio a septiembre**. Solo pasan los proyectos seleccionados. La Dirección de Desarrollo Empresarial (DDE) coordina Alineación y mentorías en junio, el Encuentro con aliados estratégicos en julio, la salida al mercado en agosto y la premiación en Impulso TUAEMéx en septiembre.'
   ];
   const registration = [
@@ -43,7 +45,6 @@
       ...convocatoria.planteles.map(name => '- ' + name),
       convocatoria.stem.objetivo,
       '**Como responsable de UE de bachillerato**, acuerda con el Departamento de Unidades de Emprendimiento de la Dirección de Desarrollo Empresarial (DDE) los lineamientos, actividades y mecanismos de evaluación. La convocatoria no fija ponderaciones propias de STEM.',
-      'Como ejemplo opcional, el grupo puede probar un sensor de humedad en un huerto y comparar la luz del indicador con sus observaciones del suelo. Encontrarás la simulación en la pestaña Edición STEM.',
       convocatoria.stem.evidencia
     ];
     if (asksDates || detail) lines.push('El periodo general va de febrero a septiembre de 2027. La convocatoria no detalla un calendario exclusivo para STEM.');
@@ -99,7 +100,7 @@
       );
     }
     if (overview || dates) {
-      sources.push(source(2, 'Preparación de responsables UE', 'planeacion', 5));
+      sources.push(source(2, 'Preparación de responsables UE', 'planeacion', 5), academySource(3));
       lines.push(...stages, 'Enero se dedica solo a la preparación de las UE [2]. En los manuales, las actividades de junio y julio se llaman **Alineación DDE** y **Pasarela de Negocios**, respectivamente.');
     }
     if (overview || registrationQuery) lines.push(...registration);
@@ -121,10 +122,54 @@
     return {answer: lines.join('\n'), sources};
   }
 
+  function academyAnswer(detail) {
+    const manual = (id, page) => source(id, 'Manual operativo de Emprende Academy', 'academy', page);
+    const sources = [academySource(1), manual(2, 2), manual(3, 5), manual(4, 6)];
+    const lines = [
+      '### Emprende Academy · Abril',
+      'En abril, las **personas responsables de las Unidades de Emprendimiento (UE)** se capacitan en Moodle [1]. Los cuatro cursos son Design Thinking, Lean, Scrum y Finanzas [2].',
+      '**Como responsable de UE**, realiza tus actividades, guarda cada entrega en PDF y súbela al espacio indicado del curso [3]. Verifica que Moodle confirme el envío. El personal de capacitación revisa las actividades [4].',
+      '**El alumnado** continúa con su proyecto y recibe tu acompañamiento para preparar el Bootcamp. Los cursos y las entregas de Moodle corresponden a los responsables de UE [1].'
+    ];
+    if (detail) {
+      sources.push(manual(5, 4), manual(6, 7));
+      lines.push(
+        '### Seguimiento de tu capacitación',
+        '- Usa el enlace y las credenciales que te proporcionó la coordinación. Si no puedes ingresar, comunícate con el personal que administra la plataforma [5].',
+        '- Consulta el formato de cada actividad en Moodle, completa los apartados y verifica que elegiste el módulo correcto [3].',
+        '- Revisa los criterios y la ponderación de cada actividad [4]. Consulta tus resultados y la retroalimentación en la plataforma [6].',
+        academy.siguiente
+      );
+    }
+    return {answer: lines.join('\n'), sources};
+  }
+
+  function asksAboutAcademy(text, previous) {
+    const mentionsAcademy = /\b(academy|moodle)\b/.test(text);
+    const followUp = previous.startsWith('### Emprende Academy');
+    if (!mentionsAcademy && !followUp) return false;
+    // Las consultas técnicas, solicitudes de documentos y otros temas pasan al agente.
+    if (/\b(scrum|lean|design thinking|finanzas|reportes?|informes?|plantillas?|guion|checklist|ejemplos?|excel|word|genera|crea|redacta|elabora|disena|problemas?|error|contrasena|evaluacion general|stem|calendario|mes a mes)\b/.test(text)) return false;
+    if (!mentionsAcademy && /\b(hackathon|bootcamp|pasarela|alineacion|inspiration|programa|convocatoria|etapas?)\b/.test(text)) return false;
+    const training = /\b(capacit\w*|formacion|se forman?|cursan?|cursar|cursos?|toman?|tomar|dirigid[ao]s?|para quien(?:es)?)\b/.test(text);
+    const delivery = /\b(entreg\w*|sub(?:e|en|o|ir)|cargan?|envian?|actividades|tareas?|pdf|evidencias?)\b/.test(text);
+    const role = /\b(quien(?:es)?|alumn\w*|estudiantes?|asesor(?:es|as|a)?|responsables?|docentes?)\b/.test(text);
+    const overview = /\b(que es|como funciona|que (?:debo )?hacer|que hago|que hacen?|en que consiste)\b/.test(text);
+    const audience = /\b(es para|usan?|usar|entran?|entrar|ingresan?|ingresar|participan?|inscrib\w*|que papel|que rol)\b/.test(text);
+    if (role && (training || delivery || audience || overview)) return true;
+    if (/\b(primera?|segund[oa]|tercera?|cuart[oa]|actividad \d+|modulo \d+)\b/.test(text)) return false;
+    if (mentionsAcademy && (overview || /^(?:¿?emprende )?academy(?: 365)?[?.! ]*$/.test(text))) return true;
+    if (training && /\b(que|cuales|cuantos|debo)\b/.test(text)) return true;
+    if (delivery && /\b(que|como|donde|debo|quien(?:es)?)\b/.test(text)) return true;
+    return followUp && /^(?:¿?y )?¿?(?:(?:los|las|el) )?(?:alumnos|estudiantes|responsables|asesores|alumnado|entregas|actividades)(?: tambien)?[?.! ]*$/.test(text);
+  }
+
   function consulta(question, detail, previous = '') {
-    const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bmoddle\b/g, 'moodle');
     if (/\b20(?!27)\d\d/.test(text)) return;
+    if (question === academy?.pregunta) return academyAnswer(detail);
     if (phases.some(item => item.pregunta === question)) return;
+    if (asksAboutAcademy(text, previous)) return academyAnswer(detail);
     const bases = consultaBases(question, text, detail, previous);
     if (bases) return bases;
     const general = /\b(ruta|calendario|programacion|fases|metodologia|cinco pasos|5 pasos|mes a mes)\b/.test(text);
@@ -138,17 +183,17 @@
     if (/\b(metodologia|cinco pasos|5 pasos)\b/.test(text) && !/\b(calendario|mes a mes|programacion|fases|ruta)\b/.test(text)) {
       const lines = [
         '### Cómo acompañar a un equipo en cinco pasos',
-        'Prueba estos pasos de la metodología de Emprende 365 [1] con un ejemplo de la cafetería universitaria.',
-        '- **1. Detecta el interés.** Pregunta al grupo qué problema quiere investigar. Por ejemplo, ¿por qué sobra comida en los platos?',
+        'La metodología de Emprende 365 orienta tu trabajo como responsable de unidad [1].',
+        '- **1. Detecta el interés.** Pregunta al grupo qué problema quiere investigar y quién desea continuar.',
         '- **2. Diagnostica los perfiles.** Observa quién escucha, quién propone soluciones y quién sabe medir resultados.',
-        '- **3. Integra el equipo.** Acuerden quién hablará con los comensales, preparará la prueba, coordinará las tareas y presentará los resultados.',
-        '- **4. Activa el proyecto.** Con permiso del personal, prueben si ofrecer dos tamaños de porción reduce el desperdicio.',
-        '- **5. Da seguimiento.** Comparen los residuos por plato antes y después. Registren qué cambió, qué opinan los usuarios y qué van a probar después.',
+        '- **3. Integra el equipo.** Combina habilidades y acuerda con cada integrante sus tareas y responsabilidades.',
+        '- **4. Activa el proyecto.** Definan a quién afecta el problema y qué hipótesis van a comprobar. Preparen una prueba con usuarios.',
+        '- **5. Da seguimiento.** Revisen las evidencias y lo aprendido. Acuerden la siguiente acción, quién la hará y en qué fecha.',
         'Pueden repetir los pasos según lo que aprendan. En el mapa encontrarás las seis fases de febrero a julio [2] con tareas y evidencias para cada una.'
       ];
       if (detail) {
-        lines.push('### El caso práctico por fase');
-        for (const phase of phases) lines.push('- **' + phase.nombre + '**. ' + phase.caso.respuesta);
+        lines.push('### Tareas y evidencias por fase');
+        for (const phase of phases) lines.push('- **' + phase.nombre + '**. ' + phase.objetivo + ' **Evidencia**. ' + phase.evidencia);
       }
       return {answer: lines.join('\n'), sources: [
         {id: 1, title: 'Metodología 365', page: 'Cinco pasos', url: new URL('../index.html#metodologia', library).href},
@@ -162,7 +207,8 @@
       source(3, 'Bootcamp · Demo Day', 'bootcamp', 3),
       source(4, 'Lanzamiento al mercado', 'planeacion', 15),
       source(5, 'Impulso TUAEMéx', 'planeacion', 16),
-      basesSource(6)
+      basesSource(6),
+      academySource(7)
     ];
     const lines = [
       '### Guía del mapa · Emprende UAEMéx 365',
@@ -173,7 +219,7 @@
       '| --- | --- | --- |'
     ];
     window.agendaUE.forEach((event, i) => {
-      const reference = event.id ? 1 : {5:2, 15:4, 16:5}[event.pagina];
+      const reference = event.id === 'academy' ? 7 : event.id ? 1 : {5:2, 15:4, 16:5}[event.pagina];
       const alias = event.actividad && event.actividad !== event.nombre ? ' (' + event.actividad + ')' : '';
       const activity = event.id ? i + '. ' + phaseName(event) + alias + ' · ' + event.verbo : event.nombre;
       const summary = event.objetivo || event.preparacion;

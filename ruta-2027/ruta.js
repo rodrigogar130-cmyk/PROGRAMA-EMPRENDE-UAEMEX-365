@@ -25,7 +25,8 @@
     const contar = () => texto('ue-total', lista.querySelectorAll(':checked').length + ' de ' + fase.tareas.length);
     lista.replaceChildren();
     fase.tareas.forEach((tarea, i) => {
-      const clave = fase.id + '-' + i;
+      // Una tarea de supervisión ya marcada no acredita la capacitación del responsable.
+      const clave = [fase.id, fase.versionTareas, i].filter(item => item !== undefined).join('-');
       const fila = document.createElement('label');
       const control = document.createElement('input');
       control.type = 'checkbox';
@@ -103,19 +104,12 @@
     texto('ue-evidencia', fase.evidencia);
     texto('ue-transicion', fase.siguiente);
     porId('ue-manual').href = 'documentos-2027/index.html#' + fase.id;
-    texto('ue-apoyo-titulo', 'Cómo organizar ' + fase.nombre);
+    const formacion = fase.id === 'academy';
+    texto('ue-apoyo-titulo', formacion ? 'Tu capacitación en Emprende Academy' : 'Cómo organizar ' + fase.nombre);
+    texto('ue-preparacion-titulo', formacion ? 'Cursos en Moodle' : 'Preparación de la unidad');
+    texto('ue-equipo-titulo', formacion ? 'Seguimiento a los equipos' : 'Participación estudiantil');
     texto('ue-preparacion', fase.preparacion);
     texto('ue-equipo', fase.equipo);
-    porId('ue-caso').open = false;
-    const volver = porId('ue-fase-caso');
-    volver.href = '#actividades/' + fase.id;
-    volver.textContent = 'Fase ' + (i + 1) + ' · ' + fase.nombre + ' ↑';
-    texto('ue-caso-titulo', fase.caso.pregunta);
-    texto('ue-respuesta', fase.caso.respuesta);
-    const siguiente = fases[i + 1];
-    const continuar = porId('ue-continuar');
-    continuar.href = '#actividades/' + (siguiente ? siguiente.id + '/caso' : 'calendario');
-    continuar.textContent = siguiente ? 'Continuar a ' + siguiente.nombre + ' →' : 'Consultar el seguimiento en el calendario →';
     porId('ue-recursos').replaceChildren(...fase.recursos.map(([nombre, url]) => enlaceExterno(nombre, url)));
     if (actualizarURL && i !== anterior && !reducida.matches && !paisaje.classList.contains('pausado')) {
       animarRecorrido(anterior, i);
@@ -188,21 +182,9 @@
   texto('ue-entregables', bases.evidencia);
   texto('ue-stem-objetivo', bases.stem.objetivo);
   texto('ue-stem-preparacion', bases.stem.preparacion);
-  texto('ue-stem-evidencia', bases.stem.evidencia);
-
-  const suelos = document.querySelectorAll('#ue-huerto [data-suelo]');
-  function probarSensor(estado) {
-    porId('ue-huerto').dataset.estado = estado;
-    suelos.forEach(boton => boton.setAttribute('aria-pressed', String(boton.dataset.suelo === estado)));
-    texto('ue-lectura', estado === 'seco'
-      ? 'Luz encendida. El sensor indica suelo seco. ¿Cómo comprobarían que la planta necesita agua?'
-      : 'Luz apagada. El sensor indica suelo húmedo. ¿Qué pasaría si se regara de todos modos?');
-  }
-  suelos.forEach(boton => boton.onclick = () => probarSensor(boton.dataset.suelo));
-  probarSensor('seco');
 
   const vistas = {
-    mapa: ['Ruta de activación', '2027', 'Explora las tareas y el caso práctico de cada fase. Para bachillerato, abre Edición STEM.'],
+    mapa: ['Ruta de activación', '2027', 'Elige una fase para ver tus tareas y evidencias. Para bachillerato, abre Edición STEM.'],
     calendario: ['Calendario', '2027', 'Enero es preparación interna. La etapa I va de febrero a mayo y la etapa II, de junio a septiembre, para proyectos seleccionados.'],
     convocatoria: ['Convocatoria', '2027', bases.objetivo],
     stem: ['Edición', 'STEM', 'Guía 2027 para responsables de Unidades de Emprendimiento de bachillerato.']
@@ -234,19 +216,13 @@
   }
 
   function abrirRuta(evento) {
-    const [seccion, destino, apartado] = location.hash.slice(1).split('/');
+    const [seccion, destino] = location.hash.slice(1).split('/');
     if (seccion === 'metodologia') goTo(seccion);
     else if (seccion === 'actividades') {
       goTo(seccion);
       const nombre = Object.hasOwn(vistas, destino) ? destino : 'mapa';
       vista(nombre);
       if (nombre === 'mapa') seleccionar(Math.max(0, fases.findIndex(fase => fase.id === destino)), false);
-      if (apartado === 'caso' && fases[indice].id === destino) {
-        const titulo = porId('ue-caso-titulo');
-        titulo.focus({preventScroll: true});
-        titulo.closest('aside').scrollIntoView({block: 'center', behavior: 'instant'});
-        return;
-      }
     } else if (!seccion && document.querySelector('.ue.active')) {
       goTo('home');
     } else return;
@@ -257,7 +233,7 @@
   }
   window.addEventListener('hashchange', abrirRuta);
   // Un enlace al destino ya abierto también debe cerrar el menú móvil.
-  document.querySelectorAll('a[href^="#actividades"], a[href="#metodologia"], #ue-fase-caso').forEach(link => {
+  document.querySelectorAll('a[href^="#actividades"], a[href="#metodologia"]').forEach(link => {
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       if (link.hash === location.hash) {

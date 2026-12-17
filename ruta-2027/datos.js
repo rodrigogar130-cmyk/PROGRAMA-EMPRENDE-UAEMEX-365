@@ -3,10 +3,6 @@
 window.rutaUE = [
   {
     id: 'inspiration', etapa: 'I', nombre: 'Inspiration Days', mes: 'Febrero', verbo: 'Detecta',
-    caso: {
-      pregunta: 'En la cafetería sobra comida. ¿Cómo convertirías esa observación en una prueba de siete días?',
-      respuesta: 'Con permiso del personal, el grupo mide cuánta comida sobra por plato al servir una porción única. Después ofrece dos tamaños de porción y vuelve a medir. ¿Qué cambió?'
-    },
     objetivo: 'Identifica a estudiantes con interés en emprender a partir de experiencias reales y un primer reto.',
     tareas: [
       'Invita a panelistas y elige quién modera.',
@@ -25,10 +21,6 @@ window.rutaUE = [
   },
   {
     id: 'hackathon', etapa: 'I', nombre: 'Hackathon', mes: 'Marzo', verbo: 'Canaliza',
-    caso: {
-      pregunta: 'Si el reto asignado es reducir el desperdicio de comida, ¿a quién integrarías al equipo?',
-      respuesta: 'Una persona conversa con los comensales, otra diseña una forma de elegir la porción y otra compara los residuos por plato. Acuerdan quién coordina la prueba y quién presenta lo aprendido.'
-    },
     objetivo: 'Forma equipos con habilidades complementarias para proponer y probar soluciones a problemas reales.',
     tareas: [
       'Revisa los retos presentados o asignados.',
@@ -36,37 +28,35 @@ window.rutaUE = [
       'Organiza las presentaciones y la evaluación.'
     ],
     evidencia: 'Propuestas, rúbricas, acta de resultados y reporte para la DDE.',
-    siguiente: 'Acuerda el seguimiento en Academy y envía a la DDE el expediente de los proyectos seleccionados.',
+    siguiente: 'Envía a la DDE el expediente de los proyectos seleccionados. Acuerda con los equipos cómo darás seguimiento a sus avances.',
     preparacion: 'Reserva de seis a ocho semanas de preparación. Puedes empezar en enero, en paralelo con Inspiration Days. Consulta el Banco Institucional de Retos Vigentes 2027. Si el equipo quiere cambiar de reto, debe justificarlo y obtener autorización de la coordinación.',
     equipo: 'El equipo identifica a su usuario, contrasta la hipótesis, diseña un producto mínimo viable y presenta su propuesta en tres a cinco minutos.',
     pregunta: '¿Cómo preparo el Hackathon 2027 desde el banco de retos hasta la selección y canalización de equipos? Incluye plazos y evidencias.',
     recursos: [['Desafío interdisciplinario', 'PDF/Desafio_Interdisciplinario.pdf']]
   },
   {
-    id: 'academy', etapa: 'I', nombre: 'Emprende Academy', mes: 'Abril', verbo: 'Forma',
-    caso: {
-      pregunta: 'Los comensales dudan al elegir la porción. ¿Qué podría probar el equipo?',
-      respuesta: 'El equipo escucha a los comensales y prepara un menú con una foto de cada tamaño. Reparte las tareas de la prueba, calcula el costo de imprimir el menú y documenta los ajustes en Moodle.'
-    },
-    objetivo: 'Acompaña a los equipos en Moodle para que apliquen los cuatro cursos a su proyecto del Hackathon.',
+    id: 'academy', etapa: 'I', nombre: 'Emprende Academy', mes: 'Abril', verbo: 'Capacítate',
+    objetivo: 'En abril, los responsables de las Unidades de Emprendimiento se capacitan en Moodle para asesorar a los equipos.',
+    versionTareas: 'formacion',
     tareas: [
-      'Comprueba el acceso a la plataforma.',
-      'Revisa las entregas de cada curso.',
-      'Da retroalimentación y verifica los ajustes.'
+      'Ingresa a Moodle con tu cuenta de responsable.',
+      'Cursa Design Thinking, Lean, Scrum y Finanzas.',
+      'Envía tus actividades en PDF y confirma cada entrega.'
     ],
-    evidencia: 'Actividades en PDF registradas en Moodle y revisión de cada entrega.',
-    siguiente: 'Confirma la disponibilidad de los equipos seleccionados para retomar su proyecto en el Bootcamp.',
-    preparacion: 'Fórmate en Design Thinking, Lean, Scrum y Finanzas. Consulta en Moodle las fechas, los formatos y los criterios de cada ejercicio.',
-    equipo: 'Cada participante aplica lo aprendido, sube el PDF en la actividad correspondiente, confirma que quedó registrado y revisa los comentarios.',
-    pregunta: '¿Cómo acompaño los cuatro cursos de Emprende Academy en Moodle y verifico las entregas antes del Bootcamp?',
-    recursos: [['Cursos y estructura', 'documentos-2027/index.html#academy-p3'], ['Entregas en Moodle', 'documentos-2027/index.html#academy-p5']]
+    evidencia: 'Tus archivos PDF y el registro de cada entrega en Moodle.',
+    siguiente: 'Aplica lo aprendido al asesorar a los equipos que se preparan para el Bootcamp.',
+    preparacion: 'Como responsable de tu unidad, completa los cuatro cursos en Moodle. Usa el enlace que te proporcionó la coordinación y revisa las fechas y los criterios de entrega.',
+    equipo: 'El alumnado continúa con los proyectos del Hackathon. Tu labor es orientar a los equipos para que prueben sus propuestas y documenten sus avances.',
+    pregunta: 'Soy responsable de una Unidad de Emprendimiento. ¿Qué cursos debo completar en Moodle en Emprende Academy y cómo entrego mis actividades?',
+    recursos: [
+      ['Funciones del asesor en abril', 'documentos-2027/index.html#planeacion-p11'],
+      ['Contenido de los cursos', 'documentos-2027/index.html#academy-p3'],
+      ['Guía de acceso a Moodle', 'documentos-2027/index.html#academy-p4'],
+      ['Entregas en Moodle', 'documentos-2027/index.html#academy-p5']
+    ]
   },
   {
     id: 'bootcamp', etapa: 'I', nombre: 'Bootcamp', mes: 'Mayo', verbo: 'Da continuidad',
-    caso: {
-      pregunta: '¿Qué mostrarías en el Demo Day para saber si el menú ayudó a reducir el desperdicio?',
-      respuesta: 'En la presentación final, el equipo muestra el menú, compara los gramos de comida sobrante por plato antes y después de usarlo y explica qué dijeron los comensales. Si los resultados son ambiguos, propone qué volver a medir.'
-    },
     objetivo: 'Acompaña a los equipos para que validen su solución y construyan un producto mínimo viable que se pueda probar en un máximo de 30 días.',
     tareas: [
       'Recupera las observaciones del jurado.',
@@ -86,10 +76,6 @@ window.rutaUE = [
   },
   {
     id: 'alineacion', etapa: 'II', actividad: 'Alineación y mentorías', nombre: 'Alineación DDE', mes: 'Junio', verbo: 'Diagnostica', propuesta: true,
-    caso: {
-      pregunta: 'El equipo ganó en su sede. ¿Qué apoyo necesita antes de probar el menú en otra cafetería?',
-      respuesta: 'El equipo necesita saber si el ahorro compensa los costos. En la reunión acuerdan que una integrante revisará las cifras con una persona mentora. Fijan una fecha y anotan en la minuta que entregará una tabla de costos por plato.'
-    },
     objetivo: 'Identifica con la Dirección de Desarrollo Empresarial qué apoyo necesita cada equipo ganador del Bootcamp.',
     tareas: [
       'Reúne las fichas y presentaciones.',
@@ -105,10 +91,6 @@ window.rutaUE = [
   },
   {
     id: 'pasarela', etapa: 'II', actividad: 'Encuentro con aliados estratégicos', nombre: 'Pasarela de Negocios', mes: 'Julio', verbo: 'Activa', propuesta: true,
-    caso: {
-      pregunta: 'Otra cafetería quiere conocer el menú. ¿Cómo convertirías ese interés en un acuerdo verificable?',
-      respuesta: 'El equipo propone una prueba piloto con fecha, responsables y una forma de medir el desperdicio. Registra lo que acepta la cafetería y lo confirma por escrito. Si obtiene la autorización para avanzar, prepara su salida al mercado.'
-    },
     objetivo: 'Conecta a los equipos que pasaron por Alineación con empresas aliadas y convierte sus comentarios en un plan de acción.',
     tareas: [
       'Actualiza las fichas y coordina la agenda.',
@@ -168,6 +150,6 @@ window.convocatoriaUE = {
     pregunta: 'Soy responsable de una Unidad de Emprendimiento de bachillerato. ¿Qué planteles participan en la Edición STEM 2027, qué actividades puedo preparar y quién define la evaluación?',
     objetivo: 'En la preparatoria, el alumnado aplica ciencia, tecnología, ingeniería y matemáticas para resolver un problema real. La edición integra innovación y emprendimiento con la colaboración de Academia STEAM y especialistas en robótica.',
     preparacion: 'El Departamento de Unidades de Emprendimiento de la DDE y los responsables de bachillerato definirán en conjunto los lineamientos, las actividades y los mecanismos de evaluación de esta edición.',
-    evidencia: 'Como apoyo didáctico, el alumnado puede registrar sus pruebas y explicar qué cambió en su prototipo. Los entregables específicos quedan sujetos a los lineamientos de la Edición STEM.'
+    evidencia: 'Confirma con la DDE las fechas y los entregables de la Edición STEM antes de comunicarlos al alumnado.'
   }
 };
