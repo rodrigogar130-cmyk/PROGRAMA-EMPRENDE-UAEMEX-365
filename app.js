@@ -150,6 +150,10 @@ openGroupForSection(document.querySelector('.section.active')?.id);
   }
 
   function goTo(id, closeMobile = true) {
+    // Al salir de la ruta, evita que recargar la página reabra la fase anterior.
+    if (id !== 'actividades' && id !== 'metodologia' && /^#(actividades|metodologia)(\/|$)/.test(location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     sections.forEach(s => s.classList.remove('active'));
     const target = document.getElementById(id);
     if (target) { target.classList.add('active'); window.scrollTo(0,0); }
@@ -172,6 +176,7 @@ openGroupForSection(document.querySelector('.section.active')?.id);
 
   navItems.forEach(item => {
     item.addEventListener('click', e => {
+      if (item.dataset.section === 'actividades' || item.dataset.section === 'metodologia') return;
       e.preventDefault();
       const togglesHomeSidebar = item.hasAttribute('data-home-sidebar-toggle');
       const willOpenHomeSidebar = togglesHomeSidebar
@@ -752,7 +757,7 @@ const funnelPhaseData = {
   'fase-2': {
     eyebrow: 'Segunda fase',
     title: 'Unidades de Emprendimiento',
-    text: 'Activación de equipos, formación mediante Emprende UAEMéx 365, Hackathon, Bootcamp, Demo Day y desarrollo de proyectos con evidencia.'
+    text: 'Emprende UAEMéx 365 conecta Inspiration Days, Hackathon, Emprende Academy, Bootcamp con Demo Day, Alineación DDE y Pasarela de Negocios.'
   },
   'fase-3': {
     eyebrow: 'Tercera fase',

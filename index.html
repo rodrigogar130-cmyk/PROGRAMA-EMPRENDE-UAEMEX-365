@@ -1,4 +1,4 @@
-li<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" data-theme="institucional">
 <head>
   <meta charset="UTF-8"/>
@@ -22,6 +22,7 @@ li<!DOCTYPE html>
     }
   </script>
   <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="ruta-2027/ruta.css"/>
 </head>
 <body>
 
@@ -59,9 +60,10 @@ li<!DOCTYPE html>
         <div class="desktop-dropdown">
           <a class="nav-item" data-section="programa">Programa Emprende UAEMéx 365</a>
           <a class="nav-item" data-section="manual">Propósito e impacto</a>
-          <a class="nav-item" data-section="metodologia">Metodología 365</a>
-          <a class="nav-item" data-section="actividades">Actividades de activación</a>
+          <a class="nav-item" href="#metodologia" data-section="metodologia">Metodología 365</a>
+          <a class="nav-item" href="#actividades" data-section="actividades">Actividades de activación</a>
           <a class="nav-item" data-section="herramientas">Herramientas digitales</a>
+          <a class="nav-item" href="#actividades/calendario">Calendario UE 2027</a>
           <a class="nav-item" data-section="agenda-ue">Agenda UE 2026B</a>
         </div>
       </div>
@@ -117,9 +119,10 @@ li<!DOCTYPE html>
       <div class="nav-group-content" id="nav-group-unidades" hidden>
         <a class="nav-item" data-section="programa"><span class="nav-icon">💡</span>Programa Emprende UAEMéx 365</a>
         <a class="nav-item" data-section="manual"><span class="nav-icon">📋</span>Propósito e impacto</a>
-        <a class="nav-item" data-section="metodologia"><span class="nav-icon">⚡</span>Metodología 365</a>
-        <a class="nav-item" data-section="actividades"><span class="nav-icon">🚀</span>Actividades de activación</a>
+        <a class="nav-item" href="#metodologia" data-section="metodologia"><span class="nav-icon">⚡</span>Metodología 365</a>
+        <a class="nav-item" href="#actividades" data-section="actividades"><span class="nav-icon">🚀</span>Actividades de activación</a>
         <a class="nav-item" data-section="herramientas"><span class="nav-icon">🛠️</span>Herramientas digitales</a>
+        <a class="nav-item" href="#actividades/calendario"><span class="nav-icon">📅</span>Calendario UE 2027</a>
         <a class="nav-item" data-section="agenda-ue"><span class="nav-icon">📅</span>Agenda UE 2026B</a>
       </div>
     </div>
@@ -279,20 +282,19 @@ li<!DOCTYPE html>
             <span class="route-step">02</span>
             <div><span class="route-level">Emprendedor middle</span><h3>Unidades de Emprendimiento</h3></div>
           </div>
-          <p class="route-purpose">Desarrolla proyectos mediante Inspiration Days, Hackathon, Emprende Academy 365, Bootcamp y Demo Day.</p>
+          <p class="route-purpose">Acompaña a los equipos desde la detección de talento hasta la vinculación con empresas aliadas.</p>
           <div class="route-input"><strong>Entrada</strong><span>Talentos y ganadores · banco de retos · evidencias</span></div>
           <ol class="route-list">
-            <li>Convocatoria / Inspiration Days</li>
+            <li>Inspiration Days</li>
             <li>Hackathon</li>
-            <li>Emprende Academy 365</li>
-            <li>MVP / prototipo</li>
-            <li>Retos empresariales y validación del cliente</li>
-            <li>Resumen ejecutivo y evidencias</li>
-            <li>Bootcamp</li>
-            <li>Evaluación y premiación</li>
+            <li>Emprende Academy</li>
+            <li>Bootcamp y Demo Day</li>
+            <li>Alineación DDE</li>
+            <li>Pasarela de Negocios</li>
           </ol>
-          <div class="route-output"><strong>Salida</strong><span>Equipos y proyectos conformados: MVP + validación + pitch</span></div>
-          <p class="route-evidence"><strong>Evidencias:</strong> tablero · carpeta · resumen ejecutivo · validación</p>
+          <div class="route-output"><strong>Salida</strong><span>Prototipo validado y plan de acción según los acuerdos de cada equipo.</span></div>
+          <p class="route-evidence"><strong>Evidencias</strong> · resumen ejecutivo, validaciones y acuerdos</p>
+          <a class="btn btn-o" href="#actividades" data-section="actividades">Mapa de actividades 2027</a>
         </article>
 
         <article class="route-card route-card-violet">
@@ -334,7 +336,8 @@ li<!DOCTYPE html>
           <p class="lead">Emprende UAEMéx 365 impulsa formación, trabajo colaborativo, retos reales y acompañamiento metodológico para formar equipos multidisciplinarios, desarrollar productos mínimos viables y canalizar proyectos con potencial hacia incubación.</p>
           <div class="btns">
             <a class="btn btn-p" data-section="manual">Propósito e impacto</a>
-            <a class="btn btn-o" data-section="metodologia">Conoce la metodología</a>
+            <a class="btn btn-o" href="#metodologia" data-section="metodologia">Conoce la metodología</a>
+            <a class="btn btn-p" href="#actividades" data-section="actividades">Mapa de actividades 2027</a>
           </div>
         </div>
         <div class="hero-identity reveal">
@@ -455,223 +458,120 @@ li<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- ══════════════ METODOLOGÍA ══════════════ -->
-  <section class="section" id="metodologia">
-    <div class="sec-header reveal">
-      <div class="tag">Metodología institucional</div>
-      <h2 class="sec-title"><span class="grad-cyan">Metodología 365</span></h2>
-      <div class="divider"></div>
-      <p class="lead">El proceso metodológico que transforma estudiantes en agentes de innovación. Cinco etapas, seis a ocho semanas, evidencia en cada paso.</p>
+  <!-- Las prácticas de acompañamiento se aplican durante varias fases. -->
+  <section class="section ue" id="metodologia" aria-labelledby="ue-metodo-titulo">
+    <header class="ue-encabezado">
+      <div>
+        <p class="ue-ceja">Unidades de Emprendimiento · Emprende UAEMéx 365</p>
+        <h2 id="ue-metodo-titulo">Metodología <span>365</span></h2>
+        <p>Las unidades detectan talento y acompañan a los equipos desde el primer problema hasta la validación con usuarios.</p>
+      </div>
+      <a href="#actividades" class="ue-accion ue-principal">Explorar el mapa 2027 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="ue-metodo">
+      <h3>Cinco pasos para acompañar a un equipo</h3>
+      <p>Estos pasos se repiten según las necesidades del equipo. Para saber cuándo aplicar cada uno, consulta las seis fases de febrero a julio en el <a href="#actividades/calendario">calendario 2027</a>.</p>
+      <ol>
+        <li><div><h4>Detecta el interés</h4><p>Pregunta qué problema le preocupa a cada estudiante y qué estaría dispuesto a probar esta semana. Registra a quienes quieran continuar.</p></div><a href="#actividades/inspiration">Inspiration Days →</a></li>
+        <li><div><h4>Diagnostica los perfiles</h4><p>Observa cómo escucha, aprende y responde cada integrante a los errores. Identifica qué habilidades aporta y en cuáles necesita apoyo.</p></div><a href="#actividades/hackathon">Hackathon →</a></li>
+        <li><div><h4>Integra el equipo</h4><p>Combina habilidades y reparte los roles. El constructor desarrolla la solución, el conector habla con usuarios, el estratega organiza tareas y el narrador presenta resultados.</p></div><a href="#actividades/hackathon">Hackathon →</a></li>
+        <li><div><h4>Activa el proyecto</h4><p>El equipo define un problema, identifica al usuario y pone a prueba una hipótesis. Revisen cada semana la bitácora, el tablero de tareas y lo aprendido.</p></div><div><a href="#actividades/academy">Emprende Academy →</a><a href="#actividades/bootcamp">Bootcamp →</a></div></li>
+        <li><div><h4>Da seguimiento con evidencia</h4><p>Revisa a cuántas personas consultaron, qué cambió en el prototipo y qué falta comprobar. Para cada acuerdo define una acción, un responsable, una fecha y una evidencia.</p></div><div><a href="#actividades/alineacion">Alineación DDE →</a><a href="#actividades/pasarela">Pasarela de Negocios →</a></div></li>
+      </ol>
     </div>
-
-    <div class="flow-wrap reveal">
-      <div class="flow-step">
-        <div class="flow-n">01 / ETAPA</div>
-        <span class="flow-icon">🔍</span>
-        <div class="flow-title">Detección</div>
-        <p class="flow-desc">Identificar personas con intención real. Se analiza ejecución, disposición al aprendizaje y problemas que realmente les molestan.</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-n">02 / ETAPA</div>
-        <span class="flow-icon">🧠</span>
-        <div class="flow-title">Diagnóstico</div>
-        <p class="flow-desc">Identificar perfiles reales, no aspiracionales. Se evalúa motivación intrínseca, tolerancia al error y capacidad de ejecución.</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-n">03 / ETAPA</div>
-        <span class="flow-icon">🤝</span>
-        <div class="flow-title">Integración</div>
-        <p class="flow-desc">Formar equipos por complementariedad de habilidades. Constructora, Conector, Estratega, Narrador — no por amistad.</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-n">04 / ETAPA</div>
-        <span class="flow-icon">⚡</span>
-        <div class="flow-title">Activación</div>
-        <p class="flow-desc">De equipo a tribu en acción. Foco en problema y usuario. Ejecución semanal con bitácora, tablero y check-in.</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-n">05 / ETAPA</div>
-        <span class="flow-icon">📊</span>
-        <div class="flow-title">Seguimiento</div>
-        <p class="flow-desc">Medir progreso: usuarios contactados, validaciones, evidencias entregadas. Sin evidencia no hay avance.</p>
-      </div>
+    <div class="ue-ejemplo">
+      <h3>Ejemplo de una prueba de siete días</h3>
+      <p>Un equipo observa que se desperdicia comida en la cafetería. Cree que ofrecer porciones de dos tamaños reducirá el desperdicio. Con autorización del personal, mide los residuos por plato antes y después de probar el cambio.</p>
+      <p>Al terminar la semana, el equipo compara los resultados, anota qué aprendió de los comensales y decide si mantiene la propuesta o modifica la prueba. Su evidencia es el registro de mediciones y comentarios.</p>
+      <a href="documentos-2027/index.html#moderador-p6" target="_blank" rel="noopener">Ver el reto del guion de Inspiration Days</a>
     </div>
-
-    <div style="margin-top:4rem" class="reveal">
-      <div class="tag">Ruta operativa</div>
-      <h2 class="sec-title">Proceso paso a <span class="grad-mag">paso</span></h2>
-      <div class="roadmap" style="margin-top:2rem">
-        <div class="roadmap-line"></div>
-        <div class="road-step">
-          <div class="road-num">1</div>
-          <div class="road-body">
-            <div class="road-title">Detección de talento</div>
-            <p class="road-desc">No se buscan personas que "quieren emprender" — se buscan personas con <strong style="color:var(--white)">intención real de ejecutar</strong>. Preguntas detonadoras: ¿Qué problema te molesta hoy? ¿Qué proyecto abandonaste y por qué? ¿Qué estás dispuesto a aprender?</p>
-          </div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">2</div>
-          <div class="road-body">
-            <div class="road-title">Diagnóstico de perfiles</div>
-            <p class="road-desc">Se evalúan: motivación intrínseca, capacidad de ejecución, aprendizaje autónomo, tolerancia al error, comunicación y escucha activa. Dinámica "Yo nunca nunca" para diagnóstico rápido y crudo.</p>
-          </div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">3</div>
-          <div class="road-body">
-            <div class="road-title">Integración de equipos</div>
-            <p class="road-desc">Cuatro roles estratégicos: <strong style="color:var(--white)">Constructora/or</strong> (hace que las cosas pasen), <strong style="color:var(--white)">Conector/a</strong> (habla con usuarios), <strong style="color:var(--white)">Estratega</strong> (prioriza y organiza), <strong style="color:var(--white)">Narrador/a</strong> (comunica y presenta).</p>
-          </div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">4</div>
-          <div class="road-body">
-            <div class="road-title">Activación y ejecución</div>
-            <p class="road-desc">No se inicia con ideas — se inicia con <strong style="color:var(--white)">problema y usuario</strong>. Ejecución semanal obligatoria: mapa de empatía, bitácora semanal, tablero visible y check-in de equipo.</p>
-          </div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">5</div>
-          <div class="road-body">
-            <div class="road-title">Seguimiento y validación</div>
-            <p class="road-desc">Indicadores semanales: usuarios contactados, validaciones realizadas, evidencias entregadas, interacción real con el mercado. Cultura buscada: autonomía responsable, aprender haciendo, antifragilidad.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:3rem;background:rgba(30,255,255,.05);border:1px solid rgba(30,255,255,.2);border-radius:16px;padding:2rem" class="reveal">
-      <div class="tag">Principio central</div>
-      <p style="font-family:var(--font-main);font-size:1.8rem;line-height:1.2;color:var(--white)">"Si no hay <span class="grad-cyan">evidencia</span>,<br>no hay <span class="grad-mag">avance</span>."</p>
-      <p style="color:var(--gray);margin-top:1rem;font-size:.9rem">— Filosofía metodológica Emprende UAEMéx 365</p>
-    </div>
+    <p class="ue-nota">Protege los datos, las ideas y la información financiera de los equipos. <a href="documentos-2027/index.html#planeacion-p8" target="_blank" rel="noopener">Consultar las políticas del asesor</a></p>
   </section>
 
-  <!-- ══════════════ ACTIVIDADES ══════════════ -->
-  <section class="section" id="actividades">
-    <div class="sec-header reveal">
-      <div class="tag">Actividades de activación</div>
-      <h2 class="sec-title">Experiencias que <span class="grad-cyan">activan el talento</span></h2>
-      <div class="divider"></div>
-      <p class="lead">Cada actividad acompaña una etapa del proceso emprendedor mediante experiencias prácticas, colaborativas y conectadas con retos reales.</p>
-      <p style="margin-top:1rem"><a class="btn btn-p" href="documentos-2027/index.html">Documentación y planeación 2027 para responsables UE</a></p>
+  <!-- Actividades de activación · Planeación de las Unidades 2027 -->
+  <section class="section ue" id="actividades" aria-labelledby="ue-titulo">
+    <header class="ue-encabezado">
+      <div>
+        <p class="ue-ceja">Unidades de Emprendimiento · Emprende UAEMéx 365</p>
+        <h2 id="ue-titulo">Ruta de activación <span>2027</span></h2>
+        <p id="ue-intro">Elige una de las seis fases para ver qué preparar, qué evidencias reunir y cómo continuar.</p>
+      </div>
+      <div class="ue-vistas" role="group" aria-label="Vista de la ruta">
+        <button id="ue-ver-mapa" aria-controls="ue-mapa" aria-pressed="true" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Mapa
+        </button>
+        <button id="ue-ver-calendario" aria-controls="ue-calendario" aria-pressed="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Calendario
+        </button>
+      </div>
+    </header>
+
+    <div id="ue-mapa">
+      <div class="ue-explorar">
+        <div class="ue-lienzo">
+          <div id="ue-paisaje" role="group" aria-label="Fases de febrero a julio. Elige una para consultar los detalles.">
+            <svg class="ue-globo" viewBox="0 0 62 87" aria-hidden="true">
+              <path stroke="#734537" stroke-width="2" d="m21 59 5 16m15-16-5 16"/>
+              <path fill="#a45b28" d="M23 73h16l-2 10H25z"/>
+              <path fill="#ffcd57" d="M20 63Q2 44 2 29a29 29 0 0 1 58 0q0 15-18 34Z"/>
+              <path fill="#f45838" d="M20 63Q2 44 2 29A29 29 0 0 1 31 0C3 11 15 42 25 63zm22 0q18-19 18-34A29 29 0 0 0 31 0c28 11 16 42 6 63zM31 0q-12 16-3 63h6q9-47-3-63"/>
+              <path fill="#964324" d="M20 61h22l-3 6H23z"/>
+            </svg>
+            <button type="button" id="ue-animar" title="Pausar animación" aria-label="Pausar animación">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+            </button>
+            <div id="ue-paradas"></div>
+            <span id="ue-viajero" aria-hidden="true"></span>
+          </div>
+          <div class="ue-pasos">
+            <button type="button" id="ue-anterior" aria-label="Fase anterior"><span aria-hidden="true">←</span> Anterior</button>
+            <span id="ue-indice"></span>
+            <button type="button" id="ue-siguiente" aria-label="Fase siguiente">Siguiente <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <article id="ue-ficha" aria-labelledby="ue-nombre">
+          <div id="ue-fase" aria-live="polite" aria-atomic="true">
+            <div class="ue-etiquetas"><span id="ue-mes"></span><span id="ue-verbo"></span></div>
+            <h3 id="ue-nombre"></h3>
+            <p id="ue-estado" hidden>Propuesta pendiente de validación por la DDE</p>
+            <p id="ue-objetivo"></p>
+          </div>
+          <div class="ue-lista">
+            <div class="ue-subtitulo"><h4>Tareas del responsable</h4><span id="ue-total"></span></div>
+            <div id="ue-tareas"></div>
+          </div>
+          <div class="ue-evidencias">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 8h18a1 1 0 0 1 1 1l-2 10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM9 14l2 2 4-4"/></svg>
+            <div><h4>Evidencias</h4><p id="ue-evidencia"></p></div>
+          </div>
+          <p id="ue-transicion"></p>
+          <div class="ue-acciones">
+            <a class="ue-accion" id="ue-manual" target="_blank" rel="noopener">Manual operativo</a>
+            <button class="ue-accion ue-principal" type="button" id="ue-preguntar"><img src="piloto-ai/nova-avatar.svg" width="28" height="28" alt="">Preguntar a NOVA</button>
+          </div>
+        </article>
+      </div>
+      <div id="ue-apoyo">
+        <h3 id="ue-apoyo-titulo"></h3>
+        <div class="ue-apoyo-grid">
+          <div><h4>Preparación de la unidad</h4><p id="ue-preparacion"></p></div>
+          <div><h4>Participación estudiantil</h4><p id="ue-equipo"></p></div>
+          <div><h4>Materiales de apoyo</h4><div id="ue-recursos"></div></div>
+        </div>
+      </div>
+      <p class="ue-nota"><span id="ue-guardado">Las marcas de tareas son personales y se guardan solo en este navegador.</span> Confirma fechas y acuerdos con la Dirección de Desarrollo Empresarial (DDE).</p>
     </div>
-
-<!-- Contenido Inspiration Days -->
-    <div class="act-grid reveal">
-      <div class="act-card">
-        <div class="act-head">
-<!-- Imagen Inspiration Days -->
-          <img src="imgenes/inspiration-days.jpeg" alt="Actividad Inspiration Days" class="act-banner" loading="lazy">
-          <div class="act-name">Inspiration Days</div>
-          <div class="act-tag">Activación inicial</div>
-        </div>
-        <div class="act-body">
-          <p class="act-description">Inspiration Days es un evento de charlas tipo TED donde emprendedores comparten experiencias reales para inspirar a la comunidad universitaria.</p>
-          <p class="act-description">Funciona como punto de arranque del programa Emprende UAEMéx 365, motivando a los estudiantes a desarrollar ideas, fortalecer su mentalidad emprendedora y sumarse a las siguientes etapas del proceso.</p>
-          <div class="indicators">
-            <a class="ind-chip" href="documentos-2027/index.html#inspiration">Manual operativo 2027</a>
-
-            <button class="ind-chip" type="button" onclick="abrirPDF('PDF/Inspitation_Day.pdf')">Conoce Inspiration Days</button>
-          </div>
-        </div>
-
-<!-- Contenido Hackathon -->
-      </div>
-      <div class="act-card">
-        <div class="act-head">
-<!-- Imagen Hackathon -->
-          <img src="imgenes/hackathon.jpeg" alt="Actividad de Hackathon" class="act-banner" loading="lazy">
-          <div class="act-name">Hackathon Emprende UAEMéx 365</div>
-          <div class="act-tag">Desafío interdisciplinario</div>
-        </div>
-        <div class="act-body">
-          <p class="act-description">El Hackathon Emprende UAEMéx 365 es una experiencia intensiva donde equipos desarrollan soluciones a retos reales en tiempo limitado.</p>
-          <p class="act-description">Los participantes generan ideas, construyen prototipos y presentan un pitch, fortaleciendo habilidades de innovación, colaboración y resolución de problemas en un entorno dinámico.</p>
-          <div class="indicators">
-            <a class="ind-chip" href="documentos-2027/index.html#hackathon">Manual operativo 2027</a>
-
-            <button class="ind-chip" type="button" onclick="abrirPDF('PDF/Desafio_Interdisciplinario.pdf')">Desafío interdisciplinario</button>
-          </div>
-        </div>
-      </div>
-
-<!-- Contenido Bootcamp -->
-      <div class="act-card">
-        <div class="act-head">
-<!-- Imagen Bootcamp -->
-          <img src="imgenes/bootcamp.jpg" alt="Actividad de Bootcamp" class="act-banner" loading="lazy">
-          <div class="act-name">Bootcamp Emprende UAEMéx 365</div>
-          <div class="act-tag">Ejecución real · Evidencia real</div>
-        </div>
-        <div class="act-body">
-          <p class="act-description">El Bootcamp Emprende UAEMéx 365 es una experiencia intensiva donde los equipos desarrollan y fortalecen sus proyectos a través de retos reales y trabajo por etapas.</p>
-          <p class="act-description">En esta fase, perfeccionan su propuesta de valor, validan su solución y preparan un pitch final, consolidando habilidades de ejecución, innovación y colaboración para avanzar a procesos de incubación.</p>
-          <div class="indicators">
-            <a class="ind-chip" href="documentos-2027/index.html#bootcamp">Manual operativo 2027</a>
-            <button class="ind-chip" type="button" onclick="abrirPDF('PDF/BOOTCAMP.pdf')">Ejemplo de presentación</button>
-            <button class="ind-chip" type="button" onclick="abrirVideo('Videos/Bootcam_Tecamac.mp4')">Vive la experiencia</button>
-          </div>
-        </div>
-      </div>
-
-<!-- Contenido DemoDay -->
-      <div class="act-card">
-        <div class="act-head">
-<!-- Imagen DemoDay -->
-          <img src="imgenes/demoday.jpg" alt="Actividad de Demo Day" class="act-banner" loading="lazy">
-          <div class="act-name">Demo Day Emprende UAEMéx 365</div>
-          <div class="act-tag">Del prototipo al pitch</div>
-        </div>
-        <div class="act-body">
-          <p class="act-description">El Demo Day Emprende UAEMéx 365 es la jornada final donde los equipos presentan su proyecto ante jurados expertos mediante un pitch estructurado y cronometrado.</p>
-          <p class="act-description">En pocos minutos, exponen el problema, su solución y el impacto esperado, demostrando la solidez de su propuesta y su potencial en contextos reales.</p>
-          <div class="indicators">
-            <a class="ind-chip" href="documentos-2027/index.html#bootcamp">Manual operativo 2027</a>
-          </div>
-        </div>
-      </div>
-        <!-- ══════════════ Networking inabilidato ══════════════ 
-      <div class="act-card">
-        <div class="act-head">
-          <span class="act-emoji">🌐</span>
-          <div class="act-name">Networking</div>
-          <div class="act-tag">Conexión de ecosistema</div>
-        </div>
-        <div class="act-body">
-          <div class="act-row"><span class="act-label">Objetivo:</span><span class="act-val">Conectar estudiantes con mentores, empresas, inversionistas y alumni.</span></div>
-          <div class="act-row"><span class="act-label">Cómo:</span><span class="act-val">Speed networking, mesas temáticas, presentaciones de proyectos activos.</span></div>
-          <div class="act-row"><span class="act-label">Roles:</span><span class="act-val">Facilitador de conexiones, anfitriones, proyectos presentando.</span></div>
-          <div class="indicators">
-            <span class="ind-chip">Conexiones realizadas</span>
-            <span class="ind-chip">Mentorías generadas</span>
-            <span class="ind-chip">Alianzas formadas</span>
-          </div>
-        </div>
-      </div>
-        -->
-
-        <!-- ══════════════ Retos Interdisciplinarios inabilidato ══════════════ 
-      <div class="act-card">
-        <div class="act-head">
-          <span class="act-emoji">🧩</span>
-          <div class="act-name">Retos Interdisciplinarios</div>
-          <div class="act-tag">Innovación colaborativa</div>
-        </div>
-        <div class="act-body">
-          <div class="act-row"><span class="act-label">Objetivo:</span><span class="act-val">Resolver problemáticas reales usando talento de distintas disciplinas.</span></div>
-          <div class="act-row"><span class="act-label">Cómo:</span><span class="act-val">Reto planteado por institución o empresa, equipos mixtos, solución en 4 semanas.</span></div>
-          <div class="act-row"><span class="act-label">Roles:</span><span class="act-val">Tutor académico, líder de reto, equipos multidisciplinarios.</span></div>
-          <div class="indicators">
-            <span class="ind-chip">Disciplinas involucradas</span>
-            <span class="ind-chip">Soluciones presentadas</span>
-            <span class="ind-chip">Implementadas</span>
-          </div>
-        </div>
-      </div>
-        -->
-
+    <div id="ue-calendario" hidden>
+      <ol id="ue-meses"></ol>
+      <p class="ue-nota">Los meses corresponden a la planeación 2027. Los plazos de preparación son orientativos. Confirma con la Dirección de Desarrollo Empresarial (DDE) las fechas y sedes de tu unidad.</p>
     </div>
+    <nav class="ue-enlaces" aria-label="Más sobre la ruta">
+      <a href="#metodologia">Metodología 365</a>
+      <a href="documentos-2027/index.html#planeacion-p2" target="_blank" rel="noopener">Planeación 2027</a>
+      <a href="documentos-2027/index.html" target="_blank" rel="noopener">Biblioteca de manuales</a>
+      <a href="documentos-2027/actualizaciones.html" target="_blank" rel="noopener">Actualizaciones de NOVA</a>
+    </nav>
   </section>
 
   <!-- ══════════════ FOMENTO EMPRESARIAL ══════════════ -->
@@ -1170,7 +1070,7 @@ li<!DOCTYPE html>
 </div>
 
 
-  <script src="app.js"></script>
+  <script src="app.js?v=ue2027"></script>
 
 
 <!-- ══════════════ Lector PDF ══════════════ -->
@@ -1227,18 +1127,20 @@ li<!DOCTYPE html>
  <div id="nova-toolbar">
   <img src="piloto-ai/nova-avatar.svg" alt="" width="48" height="48">
   <div><strong id="nova-widget-title">NOVA 365</strong><small>Asistente de Emprende UAEMéx 365</small></div>
-  <button id="nova-expand" type="button" aria-pressed="false" aria-label="Ampliar chat" title="Ampliar chat">↗</button>
+  <button id="nova-expand" type="button" aria-pressed="false" aria-label="Ampliar chat" title="Ampliar chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
   <button id="nova-close" type="button" aria-label="Cerrar chat" title="Cerrar">×</button>
  </div>
- <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=43" referrerpolicy="same-origin"></iframe>
+ <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=44" referrerpolicy="same-origin"></iframe>
 </section>
 <script>
 (()=>{const trigger=document.getElementById("nova-launcher"),panel=document.getElementById("nova-window"),frame=document.getElementById("nova-frame"),close=document.getElementById("nova-close"),expand=document.getElementById("nova-expand");
-function resize(expanded){panel.dataset.expanded=String(expanded);expand.setAttribute("aria-pressed",String(expanded));const title=expanded?"Reducir chat":"Ampliar chat";expand.setAttribute("aria-label",title);expand.title=title;expand.textContent=expanded?"↙":"↗"}
+function resize(expanded){panel.dataset.expanded=String(expanded);expand.setAttribute("aria-pressed",String(expanded));const title=expanded?"Reducir chat":"Ampliar chat";expand.setAttribute("aria-label",title);expand.title=title;expand.querySelector("path").setAttribute("d", expanded ? "M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4" : "M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6")}
 expand.addEventListener("click",()=>resize(panel.dataset.expanded!=="true"));
 function toggle(open){panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));trigger.setAttribute("aria-label",open?"Cerrar el asistente NOVA 365":"Abrir el asistente NOVA 365");if(open){if(!frame.hasAttribute("src"))frame.src=frame.dataset.src;close.focus()}else trigger.focus()}
 trigger.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
 })();
 </script>
+<script src="ruta-2027/datos.js"></script>
+<script src="ruta-2027/ruta.js"></script>
 </body>
 </html>
