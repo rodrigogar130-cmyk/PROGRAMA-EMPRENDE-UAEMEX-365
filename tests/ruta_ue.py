@@ -93,6 +93,93 @@ class RutaUE(unittest.TestCase):
         expect(self.page.locator("#ue-ficha h3")).to_contain_text(PHASES[key])
         self.check_width()
 
+    def test_home_and_case_study(self):
+        self.page.set_viewport_size({"width": 360, "height": 680})
+        self.page.emulate_media(reduced_motion="reduce")
+        self.page.goto(self.base)
+        self.page.locator("#home .ue-inicio").click()
+        expect(self.page.locator("#ue-metodo-titulo")).to_be_focused()
+        self.check_width()
+        self.page.locator("#metodologia .ue-ejemplo .ue-principal").click()
+        answers = set()
+        for key, name in PHASES.items():
+            self.check_phase(key)
+            expect(self.page.locator("#ue-caso-titulo")).to_be_in_viewport()
+            expect(self.page.locator("#ue-fase-caso")).to_contain_text(name)
+            answer = self.page.locator("#ue-respuesta")
+            expect(answer).not_to_be_visible()
+            self.page.locator("#ue-caso summary").press("Enter")
+            expect(answer).to_be_visible()
+            answers.add(answer.inner_text())
+            self.page.locator("#ue-continuar").click()
+        self.assertEqual(len(answers), 6)
+        expect(self.page.locator("#ue-calendario")).to_be_visible()
+
+    def test_desktop_dropdown_and_mobile_focus(self):
+        self.page.set_viewport_size({"width": 1280, "height": 780})
+        self.page.goto(self.base)
+        nav = self.page.locator(".desktop-nav-group").filter(has_text="Unidades de Emprendimiento")
+        nav.locator(".desktop-nav-trigger").hover()
+        nav.locator('a[href="#actividades/stem"]').click()
+        expect(nav.locator(".desktop-dropdown")).to_be_hidden()
+        self.page.locator("#ue-ver-mapa").click()
+        self.check_phase("inspiration")
+        self.page.set_viewport_size({"width": 360, "height": 680})
+        self.page.locator("#ham").click()
+        self.page.locator('#nav-group-unidades [href="#actividades/stem"]').click()
+        expect(self.page.locator("#ue-titulo")).to_be_focused()
+        expect(self.page.locator("#sidebar")).to_have_js_property("inert", True)
+        self.page.keyboard.press("Tab")
+        expect(self.page.locator("#ue-ver-mapa")).to_be_focused()
+        self.page.keyboard.press("Enter")
+        self.page.locator('[data-parada="bootcamp"]').click()
+        tasks = self.page.locator("#ue-ver-tareas")
+        expect(tasks).to_contain_text("Bootcamp")
+        tasks.click()
+        expect(self.page.locator("#ue-ficha")).to_be_focused()
+        expect(self.page.locator("#ue-tareas")).to_be_in_viewport()
+
+    def test_nova_method_and_case(self):
+        self.page.goto(f"{self.base}piloto-ai/")
+        self.page.locator(".example").filter(has_text="metodología de Emprende").click()
+        self.page.locator("#send").click()
+        guide = self.page.locator(".assistant").last
+        expect(guide).to_contain_text("cinco pasos")
+        expect(guide).to_contain_text("cafetería")
+        expect(guide.locator(".sources a").first).to_have_attribute("href", "../index.html#metodologia")
+        guide.get_by_text("Ampliar respuesta").click()
+        expect(guide).to_contain_text("El caso práctico por fase")
+        for name in PHASES.values():
+            expect(guide).to_contain_text(name)
+
+    def test_nova_expand_preserves_context_and_draft(self):
+        self.page.goto(f'{self.base}piloto-ai/')
+        q = self.page.locator('#question')
+        respuestas = self.page.locator('.assistant')
+        for text in ['¿Qué establece la Edición STEM?', '¿Cómo se evalúa?', '¿Cómo se evalúa la convocatoria general?']:
+            q.fill(text)
+            self.page.locator('#send').click()
+        expect(respuestas.nth(1)).to_contain_text('Edición STEM')
+        expect(respuestas.nth(2)).to_contain_text('55 %')
+        q.fill('Mi otro borrador sobre robótica')
+        respuestas.nth(1).get_by_text('Ampliar respuesta').click()
+        expect(respuestas).to_have_count(4)
+        expect(respuestas.last).to_contain_text('Edición STEM')
+        expect(respuestas.last).to_contain_text('Antes de convocar')
+        expect(respuestas.last).not_to_contain_text('55 %')
+        expect(q).to_have_value('Mi otro borrador sobre robótica')
+        respuestas.nth(2).get_by_text('Ampliar respuesta').click()
+        expect(respuestas.last).to_contain_text('55 %')
+        expect(q).to_have_value('Mi otro borrador sobre robótica')
+
+    def test_nova_registration_variants(self):
+        self.page.goto(f'{self.base}piloto-ai/')
+        for text in ['¿Dónde me registro?', '¿Cómo puedo registrarme?', '¿Cuándo se cierran las inscripciones?', '¿Cuándo cierra la inscripción?', '¿Cómo me puedo registrar en Emprende UAEMéx 365?']:
+            self.page.locator('#reset').click()
+            self.page.locator('#question').fill(text)
+            self.page.locator('#send').click()
+            expect(self.page.locator('.assistant')).to_contain_text('fecha de cierre y el enlace de registro están pendientes')
+
     def test_deep_links_and_manuals(self):
         library = self.context.new_page()
         for key in PHASES:

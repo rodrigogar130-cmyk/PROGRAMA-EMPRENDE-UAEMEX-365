@@ -97,6 +97,7 @@
     texto('ue-verbo', fase.verbo);
     texto('ue-nombre', fase.nombre);
     texto('ue-objetivo', fase.objetivo);
+    texto('ue-ver-tareas', 'Ver tareas de ' + fase.nombre + ' ↓');
     porId('ue-estado').hidden = !fase.propuesta;
     mostrarTareas(fase);
     texto('ue-evidencia', fase.evidencia);
@@ -105,6 +106,16 @@
     texto('ue-apoyo-titulo', 'Cómo organizar ' + fase.nombre);
     texto('ue-preparacion', fase.preparacion);
     texto('ue-equipo', fase.equipo);
+    porId('ue-caso').open = false;
+    const volver = porId('ue-fase-caso');
+    volver.href = '#actividades/' + fase.id;
+    volver.textContent = 'Fase ' + (i + 1) + ' · ' + fase.nombre + ' ↑';
+    texto('ue-caso-titulo', fase.caso.pregunta);
+    texto('ue-respuesta', fase.caso.respuesta);
+    const siguiente = fases[i + 1];
+    const continuar = porId('ue-continuar');
+    continuar.href = '#actividades/' + (siguiente ? siguiente.id + '/caso' : 'calendario');
+    continuar.textContent = siguiente ? 'Continuar a ' + siguiente.nombre + ' →' : 'Consultar el seguimiento en el calendario →';
     porId('ue-recursos').replaceChildren(...fase.recursos.map(([nombre, url]) => enlaceExterno(nombre, url)));
     if (actualizarURL && i !== anterior && !reducida.matches && !paisaje.classList.contains('pausado')) {
       animarRecorrido(anterior, i);
@@ -113,6 +124,11 @@
   }
   porId('ue-anterior').onclick = () => seleccionar(indice - 1);
   porId('ue-siguiente').onclick = () => seleccionar(indice + 1);
+  porId('ue-ver-tareas').onclick = () => {
+    const ficha = porId('ue-ficha');
+    ficha.focus({preventScroll: true});
+    ficha.scrollIntoView({behavior: reducida.matches ? 'instant' : 'smooth'});
+  };
 
   function pausa(valor) {
     paisaje.classList.toggle('pausado', valor);
@@ -186,7 +202,7 @@
   probarSensor('seco');
 
   const vistas = {
-    mapa: ['Ruta de activación', '2027', 'Elige una fase para ver tareas y evidencias. Si trabajas en preparatoria, abre Edición STEM.'],
+    mapa: ['Ruta de activación', '2027', 'Explora las tareas y el caso práctico de cada fase. Para bachillerato, abre Edición STEM.'],
     calendario: ['Calendario', '2027', 'Enero es preparación interna. La etapa I va de febrero a mayo y la etapa II, de junio a septiembre, para proyectos seleccionados.'],
     convocatoria: ['Convocatoria', '2027', bases.objetivo],
     stem: ['Edición', 'STEM', 'Guía 2027 para responsables de Unidades de Emprendimiento de bachillerato.']
@@ -217,27 +233,36 @@
     };
   }
 
-  function abrirRuta() {
-    const [seccion, destino] = location.hash.slice(1).split('/');
+  function abrirRuta(evento) {
+    const [seccion, destino, apartado] = location.hash.slice(1).split('/');
     if (seccion === 'metodologia') goTo(seccion);
     else if (seccion === 'actividades') {
       goTo(seccion);
       const nombre = Object.hasOwn(vistas, destino) ? destino : 'mapa';
       vista(nombre);
       if (nombre === 'mapa') seleccionar(Math.max(0, fases.findIndex(fase => fase.id === destino)), false);
+      if (apartado === 'caso' && fases[indice].id === destino) {
+        const titulo = porId('ue-caso-titulo');
+        titulo.focus({preventScroll: true});
+        titulo.closest('aside').scrollIntoView({block: 'center', behavior: 'instant'});
+        return;
+      }
     } else if (!seccion && document.querySelector('.ue.active')) {
       goTo('home');
     } else return;
+    if (evento && !document.activeElement?.closest('.ue-vistas')) {
+      document.querySelector('.ue.active h2')?.focus({preventScroll: true});
+    }
     window.scrollTo({top: 0, behavior: 'instant'});
   }
   window.addEventListener('hashchange', abrirRuta);
   // Un enlace al destino ya abierto también debe cerrar el menú móvil.
-  document.querySelectorAll('a[href^="#actividades"], a[href="#metodologia"]').forEach(link => {
+  document.querySelectorAll('a[href^="#actividades"], a[href="#metodologia"], #ue-fase-caso').forEach(link => {
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       if (link.hash === location.hash) {
         e.preventDefault();
-        abrirRuta();
+        abrirRuta(e);
       }
       // El menú de escritorio se mantiene desplegado mientras conserva el foco.
       if (link.closest('.desktop-dropdown')) link.blur();

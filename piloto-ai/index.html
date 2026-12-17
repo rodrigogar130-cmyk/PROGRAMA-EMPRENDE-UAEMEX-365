@@ -131,6 +131,9 @@ function sourceHref(source) {
   try { url = new URL(source.url); } catch { return; }
   if (url.origin !== "https://rodrigogar130-cmyk.github.io") return;
   const library = "/PROGRAMA-EMPRENDE-UAEMEX-365/documentos-2027/";
+  if (url.pathname === "/PROGRAMA-EMPRENDE-UAEMEX-365/index.html" && url.hash === "#metodologia") {
+    return "../index.html#metodologia";
+  }
   if (url.pathname !== library + "index.html" && url.pathname !== library) return url.href;
   const known = /^#(academy|hackathon|inspiration|planeacion|alineacion|pasarela|bootcamp|rubrica|convocatoria|moderador)(-p\d+)?$/.exec(url.hash);
   if (!known) return url.href;
@@ -138,23 +141,29 @@ function sourceHref(source) {
   if (!known[2] && page) url.hash += "-p" + page[0];
   return "../documentos-2027/index.html" + url.hash;
 }
-function append(role,body,sources=[],question="",exportQuestion=null){const node=document.createElement("article");node.className="bubble "+role;if(role==="assistant"){const label=document.createElement("div");label.className="assistant-label";const avatar=document.createElement("img");avatar.src="nova-avatar.svg";avatar.alt="";avatar.width=32;avatar.height=32;label.append(avatar,document.createTextNode("NOVA 365"));node.append(label)}const content=document.createElement("div");content.className="answer-content";if(role==="assistant")renderAnswer(content,body);else content.textContent=body;node.append(content);if(sources.length){const refs=document.createElement("details");refs.className="sources";const summary=document.createElement("summary");summary.textContent="Consultar fuentes ("+sources.length+")";refs.append(summary);for(const s of sources){const a=document.createElement("a");a.textContent="["+s.id+"] "+s.title+" · "+s.page;const href=sourceHref(s);if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}refs.append(a)}node.append(refs)}if(role==="assistant"&&question&&sources.length){const tools=document.createElement("div");tools.className="answer-actions";const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="Ampliar respuesta";more.onclick=()=>{if(busy)return;$("question").value=question;detailNext=true;$("form").requestSubmit()};const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Copiar";copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="Copiado"}catch{copy.textContent="No se pudo copiar"}};tools.append(more,copy);node.append(tools)}if(role==="assistant"&&exportQuestion!==null&&typeof body==="string"&&body.trim())documentActions(node,body,exportQuestion,sources);$("messages").append(node);node.scrollIntoView({behavior:"smooth",block:"start"})}
+function append(role,body,sources=[],question="",exportQuestion=null){const node=document.createElement("article");node.className="bubble "+role;if(role==="assistant"){const label=document.createElement("div");label.className="assistant-label";const avatar=document.createElement("img");avatar.src="nova-avatar.svg";avatar.alt="";avatar.width=32;avatar.height=32;label.append(avatar,document.createTextNode("NOVA 365"));node.append(label)}const content=document.createElement("div");content.className="answer-content";if(role==="assistant")renderAnswer(content,body);else content.textContent=body;node.append(content);if(sources.length){const refs=document.createElement("details");refs.className="sources";const summary=document.createElement("summary");summary.textContent="Consultar fuentes ("+sources.length+")";refs.append(summary);for(const s of sources){const a=document.createElement("a");a.textContent="["+s.id+"] "+s.title+" · "+s.page;const href=sourceHref(s);if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}refs.append(a)}node.append(refs)}if(role==="assistant"&&question&&sources.length){const tools=document.createElement("div");tools.className="answer-actions";const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="Ampliar respuesta";more.onclick=()=>sendQuestion(question,true,body);const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Copiar";copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="Copiado"}catch{copy.textContent="No se pudo copiar"}};tools.append(more,copy);node.append(tools)}if(role==="assistant"&&exportQuestion!==null&&typeof body==="string"&&body.trim())documentActions(node,body,exportQuestion,sources);$("messages").append(node);node.scrollIntoView({behavior:"smooth",block:"start"})}
 function appendRetry(message,sources,q,detail,retryable){append("assistant",message,sources);if(!retryable)return;const node=$("messages").lastElementChild;const actions=document.createElement("div");actions.className="answer-actions";const button=document.createElement("button");button.type="button";button.className="secondary";button.textContent="↻ Reintentar consulta";button.onclick=()=>{if(busy)return;const current=$("question").value.trim();if(current&&current!==q){$("status").textContent="Tienes otra pregunta escrita. Envíala o limpia el campo para reintentar."; $("question").focus();return;} $("question").value=q;detailNext=detail;button.disabled=true;$("form").requestSubmit()};const library=document.createElement("a");library.href="../documentos-2027/";library.target="_blank";library.rel="noopener noreferrer";library.textContent="Consultar biblioteca";library.className="retry-library";actions.append(button,library);node.append(actions)}
 document.querySelectorAll(".example").forEach(b=>b.onclick=()=>{$("question").value=b.textContent;$("question").focus()});
-$("form").onsubmit = async event => {
+$("form").onsubmit = event => {
   event.preventDefault();
   if (busy || !reviewSession) return;
   const q = $("question").value.trim();
   if (!q) return;
   const detail = detailNext;
   detailNext = false;
+  $("question").value = "";
+  sendQuestion(q, detail);
+};
+
+// Ampliar una respuesta anterior conserva su contexto y deja intacto el borrador.
+async function sendQuestion(q, detail, previous = turns.at(-1)?.answer) {
+  if (busy || !reviewSession) return;
   busy = true;
   $("send").disabled = $("reset").disabled = true;
   $("suggest").classList.add("hidden");
-  $("question").value = "";
   append("user", q);
   try {
-    const guide = window.NovaRuta?.consulta(q, detail, turns.at(-1)?.answer);
+    const guide = window.NovaRuta?.consulta(q, detail, previous);
     if (guide) {
       append("assistant", guide.answer, guide.sources, detail ? "" : q, q);
       remember(q, guide.answer);
@@ -188,8 +197,8 @@ $("form").onsubmit = async event => {
     $("status").textContent = "";
     $("question").focus({preventScroll:true});
   }
-};
+}
 </script>
-<script src="../ruta-2027/datos.js?v=2"></script>
-<script src="nova-ruta.js?v=2"></script>
+<script src="../ruta-2027/datos.js?v=3"></script>
+<script src="nova-ruta.js?v=3"></script>
 </body></html>

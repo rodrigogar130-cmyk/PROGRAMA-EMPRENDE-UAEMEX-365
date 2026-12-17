@@ -3,6 +3,10 @@
 window.rutaUE = [
   {
     id: 'inspiration', etapa: 'I', nombre: 'Inspiration Days', mes: 'Febrero', verbo: 'Detecta',
+    caso: {
+      pregunta: 'En la cafetería sobra comida. ¿Cómo convertirías esa observación en una prueba de siete días?',
+      respuesta: 'Con permiso del personal, el grupo mide cuánta comida sobra por plato al servir una porción única. Después ofrece dos tamaños de porción y vuelve a medir. ¿Qué cambió?'
+    },
     objetivo: 'Identifica a estudiantes con interés en emprender a partir de experiencias reales y un primer reto.',
     tareas: [
       'Invita a panelistas y elige quién modera.',
@@ -21,6 +25,10 @@ window.rutaUE = [
   },
   {
     id: 'hackathon', etapa: 'I', nombre: 'Hackathon', mes: 'Marzo', verbo: 'Canaliza',
+    caso: {
+      pregunta: 'Si el reto asignado es reducir el desperdicio de comida, ¿a quién integrarías al equipo?',
+      respuesta: 'Una persona conversa con los comensales, otra diseña una forma de elegir la porción y otra compara los residuos por plato. Acuerdan quién coordina la prueba y quién presenta lo aprendido.'
+    },
     objetivo: 'Forma equipos con habilidades complementarias para proponer y probar soluciones a problemas reales.',
     tareas: [
       'Revisa los retos presentados o asignados.',
@@ -36,6 +44,10 @@ window.rutaUE = [
   },
   {
     id: 'academy', etapa: 'I', nombre: 'Emprende Academy', mes: 'Abril', verbo: 'Forma',
+    caso: {
+      pregunta: 'Los comensales dudan al elegir la porción. ¿Qué podría probar el equipo?',
+      respuesta: 'El equipo escucha a los comensales y prepara un menú con una foto de cada tamaño. Reparte las tareas de la prueba, calcula el costo de imprimir el menú y documenta los ajustes en Moodle.'
+    },
     objetivo: 'Acompaña a los equipos en Moodle para que apliquen los cuatro cursos a su proyecto del Hackathon.',
     tareas: [
       'Comprueba el acceso a la plataforma.',
@@ -51,6 +63,10 @@ window.rutaUE = [
   },
   {
     id: 'bootcamp', etapa: 'I', nombre: 'Bootcamp', mes: 'Mayo', verbo: 'Da continuidad',
+    caso: {
+      pregunta: '¿Qué mostrarías en el Demo Day para saber si el menú ayudó a reducir el desperdicio?',
+      respuesta: 'En la presentación final, el equipo muestra el menú, compara los gramos de comida sobrante por plato antes y después de usarlo y explica qué dijeron los comensales. Si los resultados son ambiguos, propone qué volver a medir.'
+    },
     objetivo: 'Acompaña a los equipos para que validen su solución y construyan un producto mínimo viable que se pueda probar en un máximo de 30 días.',
     tareas: [
       'Recupera las observaciones del jurado.',
@@ -70,6 +86,10 @@ window.rutaUE = [
   },
   {
     id: 'alineacion', etapa: 'II', actividad: 'Alineación y mentorías', nombre: 'Alineación DDE', mes: 'Junio', verbo: 'Diagnostica', propuesta: true,
+    caso: {
+      pregunta: 'El equipo ganó en su sede. ¿Qué apoyo necesita antes de probar el menú en otra cafetería?',
+      respuesta: 'El equipo necesita saber si el ahorro compensa los costos. En la reunión acuerdan que una integrante revisará las cifras con una persona mentora. Fijan una fecha y anotan en la minuta que entregará una tabla de costos por plato.'
+    },
     objetivo: 'Identifica con la Dirección de Desarrollo Empresarial qué apoyo necesita cada equipo ganador del Bootcamp.',
     tareas: [
       'Reúne las fichas y presentaciones.',
@@ -85,6 +105,10 @@ window.rutaUE = [
   },
   {
     id: 'pasarela', etapa: 'II', actividad: 'Encuentro con aliados estratégicos', nombre: 'Pasarela de Negocios', mes: 'Julio', verbo: 'Activa', propuesta: true,
+    caso: {
+      pregunta: 'Otra cafetería quiere conocer el menú. ¿Cómo convertirías ese interés en un acuerdo verificable?',
+      respuesta: 'El equipo propone una prueba piloto con fecha, responsables y una forma de medir el desperdicio. Registra lo que acepta la cafetería y lo confirma por escrito. Si obtiene la autorización para avanzar, prepara su salida al mercado.'
+    },
     objetivo: 'Conecta a los equipos que pasaron por Alineación con empresas aliadas y convierte sus comentarios en un plan de acción.',
     tareas: [
       'Actualiza las fichas y coordina la agenda.',
@@ -105,7 +129,7 @@ window.agendaUE = [
   {mes: 'Enero', nombre: 'Convocatoria y capacitación', pagina: 5,
     preparacion: 'Preparación interna de las unidades, previa al programa. Revisa el método y las políticas del asesor. Prepara Inspiration Days y anticipa los retos del Hackathon.'},
   ...window.rutaUE,
-  {mes: 'Agosto', etapa: 'II', actividad: 'Salida al mercado', nombre: 'Lanzamiento al mercado', pagina: 15,
+  {mes: 'Agosto', etapa: 'II', nombre: 'Salida al mercado', pagina: 15,
     preparacion: 'Acompaña a los proyectos liberados en la Pasarela. Definan clientes y tamaño del mercado, insumos, proceso, roles, agenda y punto de equilibrio.'},
   {mes: 'Septiembre', etapa: 'II', actividad: 'Premiación', nombre: 'Impulso TUAEMéx 2027', pagina: 16,
     preparacion: 'Presenta a los equipos ganadores del Bootcamp para la premiación. Revisa sus metas semanales, la capacitación y el registro de sus finanzas.'}

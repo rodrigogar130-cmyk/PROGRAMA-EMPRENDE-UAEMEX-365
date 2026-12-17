@@ -61,7 +61,7 @@
     const school = /\b(stem|academia steam|prepas?|preparatorias?|bachillerato|medi[oa] superior|planteles)\b/.test(text);
     const aliases = /\b(encuentro con aliados|alineacion y mentorias)\b/.test(text);
     const phaseSpecific = /\b(hackathon|inspiration|academy|bootcamp|demo day|pasarela|alineacion)\b/.test(text);
-    const registrationQuery = /\b(registr(?:o|arme|an|arse)|inscri\w+|fecha de cierre|cierra|cierre del registro|formulario oficial)\b/.test(text);
+    const registrationQuery = /\b(registr(?:o|ar|arme|an|arse|arnos)|inscri\w+|fecha de cierre|cierra|cierre del registro|formulario oficial)\b/.test(text);
     const evaluation = /\b(evaluacion|evaluan?|califican?|rubrica|ponderaciones?|puntajes?|madurez|porcentajes?|55|45)\b/.test(text);
     const locations = /\b(sedes?|espacios academicos|facultades|centros universitarios)\b/.test(text);
     const dates = aliases || /\b(etapas?|duracion|dura|inicia|empieza|termina|periodo|enero|meses|fechas)\b/.test(text);
@@ -86,7 +86,8 @@
 
     const briefQuery = /\b(sedes|espacios academicos|como me registro|como me inscribo|enlace de registro|fecha de cierre|criterios de evaluacion|niveles de madurez|cuantos integrantes|personas por equipo|etapas|quien(?:es)? (?:pueden? )?participar)\b(?: (?:participan|participantes|hay|son|tiene|en 2027|en el equipo|por equipo|2027))?[?.! ]*$/.test(text);
     const directQuery = /\b(fecha de cierre del registro|facultad no es sede|como se evalua|cuales son los entregables|cuando cierra el registro|que documentos debo entregar|como se califica)\b[?.! ]*$/.test(text);
-    if (!exact && !hasCall && !aliases && !briefQuery && !directQuery && !(related && (scope || previous.startsWith('### Convocatoria 2027')))) return;
+    const directRegistration = /\b(?:(?:como|donde|cuando) (?:me (?:registro|inscribo|puedo (?:registrar|inscribir))|(?:puedo |debo )?(?:registrarme|inscribirme))|cuando (?:se )?cierran? (?:la inscripcion|las inscripciones|el registro)|(?:enlace|link) (?:de|para el) (?:registro|inscripcion))\b[?.! ]*$/.test(text);
+    if (!exact && !hasCall && !aliases && !briefQuery && !directQuery && !directRegistration && !(related && (scope || previous.startsWith('### Convocatoria 2027')))) return;
 
     const overview = exact || detail || !related;
     const sources = [basesSource(1)];
@@ -126,13 +127,34 @@
     if (phases.some(item => item.pregunta === question)) return;
     const bases = consultaBases(question, text, detail, previous);
     if (bases) return bases;
-    const general = /\b(ruta|calendario|programacion|fases|metodologia|mes a mes)\b/.test(text);
+    const general = /\b(ruta|calendario|programacion|fases|metodologia|cinco pasos|5 pasos|mes a mes)\b/.test(text);
     const program = /\b(2027|emprende|unidades de emprendimiento|365)\b/.test(text);
     if (!general || !program || /\b(stem|prepas?|preparatorias?|bachillerato)\b/.test(text)) return;
     const otherTopic = /\b(un evento|lenguajes?|fomento|incubacion|concurso|scrum|lean|finanzas|design thinking|moodle|registro|convocatoria|fecha exacta|horario|costos?|presupuesto|formato|rubrica|guion|checklist|compara|diferencias?|requisitos?|personaliza|plantilla|ejemplo|adapta|disena|evalua)\b/.test(text);
     if (otherTopic) return;
     const specific = /\b(hackathon|inspiration|academy|bootcamp|alineacion|pasarela|demo day|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre)\b/.test(text);
     if (specific && !/mes a mes|enero a septiembre/.test(text)) return;
+
+    if (/\b(metodologia|cinco pasos|5 pasos)\b/.test(text) && !/\b(calendario|mes a mes|programacion|fases|ruta)\b/.test(text)) {
+      const lines = [
+        '### Cómo acompañar a un equipo en cinco pasos',
+        'Prueba estos pasos de la metodología de Emprende 365 [1] con un ejemplo de la cafetería universitaria.',
+        '- **1. Detecta el interés.** Pregunta al grupo qué problema quiere investigar. Por ejemplo, ¿por qué sobra comida en los platos?',
+        '- **2. Diagnostica los perfiles.** Observa quién escucha, quién propone soluciones y quién sabe medir resultados.',
+        '- **3. Integra el equipo.** Acuerden quién hablará con los comensales, preparará la prueba, coordinará las tareas y presentará los resultados.',
+        '- **4. Activa el proyecto.** Con permiso del personal, prueben si ofrecer dos tamaños de porción reduce el desperdicio.',
+        '- **5. Da seguimiento.** Comparen los residuos por plato antes y después. Registren qué cambió, qué opinan los usuarios y qué van a probar después.',
+        'Pueden repetir los pasos según lo que aprendan. En el mapa encontrarás las seis fases de febrero a julio [2] con tareas y evidencias para cada una.'
+      ];
+      if (detail) {
+        lines.push('### El caso práctico por fase');
+        for (const phase of phases) lines.push('- **' + phase.nombre + '**. ' + phase.caso.respuesta);
+      }
+      return {answer: lines.join('\n'), sources: [
+        {id: 1, title: 'Metodología 365', page: 'Cinco pasos', url: new URL('../index.html#metodologia', library).href},
+        source(2, 'Planeación 2027 · Seis fases', 'planeacion', 2)
+      ]};
+    }
 
     const sources = [
       source(1, 'Planeación 2027 · Seis fases', 'planeacion', 2),
