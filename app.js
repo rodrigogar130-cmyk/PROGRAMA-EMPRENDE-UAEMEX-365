@@ -140,16 +140,49 @@ navGroupToggles.forEach(toggle => {
 
 openGroupForSection(document.querySelector('.section.active')?.id);
 
+  // Los enlaces fuera de la pantalla no deben recibir el foco del teclado.
+  const mobileLayout = matchMedia('(max-width: 900px)');
   function setMobileMenu(open) {
+    const hadFocus = sidebar.contains(document.activeElement);
     sidebar.classList.toggle('open', open);
+    sidebar.inert = mobileLayout.matches && !open;
     sidebarOverlay.classList.toggle('active', open);
     sidebarOverlay.setAttribute('aria-hidden', String(!open));
     hamburger.setAttribute('aria-expanded', String(open));
     hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     document.body.classList.toggle('sidebar-open', open);
+    if (open) sidebarClose.focus({preventScroll: true});
+    else if (mobileLayout.matches && hadFocus) hamburger.focus({preventScroll: true});
   }
+  setMobileMenu(false);
+  mobileLayout.addEventListener('change', () => setMobileMenu(false));
+
+  // Al seleccionar una opción, el cursor aún puede estar sobre el desplegable.
+  document.querySelectorAll('.desktop-nav-group').forEach(group => {
+    const trigger = group.querySelector('.desktop-nav-trigger');
+    const close = () => group.classList.add('nav-elegida');
+    const enable = () => group.classList.remove('nav-elegida');
+    group.querySelector('.desktop-dropdown').addEventListener('click', e => {
+      if (!e.target.closest('.nav-item')) return;
+      close();
+      if (group.contains(document.activeElement)) document.activeElement.blur();
+    });
+    group.addEventListener('pointerleave', enable);
+    trigger.addEventListener('click', enable);
+    trigger.addEventListener('focus', enable);
+    group.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        trigger.focus();
+        close();
+      }
+    });
+  });
 
   function goTo(id, closeMobile = true) {
+    // Al salir de la ruta, evita que recargar la página reabra la fase anterior.
+    if (id !== 'actividades' && id !== 'metodologia' && /^#(actividades|metodologia)(\/|$)/.test(location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     sections.forEach(s => s.classList.remove('active'));
     const target = document.getElementById(id);
     if (target) { target.classList.add('active'); window.scrollTo(0,0); }
@@ -172,6 +205,7 @@ openGroupForSection(document.querySelector('.section.active')?.id);
 
   navItems.forEach(item => {
     item.addEventListener('click', e => {
+      if (item.dataset.section === 'actividades' || item.dataset.section === 'metodologia') return;
       e.preventDefault();
       const togglesHomeSidebar = item.hasAttribute('data-home-sidebar-toggle');
       const willOpenHomeSidebar = togglesHomeSidebar
@@ -191,10 +225,6 @@ openGroupForSection(document.querySelector('.section.active')?.id);
   });
   sidebarClose.addEventListener('click', () => setMobileMenu(false));
   sidebarOverlay.addEventListener('click', () => setMobileMenu(false));
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900 && sidebar.classList.contains('open')) setMobileMenu(false);
-  });
 
   // ── MANUAL TABS ──
   document.querySelectorAll('.m-nav-item').forEach(item => {
@@ -752,7 +782,7 @@ const funnelPhaseData = {
   'fase-2': {
     eyebrow: 'Segunda fase',
     title: 'Unidades de Emprendimiento',
-    text: 'Activación de equipos, formación mediante Emprende UAEMéx 365, Hackathon, Bootcamp, Demo Day y desarrollo de proyectos con evidencia.'
+    text: 'Emprende UAEMéx 365 conecta Inspiration Days, Hackathon, Emprende Academy, Bootcamp con Demo Day, Alineación DDE y Pasarela de Negocios.'
   },
   'fase-3': {
     eyebrow: 'Tercera fase',
