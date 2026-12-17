@@ -2,7 +2,7 @@
 // ancla del manual en documentos-2027. Planeación 2027, pp. 2 y 9–14.
 window.rutaUE = [
   {
-    id: 'inspiration', nombre: 'Inspiration Days', mes: 'Febrero', verbo: 'Detecta',
+    id: 'inspiration', etapa: 'I', nombre: 'Inspiration Days', mes: 'Febrero', verbo: 'Detecta',
     objetivo: 'Identifica a estudiantes con interés en emprender a partir de experiencias reales y un primer reto.',
     tareas: [
       'Invita a panelistas y elige quién modera.',
@@ -20,22 +20,22 @@ window.rutaUE = [
     ]
   },
   {
-    id: 'hackathon', nombre: 'Hackathon', mes: 'Marzo', verbo: 'Canaliza',
+    id: 'hackathon', etapa: 'I', nombre: 'Hackathon', mes: 'Marzo', verbo: 'Canaliza',
     objetivo: 'Forma equipos con habilidades complementarias para proponer y probar soluciones a problemas reales.',
     tareas: [
-      'Reúne retos de aliados y admite ideas propias.',
-      'Integra equipos y coordina mentorías.',
+      'Revisa los retos presentados o asignados.',
+      'Valida equipos de hasta cinco y coordina mentorías.',
       'Organiza las presentaciones y la evaluación.'
     ],
     evidencia: 'Propuestas, rúbricas, acta de resultados y reporte para la DDE.',
     siguiente: 'Acuerda el seguimiento en Academy y envía a la DDE el expediente de los proyectos seleccionados.',
-    preparacion: 'Reserva de seis a ocho semanas de preparación. Puedes empezar en enero, en paralelo con Inspiration Days. Define aliados, retos, criterios y jurado antes de convocar.',
+    preparacion: 'Reserva de seis a ocho semanas de preparación. Puedes empezar en enero, en paralelo con Inspiration Days. Consulta el Banco Institucional de Retos Vigentes 2027. Si el equipo quiere cambiar de reto, debe justificarlo y obtener autorización de la coordinación.',
     equipo: 'El equipo identifica a su usuario, contrasta la hipótesis, diseña un producto mínimo viable y presenta su propuesta en tres a cinco minutos.',
     pregunta: '¿Cómo preparo el Hackathon 2027 desde el banco de retos hasta la selección y canalización de equipos? Incluye plazos y evidencias.',
     recursos: [['Desafío interdisciplinario', 'PDF/Desafio_Interdisciplinario.pdf']]
   },
   {
-    id: 'academy', nombre: 'Emprende Academy', mes: 'Abril', verbo: 'Forma',
+    id: 'academy', etapa: 'I', nombre: 'Emprende Academy', mes: 'Abril', verbo: 'Forma',
     objetivo: 'Acompaña a los equipos en Moodle para que apliquen los cuatro cursos a su proyecto del Hackathon.',
     tareas: [
       'Comprueba el acceso a la plataforma.',
@@ -50,8 +50,8 @@ window.rutaUE = [
     recursos: [['Cursos y estructura', 'documentos-2027/index.html#academy-p3'], ['Entregas en Moodle', 'documentos-2027/index.html#academy-p5']]
   },
   {
-    id: 'bootcamp', nombre: 'Bootcamp', mes: 'Mayo', verbo: 'Da continuidad',
-    objetivo: 'Ayuda a los equipos seleccionados en el Hackathon a validar su propuesta y construir un producto mínimo viable.',
+    id: 'bootcamp', etapa: 'I', nombre: 'Bootcamp', mes: 'Mayo', verbo: 'Da continuidad',
+    objetivo: 'Acompaña a los equipos para que validen su solución y construyan un producto mínimo viable que se pueda probar en un máximo de 30 días.',
     tareas: [
       'Recupera las observaciones del jurado.',
       'Coordina mentorías y pruebas con usuarios.',
@@ -59,7 +59,7 @@ window.rutaUE = [
     ],
     evidencia: 'Resumen ejecutivo, resultados de validación, prototipo y presentación final.',
     siguiente: 'Prepara los expedientes de los equipos ganadores para la Alineación con la DDE.',
-    preparacion: 'Elige el formato corto de dos días o el extendido de cuatro días a tres semanas. Confirma mentores, criterios y recursos. La rúbrica de consulta está pendiente de validación.',
+    preparacion: 'Elige el formato corto de dos días o el extendido de cuatro días a tres semanas. Confirma mentores, criterios y recursos. La convocatoria asigna 55 % al proyecto y 45 % al equipo. La rúbrica de consulta sigue pendiente de validación.',
     equipo: 'El equipo usa un método con al menos cinco usuarios en el formato corto, o dos métodos con al menos diez usuarios en el extendido. Presenta los ajustes y el plan de mercado en el Demo Day.',
     pregunta: 'Compara los dos formatos del Bootcamp 2027, la validación con usuarios, las evidencias y el Demo Day según el manual V3.',
     recursos: [
@@ -69,7 +69,7 @@ window.rutaUE = [
     ]
   },
   {
-    id: 'alineacion', nombre: 'Alineación DDE', mes: 'Junio', verbo: 'Diagnostica', propuesta: true,
+    id: 'alineacion', etapa: 'II', actividad: 'Alineación y mentorías', nombre: 'Alineación DDE', mes: 'Junio', verbo: 'Diagnostica', propuesta: true,
     objetivo: 'Identifica con la Dirección de Desarrollo Empresarial qué apoyo necesita cada equipo ganador del Bootcamp.',
     tareas: [
       'Reúne las fichas y presentaciones.',
@@ -84,7 +84,7 @@ window.rutaUE = [
     recursos: [['Acuerdos y compromisos', 'documentos-2027/index.html#alineacion-p7']]
   },
   {
-    id: 'pasarela', nombre: 'Pasarela de Negocios', mes: 'Julio', verbo: 'Activa', propuesta: true,
+    id: 'pasarela', etapa: 'II', actividad: 'Encuentro con aliados estratégicos', nombre: 'Pasarela de Negocios', mes: 'Julio', verbo: 'Activa', propuesta: true,
     objetivo: 'Conecta a los equipos que pasaron por Alineación con empresas aliadas y convierte sus comentarios en un plan de acción.',
     tareas: [
       'Actualiza las fichas y coordina la agenda.',
@@ -103,10 +103,47 @@ window.rutaUE = [
 // Los hitos fuera de febrero–julio acompañan a las seis fases sin renumerarlas.
 window.agendaUE = [
   {mes: 'Enero', nombre: 'Convocatoria y capacitación', pagina: 5,
-    preparacion: 'Revisa el método y las políticas del asesor. Organiza la difusión, el registro de asistencia y las encuestas. Prepara Inspiration Days y anticipa los retos del Hackathon.'},
+    preparacion: 'Preparación interna de las unidades, previa al programa. Revisa el método y las políticas del asesor. Prepara Inspiration Days y anticipa los retos del Hackathon.'},
   ...window.rutaUE,
-  {mes: 'Agosto', nombre: 'Lanzamiento al mercado', pagina: 15,
+  {mes: 'Agosto', etapa: 'II', actividad: 'Salida al mercado', nombre: 'Lanzamiento al mercado', pagina: 15,
     preparacion: 'Acompaña a los proyectos liberados en la Pasarela. Definan clientes y tamaño del mercado, insumos, proceso, roles, agenda y punto de equilibrio.'},
-  {mes: 'Septiembre', nombre: 'Impulso TUAEMéx 2027', pagina: 16,
+  {mes: 'Septiembre', etapa: 'II', actividad: 'Premiación', nombre: 'Impulso TUAEMéx 2027', pagina: 16,
     preparacion: 'Presenta a los equipos ganadores del Bootcamp para la premiación. Revisa sus metas semanales, la capacitación y el registro de sus finanzas.'}
 ];
+
+// Convocatoria Emprende UAEMéx 365, Promoción 2027. Las dos etapas de
+// participación se distinguen de las seis fases de la planeación del asesor.
+window.convocatoriaUE = {
+  id: 'convocatoria',
+  nombre: 'Convocatoria 2027',
+  pregunta: '¿Quiénes pueden participar en Emprende UAEMéx 365 según la convocatoria 2027, cómo se registran y cómo se evalúan las dos etapas?',
+  objetivo: 'De febrero a septiembre, el alumnado desarrolla soluciones para retos reales. Los proyectos ganadores de cada sede pasan a la segunda etapa con la Dirección de Desarrollo Empresarial (DDE).',
+  preparacion: 'La fecha de cierre y el enlace de registro están pendientes en la convocatoria. Al registrarte, identifica tu espacio académico, elige sede o categoría y conserva el comprobante.',
+  evidencia: 'Diagnóstico del reto, propuesta de solución, evidencias de validación, prototipo o producto mínimo viable (MVP), resumen ejecutivo y carpeta digital de evidencias.',
+  planteles: [
+    'Lic. Adolfo López Mateos',
+    'Cuauhtémoc',
+    'Dr. Ángel María Garibay Kintana'
+  ],
+  sedes: [
+    'Facultad de Ciencias de la Conducta',
+    'Facultad de Medicina',
+    'Facultad de Contaduría y Administración',
+    'Facultad de Ingeniería',
+    'Facultad de Turismo y Gastronomía',
+    'Facultad de Arquitectura y Diseño',
+    'Facultad de Geografía',
+    'Facultad de Humanidades',
+    'Centro Universitario Texcoco',
+    'Centro Universitario del Valle de México',
+    'Centro Universitario de Temascaltepec'
+  ],
+  stem: {
+    id: 'stem',
+    nombre: 'Edición STEM',
+    pregunta: 'Soy responsable de una Unidad de Emprendimiento de bachillerato. ¿Qué planteles participan en la Edición STEM 2027, qué actividades puedo preparar y quién define la evaluación?',
+    objetivo: 'En la preparatoria, el alumnado aplica ciencia, tecnología, ingeniería y matemáticas para resolver un problema real. La edición integra innovación y emprendimiento con la colaboración de Academia STEAM y especialistas en robótica.',
+    preparacion: 'El Departamento de Unidades de Emprendimiento de la DDE y los responsables de bachillerato definirán en conjunto los lineamientos, las actividades y los mecanismos de evaluación de esta edición.',
+    evidencia: 'Como apoyo didáctico, el alumnado puede registrar sus pruebas y explicar qué cambió en su prototipo. Los entregables específicos quedan sujetos a los lineamientos de la Edición STEM.'
+  }
+};

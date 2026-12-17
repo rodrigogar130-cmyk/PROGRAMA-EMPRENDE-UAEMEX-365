@@ -6,6 +6,10 @@
 .chat-tools>*{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;min-height:42px}
 #route-map{background:#1b4837;color:white;border-radius:9px;text-decoration:none;font-weight:650}
 #route-map:hover{background:#28644c}
+#route-bases:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#route-bases a{padding:8px;border-radius:9px;text-align:center;font-size:13px;font-weight:650;line-height:1.3;background:#fff;border:1px solid #d1ddd4;color:#174536;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#route-bases a:hover{text-decoration:underline}
+#route-bases #route-stem{background:#f5eddb;border-color:#e6d8b8;color:#634d1f}
 #route-guide,#route-context{color:#174536;font-size:14px;border-radius:12px;margin-top:12px;background:#edf2ec}
 #route-guide summary{cursor:pointer;font-weight:650;padding:12px 14px}
 #route-guide p{margin:0;padding:0 14px 14px}
@@ -51,15 +55,23 @@
   </a>
   <button class="secondary" id="reset">Nueva conversación</button>
 </div>
+<nav id="route-bases" aria-label="Accesos al mapa de actividades" hidden>
+  <a id="route-convocatoria">Convocatoria 2027</a>
+  <a id="route-stem">Edición STEM · Bachillerato</a>
+</nav>
 <details id="route-guide" hidden>
   <summary>Guía rápida de las seis fases</summary>
-  <p>Los meses son orientativos. Elige una actividad para ver las tareas y evidencias de tu Unidad de Emprendimiento en el mapa.</p>
+  <p>El programa va de febrero a septiembre. Estas seis fases de la guía llegan hasta julio. Elige una para ver las tareas y evidencias de tu unidad.</p>
   <ol id="route-steps"></ol>
   <p>Consulta la <a href="../documentos-2027/index.html#planeacion-p2" target="_blank" rel="noopener">planeación 2027</a> y confirma las fechas con la DDE.</p>
 </details>
 <section id="suggest"><div class="nova-intro"><img src="nova-avatar.svg" alt="" width="88" height="88"><h2>¡Hola! Soy NOVA 👋</h2></div><p>Te ayudo a planear las actividades de tu Unidad de Emprendimiento y a dar seguimiento a los equipos. ¿Qué estás preparando?</p>
 <p class="muted">Evita compartir datos personales de estudiantes o información confidencial.</p>
-<div class="actions"><button class="secondary example">¿Cómo organizo Inspiration Days?</button>
+<div class="actions">
+<button class="secondary example">¿Cómo acompaño la Edición STEM en bachillerato?</button>
+<button class="secondary example">¿Qué establece la convocatoria 2027?</button>
+<button class="secondary example">¿Qué sedes participan y cómo me registro?</button>
+<button class="secondary example">¿Cómo organizo Inspiration Days?</button>
 <button class="secondary example">¿Cómo preparo un Hackathon?</button>
 <button class="secondary example">¿Qué debo hacer en Emprende Academy?</button>
 <button class="secondary example">¿Cuál es la ruta de trabajo de 2027?</button>
@@ -112,7 +124,21 @@ const cards=document.createElement("div");cards.className="answer-cards";const h
 rows.forEach((row,index)=>{const card=document.createElement("div");card.className="answer-row-card";const indexLabel=document.createElement("div");indexLabel.className="answer-row-index";indexLabel.textContent="Registro "+String(index+1).padStart(2,"0");card.append(indexLabel);const fields=document.createElement("dl");fields.className="answer-row-fields";headers.forEach((header,i)=>{const field=document.createElement("div");field.className="answer-row-field"+(times[i]?" time-field":"");const dt=document.createElement("dt");inline(dt,header);const dd=document.createElement("dd");inline(dd,row[i]||"—");field.append(dt,dd);fields.append(field)});card.append(fields);cards.append(card)});layout.append(cards);return layout}
 function renderAnswer(root,body){let list=null;const lines=String(body).replace(/\r/g,"").split("\n");function split(line){const s=line.trim();return s.includes("|")?s.replace(/^\|/,"").replace(/\|$/,"").split(/(?<!\\)\|/).map(v=>v.trim().replace(/\\\|/g,"|")):null}for(let i=0;i<lines.length;i++){const line=lines[i].trim();if(!line){list=null;continue}if(/^[-*_]{3,}$/.test(line)||/^```/.test(line)){list=null;continue}const a=split(line),b=i+1<lines.length?split(lines[i+1]):null;if(a&&b&&a.length>=2&&a.length<=12&&a.length===b.length&&b.every(v=>/^:?-{3,}:?$/.test(v))){list=null;const rows=[];i++;while(i+1<lines.length){const row=split(lines[i+1]);if(!row||row.length!==a.length||!lines[i+1].trim())break;rows.push(row);i++}root.append(responsiveTable(a,rows));continue}const heading=line.match(/^#{1,6}\s+(.+)$/);const item=line.match(/^([-*+]|\d+[.)])\s+(.+)$/);if(heading){list=null;const el=document.createElement("h3");inline(el,heading[1]);root.append(el)}else if(item){const type=/^\d/.test(item[1])?"ol":"ul";if(!list||list.tagName.toLowerCase()!==type){list=document.createElement(type);root.append(list)}const li=document.createElement("li");inline(li,item[2]);list.append(li)}else{list=null;const p=document.createElement("p");inline(p,line);root.append(p)}}}
 function documentActions(node,body,question,sources){if(!window.NovaOffice)return;const box=document.createElement("div");box.className="document-actions";const title=document.createElement("span");title.className="doc-title";title.textContent="Descargar como documento editable";const actions=document.createElement("div");actions.className="actions";const note=document.createElement("small");note.className="doc-note";note.textContent="Borrador para revisar y adaptar. No es un formato oficial aprobado.";for(const [fmt,label,cls] of [["docx","↓ Word (.docx)","word"],["xlsx","↓ Excel (.xlsx)","excel"]]){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.onclick=()=>{try{window.NovaOffice.download(fmt,body,question,sources);note.textContent="Archivo preparado. Revisa la descarga de tu navegador."}catch(e){note.textContent="No se pudo preparar el archivo. Vuelve a intentarlo."}};actions.append(b)}box.append(title,actions,note);node.append(box)}
-function append(role,body,sources=[],question="",exportQuestion=null){const node=document.createElement("article");node.className="bubble "+role;if(role==="assistant"){const label=document.createElement("div");label.className="assistant-label";const avatar=document.createElement("img");avatar.src="nova-avatar.svg";avatar.alt="";avatar.width=32;avatar.height=32;label.append(avatar,document.createTextNode("NOVA 365"));node.append(label)}const content=document.createElement("div");content.className="answer-content";if(role==="assistant")renderAnswer(content,body);else content.textContent=body;node.append(content);if(sources.length){const refs=document.createElement("details");refs.className="sources";const summary=document.createElement("summary");summary.textContent="Consultar fuentes ("+sources.length+")";refs.append(summary);for(const s of sources){const a=document.createElement("a");a.textContent="["+s.id+"] "+s.title+" · "+s.page;try{const u=new URL(s.url);if(u.origin==="https://rodrigogar130-cmyk.github.io"){if(/^(#academy|#hackathon|#inspiration|#planeacion|#alineacion|#pasarela|#bootcamp|#rubrica)$/.test(u.hash)){const page=String(s.page).match(/\d+/);if(page)u.hash+="-p"+page[0]}a.href=u.href;a.target="_blank";a.rel="noopener noreferrer"}}catch{}refs.append(a)}node.append(refs)}if(role==="assistant"&&question&&sources.length){const tools=document.createElement("div");tools.className="answer-actions";const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="Ampliar respuesta";more.onclick=()=>{if(busy)return;$("question").value=question;detailNext=true;$("form").requestSubmit()};const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Copiar";copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="Copiado"}catch{copy.textContent="No se pudo copiar"}};tools.append(more,copy);node.append(tools)}if(role==="assistant"&&exportQuestion!==null&&typeof body==="string"&&body.trim())documentActions(node,body,exportQuestion,sources);$("messages").append(node);node.scrollIntoView({behavior:"smooth",block:"start"})}
+// Abre las citas de la biblioteca en esta versión del sitio, incluso antes de
+// desplegarla. Las exportaciones conservan los enlaces públicos permanentes.
+function sourceHref(source) {
+  let url;
+  try { url = new URL(source.url); } catch { return; }
+  if (url.origin !== "https://rodrigogar130-cmyk.github.io") return;
+  const library = "/PROGRAMA-EMPRENDE-UAEMEX-365/documentos-2027/";
+  if (url.pathname !== library + "index.html" && url.pathname !== library) return url.href;
+  const known = /^#(academy|hackathon|inspiration|planeacion|alineacion|pasarela|bootcamp|rubrica|convocatoria|moderador)(-p\d+)?$/.exec(url.hash);
+  if (!known) return url.href;
+  const page = String(source.page).match(/\d+/);
+  if (!known[2] && page) url.hash += "-p" + page[0];
+  return "../documentos-2027/index.html" + url.hash;
+}
+function append(role,body,sources=[],question="",exportQuestion=null){const node=document.createElement("article");node.className="bubble "+role;if(role==="assistant"){const label=document.createElement("div");label.className="assistant-label";const avatar=document.createElement("img");avatar.src="nova-avatar.svg";avatar.alt="";avatar.width=32;avatar.height=32;label.append(avatar,document.createTextNode("NOVA 365"));node.append(label)}const content=document.createElement("div");content.className="answer-content";if(role==="assistant")renderAnswer(content,body);else content.textContent=body;node.append(content);if(sources.length){const refs=document.createElement("details");refs.className="sources";const summary=document.createElement("summary");summary.textContent="Consultar fuentes ("+sources.length+")";refs.append(summary);for(const s of sources){const a=document.createElement("a");a.textContent="["+s.id+"] "+s.title+" · "+s.page;const href=sourceHref(s);if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}refs.append(a)}node.append(refs)}if(role==="assistant"&&question&&sources.length){const tools=document.createElement("div");tools.className="answer-actions";const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="Ampliar respuesta";more.onclick=()=>{if(busy)return;$("question").value=question;detailNext=true;$("form").requestSubmit()};const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Copiar";copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="Copiado"}catch{copy.textContent="No se pudo copiar"}};tools.append(more,copy);node.append(tools)}if(role==="assistant"&&exportQuestion!==null&&typeof body==="string"&&body.trim())documentActions(node,body,exportQuestion,sources);$("messages").append(node);node.scrollIntoView({behavior:"smooth",block:"start"})}
 function appendRetry(message,sources,q,detail,retryable){append("assistant",message,sources);if(!retryable)return;const node=$("messages").lastElementChild;const actions=document.createElement("div");actions.className="answer-actions";const button=document.createElement("button");button.type="button";button.className="secondary";button.textContent="↻ Reintentar consulta";button.onclick=()=>{if(busy)return;const current=$("question").value.trim();if(current&&current!==q){$("status").textContent="Tienes otra pregunta escrita. Envíala o limpia el campo para reintentar."; $("question").focus();return;} $("question").value=q;detailNext=detail;button.disabled=true;$("form").requestSubmit()};const library=document.createElement("a");library.href="../documentos-2027/";library.target="_blank";library.rel="noopener noreferrer";library.textContent="Consultar biblioteca";library.className="retry-library";actions.append(button,library);node.append(actions)}
 document.querySelectorAll(".example").forEach(b=>b.onclick=()=>{$("question").value=b.textContent;$("question").focus()});
 $("form").onsubmit = async event => {
@@ -128,7 +154,7 @@ $("form").onsubmit = async event => {
   $("question").value = "";
   append("user", q);
   try {
-    const guide = window.NovaRuta?.consulta(q, detail);
+    const guide = window.NovaRuta?.consulta(q, detail, turns.at(-1)?.answer);
     if (guide) {
       append("assistant", guide.answer, guide.sources, detail ? "" : q, q);
       remember(q, guide.answer);
@@ -164,6 +190,6 @@ $("form").onsubmit = async event => {
   }
 };
 </script>
-<script src="../ruta-2027/datos.js"></script>
-<script src="nova-ruta.js"></script>
+<script src="../ruta-2027/datos.js?v=2"></script>
+<script src="nova-ruta.js?v=2"></script>
 </body></html>

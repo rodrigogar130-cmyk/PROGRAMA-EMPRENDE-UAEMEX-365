@@ -22,7 +22,7 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css"/>
-  <link rel="stylesheet" href="ruta-2027/ruta.css"/>
+  <link rel="stylesheet" href="ruta-2027/ruta.css?v=2"/>
 </head>
 <body>
 
@@ -62,6 +62,8 @@
           <a class="nav-item" data-section="manual">Propósito e impacto</a>
           <a class="nav-item" href="#metodologia" data-section="metodologia">Metodología 365</a>
           <a class="nav-item" href="#actividades" data-section="actividades">Actividades de activación</a>
+          <a class="nav-item" href="#actividades/convocatoria">Convocatoria 2027</a>
+          <a class="nav-item" href="#actividades/stem">Edición STEM · Bachillerato</a>
           <a class="nav-item" data-section="herramientas">Herramientas digitales</a>
           <a class="nav-item" href="#actividades/calendario">Calendario UE 2027</a>
           <a class="nav-item" data-section="agenda-ue">Agenda UE 2026B</a>
@@ -121,6 +123,8 @@
         <a class="nav-item" data-section="manual"><span class="nav-icon">📋</span>Propósito e impacto</a>
         <a class="nav-item" href="#metodologia" data-section="metodologia"><span class="nav-icon">⚡</span>Metodología 365</a>
         <a class="nav-item" href="#actividades" data-section="actividades"><span class="nav-icon">🚀</span>Actividades de activación</a>
+        <a class="nav-item" href="#actividades/convocatoria"><span class="nav-icon" aria-hidden="true">📄</span>Convocatoria 2027</a>
+        <a class="nav-item" href="#actividades/stem"><span class="nav-icon" aria-hidden="true">🔬</span>Edición STEM · Bachillerato</a>
         <a class="nav-item" data-section="herramientas"><span class="nav-icon">🛠️</span>Herramientas digitales</a>
         <a class="nav-item" href="#actividades/calendario"><span class="nav-icon">📅</span>Calendario UE 2027</a>
         <a class="nav-item" data-section="agenda-ue"><span class="nav-icon">📅</span>Agenda UE 2026B</a>
@@ -347,7 +351,7 @@
             <div class="hero-identity-label">Activación emprendedora institucional<br><strong>Innovación universitaria todo el año</strong></div>
           </div>
           <div class="stats-bar">
-            <div class="stat"><span class="stat-n">5</span><div class="stat-l">Etapas metodológicas</div></div>
+            <div class="stat"><span class="stat-n">5</span><div class="stat-l">Pasos de acompañamiento</div></div>
             <div class="stat"><span class="stat-n">365</span><div class="stat-l">Días de acompañamiento</div></div>
           </div>
         </div>
@@ -470,7 +474,7 @@
     </header>
     <div class="ue-metodo">
       <h3>Cinco pasos para acompañar a un equipo</h3>
-      <p>Estos pasos se repiten según las necesidades del equipo. Para saber cuándo aplicar cada uno, consulta las seis fases de febrero a julio en el <a href="#actividades/calendario">calendario 2027</a>.</p>
+      <p>Estos pasos se repiten según las necesidades del equipo. La <a href="#actividades/convocatoria">convocatoria 2027</a> organiza el programa en dos etapas de febrero a septiembre. El <a href="#actividades/calendario">calendario del asesor</a> ubica las seis fases de trabajo y el seguimiento. Para preparatoria, consulta la <a href="#actividades/stem">Edición STEM</a>.</p>
       <ol>
         <li><div><h4>Detecta el interés</h4><p>Pregunta qué problema le preocupa a cada estudiante y qué estaría dispuesto a probar esta semana. Registra a quienes quieran continuar.</p></div><a href="#actividades/inspiration">Inspiration Days →</a></li>
         <li><div><h4>Diagnostica los perfiles</h4><p>Observa cómo escucha, aprende y responde cada integrante a los errores. Identifica qué habilidades aporta y en cuáles necesita apoyo.</p></div><a href="#actividades/hackathon">Hackathon →</a></li>
@@ -493,7 +497,7 @@
     <header class="ue-encabezado">
       <div>
         <p class="ue-ceja">Unidades de Emprendimiento · Emprende UAEMéx 365</p>
-        <h2 id="ue-titulo">Ruta de activación <span>2027</span></h2>
+        <h2 id="ue-titulo"><b>Ruta de activación</b> <span>2027</span></h2>
         <p id="ue-intro">Elige una de las seis fases para ver qué preparar, qué evidencias reunir y cómo continuar.</p>
       </div>
       <div class="ue-vistas" role="group" aria-label="Vista de la ruta">
@@ -502,6 +506,12 @@
         </button>
         <button id="ue-ver-calendario" aria-controls="ue-calendario" aria-pressed="false" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Calendario
+        </button>
+        <button id="ue-ver-convocatoria" aria-controls="ue-convocatoria" aria-pressed="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2ZM14 3v6h6M8 12h8m-8 4h6"/></svg>Convocatoria
+        </button>
+        <button id="ue-ver-stem" aria-controls="ue-stem" aria-pressed="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8m-6 4h.1m3 1h.1"/></svg>Edición STEM
         </button>
       </div>
     </header>
@@ -532,9 +542,9 @@
 
         <article id="ue-ficha" aria-labelledby="ue-nombre">
           <div id="ue-fase" aria-live="polite" aria-atomic="true">
-            <div class="ue-etiquetas"><span id="ue-mes"></span><span id="ue-verbo"></span></div>
+            <div class="ue-etiquetas"><span id="ue-mes"></span><span id="ue-etapa"></span><span id="ue-verbo"></span></div>
             <h3 id="ue-nombre"></h3>
-            <p id="ue-estado" hidden>Propuesta pendiente de validación por la DDE</p>
+            <p id="ue-estado" hidden>Manual operativo pendiente de validación por la DDE</p>
             <p id="ue-objetivo"></p>
           </div>
           <div class="ue-lista">
@@ -554,6 +564,7 @@
       </div>
       <div id="ue-apoyo">
         <h3 id="ue-apoyo-titulo"></h3>
+        <p id="ue-alias" hidden></p>
         <div class="ue-apoyo-grid">
           <div><h4>Preparación de la unidad</h4><p id="ue-preparacion"></p></div>
           <div><h4>Participación estudiantil</h4><p id="ue-equipo"></p></div>
@@ -564,8 +575,158 @@
     </div>
     <div id="ue-calendario" hidden>
       <ol id="ue-meses"></ol>
-      <p class="ue-nota">Los meses corresponden a la planeación 2027. Los plazos de preparación son orientativos. Confirma con la Dirección de Desarrollo Empresarial (DDE) las fechas y sedes de tu unidad.</p>
+      <p class="ue-nota">Los meses del programa corresponden a la convocatoria 2027. Los plazos de preparación de los manuales son orientativos. Confirma con la Dirección de Desarrollo Empresarial (DDE) las fechas y sedes de tu unidad.</p>
     </div>
+    <div id="ue-convocatoria" hidden>
+      <div class="ue-bases">
+        <article class="ue-bloque ue-inscripcion">
+          <p class="ue-ceja">Bases primera y tercera</p>
+          <h3>Quiénes pueden participar</h3>
+          <p>Alumnado de nivel superior y posgrado de la UAEMéx. Para nivel medio superior, consulta los tres planteles de la <a href="#actividades/stem">Edición STEM de bachillerato</a>.</p>
+          <p>Se permite participar de forma individual o en equipos interdisciplinarios de <strong>hasta cinco integrantes</strong>. Se recomienda trabajar en equipo. La persona responsable de la unidad valida su integración.</p>
+          <p>Los proyectos ganadores del Concurso Emprendedor UAEMéx ingresan directamente al programa por medio del Departamento de Unidades de Emprendimiento.</p>
+          <details class="ue-detalle">
+            <summary>Ver los 11 espacios académicos de la base séptima</summary>
+            <ul id="ue-sedes"></ul>
+            <p>Si tu espacio no aparece, consulta una sede cercana o contacta al Departamento de Unidades de Emprendimiento. La atención depende de la disponibilidad y los lineamientos institucionales.</p>
+          </details>
+        </article>
+        <aside class="ue-bloque ue-registro" aria-label="Estado del registro y documentos">
+          <p class="ue-ceja">Promoción 2027</p>
+          <h3>Registro por confirmar</h3>
+          <p id="ue-aviso-registro"></p>
+          <p>La convocatoria descarta los registros incompletos, fuera de plazo o que incumplan los requisitos.</p>
+          <div class="ue-botones">
+            <a class="ue-accion ue-principal" href="documentos-2027/Convocatoria_Emprende365_2027.pdf" target="_blank" rel="noopener">Abrir convocatoria en PDF</a>
+            <button class="ue-accion" type="button" data-consulta="convocatoria"><img src="piloto-ai/nova-avatar.svg" width="26" height="26" alt="">Preguntar a NOVA</button>
+          </div>
+          <a href="documentos-2027/index.html#convocatoria-p1" target="_blank" rel="noopener">Ver en la biblioteca</a>
+        </aside>
+
+        <article class="ue-bloque ue-etapas">
+          <p class="ue-ceja">Base segunda · Febrero a septiembre</p>
+          <h3>Dos etapas del programa</h3>
+          <div class="ue-dos-columnas">
+            <div>
+              <h4>Etapa I · Febrero a mayo</h4>
+              <p>Las unidades guían la construcción y validación de proyectos. Después de Inspiration Days, Hackathon y Emprende Academy 365, el Bootcamp cierra con la presentación y selección de ganadores por sede.</p>
+              <a href="#actividades/inspiration">Empezar en Inspiration Days →</a>
+            </div>
+            <div>
+              <h4>Etapa II · Junio a septiembre</h4>
+              <p>Solo pasan los proyectos ganadores seleccionados. La DDE coordina la alineación y las mentorías, el encuentro con aliados, la salida al mercado y la premiación en Impulso TUAEMéx 2027.</p>
+              <a href="#actividades/alineacion">Ver Alineación y mentorías →</a>
+            </div>
+          </div>
+          <a href="#actividades/calendario">Consultar el calendario mes a mes →</a>
+        </article>
+
+        <article class="ue-bloque">
+          <p class="ue-ceja">Bases segunda y quinta</p>
+          <h3>Del reto a la entrega</h3>
+          <p>Trabaja con un reto presentado o asignado del Banco Institucional de Retos Vigentes 2027. Para cambiarlo, el equipo debe justificar la solicitud y obtener autorización de la coordinación. Protege la información de los aliados.</p>
+          <h4>Entregas por los medios oficiales</h4>
+          <p id="ue-entregables"></p>
+          <p>El producto mínimo viable debe poder probarse en un máximo de <strong>30 días</strong>. Los ganadores documentan además el fortalecimiento, la vinculación y la salida al mercado.</p>
+          <a href="#actividades/hackathon">Ver el Hackathon →</a>
+        </article>
+        <article class="ue-bloque">
+          <p class="ue-ceja">Base cuarta</p>
+          <h3>Evaluación general</h3>
+          <div class="ue-pesos"><span>55 % proyecto</span><span>45 % equipo</span></div>
+          <p>Se valoran el problema, la validación, la propuesta, el prototipo, el modelo de negocio y la presentación. Del equipo se evalúan la organización, el compromiso, el liderazgo, la comunicación, la colaboración y la ejecución.</p>
+          <h4>Madurez del proyecto</h4>
+          <ul>
+            <li><strong>Baja</strong> · Menos de 2.5 puntos.</li>
+            <li><strong>Media</strong> · Desde 2.5 y menos de 3.8 puntos.</li>
+            <li><strong>Alta</strong> · 3.8 puntos o más.</li>
+          </ul>
+          <p>La selección también considera las evidencias y la capacidad de ejecución. La <a href="#actividades/stem">Edición STEM</a> tendrá mecanismos propios.</p>
+        </article>
+      </div>
+      <p class="ue-nota">La permanencia y las constancias dependen del registro, la asistencia, las actividades y las entregas. La participación no garantiza financiamiento, incubación, aceleración, acuerdos comerciales ni continuidad automática.</p>
+    </div>
+
+    <div id="ue-stem" hidden>
+      <div class="ue-bases">
+        <article class="ue-bloque ue-bachillerato">
+          <p class="ue-ceja">Nivel medio superior · UAEMéx</p>
+          <h3>Emprendimiento en la preparatoria</h3>
+          <p id="ue-stem-objetivo"></p>
+          <h4>Planteles con responsable de unidad</h4>
+          <ul id="ue-planteles"></ul>
+          <p>La convocatoria identifica estos tres planteles para nivel medio superior. Para otros casos, consulta al Departamento de Unidades de Emprendimiento.</p>
+          <div class="ue-botones">
+            <a class="ue-accion" href="documentos-2027/Convocatoria_Emprende365_2027.pdf" target="_blank" rel="noopener">Convocatoria en PDF</a>
+            <button class="ue-accion ue-principal" type="button" data-consulta="stem"><img src="piloto-ai/nova-avatar.svg" width="26" height="26" alt="">Preguntar a NOVA</button>
+          </div>
+        </article>
+
+        <article class="ue-bloque ue-lineamientos">
+          <p class="ue-ceja">Responsables de bachillerato</p>
+          <h3>Qué coordinar con la DDE</h3>
+          <p id="ue-stem-preparacion"></p>
+          <p>El apartado STEM deja por definir las fechas, los entregables y la evaluación específicos. Confírmalos antes de comunicar requisitos al alumnado.</p>
+          <h4>Sugerencias para preparar la actividad</h4>
+          <ol>
+            <li>Elige con el grupo un problema del plantel que puedan observar y medir.</li>
+            <li>Adapta la práctica al nivel del grupo y a los materiales disponibles.</li>
+            <li>Prueben un prototipo, revisen los datos y expliquen qué mejorarían.</li>
+          </ol>
+          <a href="#actividades/convocatoria">Ver las bases y el estado del registro →</a>
+        </article>
+
+        <article class="ue-bloque ue-laboratorio" id="ue-huerto" data-estado="seco">
+          <div>
+            <p class="ue-ceja">Ejemplo opcional · Simulación</p>
+            <h3>¿Cuándo regar el huerto escolar?</h3>
+            <p>El grupo quiere evitar el desperdicio de agua. Prueba cómo respondería un indicador conectado a un sensor de humedad. Cambia el estado del suelo y observa la luz.</p>
+            <div class="ue-suelos" role="group" aria-label="Estado simulado del suelo">
+              <button type="button" data-suelo="seco" aria-pressed="true" aria-controls="ue-lectura">Suelo seco</button>
+              <button type="button" data-suelo="humedo" aria-pressed="false" aria-controls="ue-lectura">Suelo húmedo</button>
+            </div>
+            <p id="ue-lectura" role="status"></p>
+            <p id="ue-stem-evidencia"></p>
+          </div>
+          <svg class="ue-sensor" viewBox="0 0 470 305" aria-hidden="true">
+            <rect width="470" height="305" fill="#d7eee5" rx="20"/>
+            <circle cx="374" cy="54" r="26" fill="#ffcf5e"/>
+            <path d="M0 178Q103 80 222 141T470 97v148H0" fill="#bbdeb7"/>
+            <path d="M0 150Q154 230 272 158T470 163v96H0" fill="#87c4a4"/>
+            <path d="M0 220h470v65q0 20-20 20H20q-20 0-20-20Z" fill="#c69463"/>
+            <path stroke="#ac7146" stroke-width="3" d="M0 242h470M0 274h470"/>
+            <ellipse fill="#795037" opacity=".3" cx="235" cy="263" rx="185" ry="12"/>
+            <g id="ue-planta">
+              <path d="M133 178Q135 102 108 75" fill="none" stroke="#257757" stroke-width="9"/>
+              <path fill="#429644" d="M126 106Q59 116 61 48q57-1 65 58M132 130q1-67 69-73-3 73-69 73"/>
+              <path fill="#51b670" d="M130 153q-60 19-84-38 59-15 84 38M119 86q-16-46 26-66 19 51-26 66"/>
+              <path d="m83 73 42 33m7 22 43-42m-46 66-50-23" stroke="#237354" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <path fill="#c65632" d="M47 179h174l-21 82H66Z"/>
+            <path fill="#f2844c" d="M47 179h139l-13 82H66Z"/>
+            <rect x="36" y="163" width="195" height="29" rx="10" fill="#fba76b"/>
+            <ellipse cx="133" cy="166" rx="91" ry="12" class="ue-tierra"/>
+            <path fill="none" stroke="#244361" stroke-width="6" d="M191 160v-31c0-74 89-81 89 3v78q0 14 27 14"/>
+            <rect x="182" y="127" width="18" height="45" rx="5" fill="#f0f7ee" stroke="#244361" stroke-width="4"/>
+            <rect x="304" y="166" width="124" height="95" rx="15" fill="#144737"/>
+            <rect x="315" y="177" width="102" height="70" rx="10" fill="#20664c"/>
+            <path d="M321 194h15v27h38v17M411 231h-17v-39h-32" fill="none" stroke="#84c496" stroke-width="4"/>
+            <g fill="#ffc142">
+              <circle cx="323" cy="194" r="5"/><circle cx="374" cy="238" r="5"/><circle cx="410" cy="231" r="5"/>
+            </g>
+            <path stroke="#284757" stroke-width="7" d="M354 169v-34m22 34v-34"/>
+            <circle class="ue-halo" cx="365" cy="125" r="50" fill="#fff5a8"/>
+            <path class="ue-foco" d="M336 147v-27a29 29 0 0 1 58 0v27Z" stroke="#795b29" stroke-width="4"/>
+            <rect x="330" y="142" width="70" height="12" rx="6" fill="#23494b"/>
+            <path d="M348 120q0-13 13-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g class="ue-gotas" fill="#1f9cd0" stroke="#fff" stroke-width="2">
+              <path d="M220 75q-22 30 0 30t0-30M245 36q-19 27 0 27t0-27"/>
+            </g>
+          </svg>
+        </article>
+      </div>
+    </div>
+    <p class="ue-nota" id="ue-contacto" hidden>Para confirmar indicaciones con la DDE, escribe a <a href="mailto:emprendeuaemex668@gmail.com">emprendeuaemex668@gmail.com</a> o llama al <a href="tel:+527224811800">722 481 1800</a>, extensiones 19642, 19643, 19657 y 19654.</p>
     <nav class="ue-enlaces" aria-label="Más sobre la ruta">
       <a href="#metodologia">Metodología 365</a>
       <a href="documentos-2027/index.html#planeacion-p2" target="_blank" rel="noopener">Planeación 2027</a>
@@ -1130,7 +1291,7 @@
   <button id="nova-expand" type="button" aria-pressed="false" aria-label="Ampliar chat" title="Ampliar chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
   <button id="nova-close" type="button" aria-label="Cerrar chat" title="Cerrar">×</button>
  </div>
- <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=44" referrerpolicy="same-origin"></iframe>
+ <iframe id="nova-frame" title="Chat de NOVA 365" data-src="piloto-ai/index.html?embed=1&amp;v=45" referrerpolicy="same-origin"></iframe>
 </section>
 <script>
 (()=>{const trigger=document.getElementById("nova-launcher"),panel=document.getElementById("nova-window"),frame=document.getElementById("nova-frame"),close=document.getElementById("nova-close"),expand=document.getElementById("nova-expand");
@@ -1140,7 +1301,7 @@ function toggle(open){panel.hidden=!open;trigger.setAttribute("aria-expanded",St
 trigger.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
 })();
 </script>
-<script src="ruta-2027/datos.js"></script>
-<script src="ruta-2027/ruta.js"></script>
+<script src="ruta-2027/datos.js?v=2"></script>
+<script src="ruta-2027/ruta.js?v=2"></script>
 </body>
 </html>

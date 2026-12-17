@@ -33,6 +33,14 @@ class StaticSite(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            # Chromium puede cancelar la transferencia al cerrar el visor de PDF.
+            if not self.path.endswith(".pdf"):
+                raise
+
 
 class RutaUE(unittest.TestCase):
     @classmethod
@@ -147,6 +155,149 @@ class RutaUE(unittest.TestCase):
         self.check_phase("bootcamp")
         expect(first_task).to_be_checked()
 
+    def test_convocatoria_and_pdf(self):
+        self.page.goto(f"{self.base}index.html#actividades/convocatoria")
+        call = self.page.locator("#ue-convocatoria")
+        expect(call).to_be_visible()
+        expect(call.locator(".ue-etapas h4")).to_have_text([
+            "Etapa I · Febrero a mayo", "Etapa II · Junio a septiembre"
+        ])
+        expect(call.locator("#ue-aviso-registro")).to_contain_text(
+            "fecha de cierre y el enlace de registro están pendientes"
+        )
+        expect(call.locator(".ue-pesos span")).to_have_text(["55 % proyecto", "45 % equipo"])
+        call.locator("summary").click()
+        sites = call.locator("#ue-sedes li")
+        expect(sites).to_have_count(11)
+        expect(sites.first).to_be_visible()
+        for site in ["Ciencias de la Conducta", "Ingeniería", "Texcoco", "Temascaltepec"]:
+            expect(sites.filter(has_text=site)).to_have_count(1)
+
+        pdf = "Convocatoria_Emprende365_2027.pdf"
+        file_url = f"{self.base}documentos-2027/{pdf}"
+        library = f"{self.base}documentos-2027/index.html#convocatoria-p1"
+        links = call.locator("a").evaluate_all("links => links.map(link => link.href)")
+        self.assertIn(file_url, links)
+        self.assertIn(library, links)
+        with self.page.expect_event(
+            "requestfinished", predicate=lambda r: r.url == file_url and r.method == "GET"
+        ):
+            self.page.goto(library)
+        expect(self.page.locator("#viewer")).to_be_visible()
+        expect(self.page.locator("#pdfFrame")).to_have_attribute("src", f"{pdf}#page=1")
+        expect(self.page.locator("#convocatoria .download")).to_have_attribute("href", pdf)
+        with self.page.expect_download() as download:
+            self.page.locator("#save").click()
+        self.assertEqual(download.value.suggested_filename, pdf)
+        self.assertEqual(download.value.path().read_bytes(), (ROOT / "documentos-2027" / pdf).read_bytes())
+
+    def test_stem_and_experiment(self):
+        self.page.goto(f"{self.base}index.html#actividades/stem")
+        stem = self.page.locator("#ue-stem")
+        expect(stem).to_be_visible()
+        schools = stem.locator("#ue-planteles li")
+        expect(schools).to_have_count(3)
+        for name in ["Adolfo López Mateos", "Cuauhtémoc", "Ángel María Garibay Kintana"]:
+            expect(schools.filter(has_text=name)).to_have_count(1)
+        for term in ["Academia STEAM", "robótica", "Departamento de Unidades", "mecanismos de evaluación"]:
+            expect(stem).to_contain_text(term, ignore_case=True)
+        expect(stem).not_to_contain_text(re.compile(r"(55|45)\s*%"))
+        expect(stem.locator('a[href="documentos-2027/Convocatoria_Emprende365_2027.pdf"]')).to_be_visible()
+
+        reading = stem.get_by_role("status")
+        for soil, signal in [("humedo", "Luz apagada"), ("seco", "Luz encendida")]:
+            control = stem.locator(f'[data-suelo="{soil}"]')
+            expect(control).to_have_accessible_name(re.compile("Suelo", re.I))
+            expect(control).to_have_attribute("aria-controls", "ue-lectura")
+            control.press("Enter")
+            expect(control).to_have_attribute("aria-pressed", "true")
+            expect(stem.locator('[data-suelo][aria-pressed="true"]')).to_have_count(1)
+            expect(reading).to_be_visible()
+            expect(reading).to_contain_text(signal)
+
+    def test_convocatoria_and_stem_navigation(self):
+        for width in [1440, 390, 320]:
+            self.page.set_viewport_size({"width": width, "height": 844})
+            self.page.goto(f"{self.base}?ancho={width}#actividades")
+            for key in ["convocatoria", "stem"]:
+                with self.subTest(width=width, view=key):
+                    control = self.page.locator(f"#ue-ver-{key}")
+                    expect(control).to_have_accessible_name(re.compile(key, re.I))
+                    expect(control).to_be_in_viewport(ratio=1)
+                    if width == 1440:
+                        control.press("Enter")
+                    else:
+                        control.click()
+                    view = self.page.locator(f"#ue-{key}")
+                    expect(view).to_be_visible()
+                    expect(control).to_have_attribute("aria-controls", f"ue-{key}")
+                    expect(control).to_have_attribute("aria-pressed", "true")
+                    expect(self.page).to_have_url(re.compile(f"#actividades/{key}$"))
+                    self.check_width()
+                    self.assertLessEqual(view.evaluate("el => el.scrollWidth"), width)
+                    view.locator(f'button[data-consulta="{key}"]').click()
+                    chat = self.page.frame_locator("#nova-frame")
+                    expect(chat.locator("#question")).to_have_value(re.compile(key, re.I))
+                    expect(chat.locator("#messages")).to_be_empty()
+                    chat.locator("#route-map").click()
+                    expect(self.page.locator("#nova-window")).to_be_hidden()
+                    expect(control).to_be_focused()
+                    expect(view).to_be_visible()
+                    self.page.locator("#ue-ver-mapa").click()
+                    expect(self.page.locator("#ue-mapa")).to_be_visible()
+
+    def test_nova_stem_and_follow_up(self):
+        self.page.goto(f"{self.base}index.html#actividades/stem")
+        self.page.locator('button[data-consulta="stem"]').click()
+        chat = self.page.frame_locator("#nova-frame")
+        expect(chat.locator("#question")).to_have_value(re.compile("STEM"))
+        chat.locator("#send").click()
+        answer = chat.locator(".assistant").last
+        for term in ["Edición STEM", "Academia STEAM", "robótica", "Cuauhtémoc",
+                     "Adolfo López Mateos", "Garibay Kintana", "mecanismos de evaluación"]:
+            expect(answer).to_contain_text(term)
+        expect(answer).not_to_contain_text(re.compile(r"(55|45)\s*%"))
+        answer.locator(".sources summary").click()
+        with self.context.expect_page() as opened:
+            answer.locator(".sources a").first.click()
+        library = opened.value
+        expect(library).to_have_url(f"{self.base}documentos-2027/index.html#convocatoria-p1")
+        expect(library.locator("#pdfFrame")).to_have_attribute(
+            "src", "Convocatoria_Emprende365_2027.pdf#page=1"
+        )
+        library.close()
+        chat.locator("#question").fill("¿Cómo se evalúa?")
+        chat.locator("#question").press("Enter")
+        expect(chat.locator(".assistant")).to_have_count(2)
+        expect(answer).to_contain_text("Edición STEM")
+        expect(answer).not_to_contain_text(re.compile(r"(55|45)\s*%"))
+        chat.locator("#question").fill("¿Y en la evaluación general de la convocatoria?")
+        chat.locator("#send").click()
+        expect(answer).to_contain_text("55 %")
+        expect(answer).to_contain_text("45 %")
+
+    def test_nova_bases_and_registration(self):
+        self.page.goto(f"{self.base}piloto-ai/")
+        cases = [
+            ("¿Qué establece la convocatoria 2027?",
+             ["hasta cinco integrantes", "dos etapas", "Junio a septiembre", "Enero"]),
+            ("¿Cuál es la fecha de cierre del registro?", ["fecha de cierre", "pendientes"]),
+            ("¿Qué sedes participan y cómo me registro?", ["Texcoco", "Temascaltepec", "comprobante"]),
+            ("¿Qué entregables pide la convocatoria?", ["resumen ejecutivo", "30 días"]),
+        ]
+        for i, (question, terms) in enumerate(cases, start=1):
+            with self.subTest(question=question):
+                self.page.locator("#question").fill(question)
+                self.page.locator("#send").click()
+                replies = self.page.locator(".assistant")
+                expect(replies).to_have_count(i)
+                for term in terms:
+                    expect(replies.last).to_contain_text(term)
+                expect(replies.last.locator(".sources a").first).to_have_attribute(
+                    "href", "../documentos-2027/index.html#convocatoria-p1"
+                )
+        self.check_width()
+
     def test_nova_overview_and_downloads(self):
         self.page.goto(f"{self.base}piloto-ai/")
         self.page.locator("#question").fill(
@@ -165,7 +316,7 @@ class RutaUE(unittest.TestCase):
         expect(rows.first).to_contain_text("Convocatoria y capacitación")
         expect(rows.last).to_contain_text("Impulso TUAEMéx")
         expect(rows.last).to_contain_text("premiación")
-        expect(guide.locator(".sources a")).to_have_count(5)
+        expect(guide.locator(".sources a")).to_have_count(6)
         for button in [".word", ".excel"]:
             with self.page.expect_download() as file:
                 guide.locator(button).click()

@@ -11,7 +11,7 @@
   const conflict = byId('route-conflict');
   const add = byId('route-add');
   const question = byId('route-question');
-  const phaseName = phase => phase.nombre + (phase.propuesta ? ' · Propuesta' : '');
+  const phaseName = phase => phase.nombre + (phase.propuesta ? ' · Manual pendiente de validación' : '');
   let autoDraft = '';
 
   // Las preguntas de panorama general consultan los mismos meses que el mapa.
@@ -21,14 +21,116 @@
     return {id, title, page: 'Página ' + page, url: library + anchor + '-p' + page};
   }
 
-  function consulta(question, detail) {
+  const convocatoria = window.convocatoriaUE;
+  const views = convocatoria ? [...phases, convocatoria, convocatoria.stem] : phases;
+  const basesSource = id => source(id, 'Convocatoria Emprende UAEMéx 365 · Promoción 2027', 'convocatoria', 1);
+  const stages = [
+    'El programa va de **febrero a septiembre de 2027**, en dos etapas de cuatro meses cada una.',
+    '- **Etapa I · Febrero a mayo**. Las unidades acompañan la construcción y validación de los proyectos en Inspiration Days, Hackathon, Emprende Academy 365 y Bootcamp.',
+    '- **Etapa II · Junio a septiembre**. Solo pasan los proyectos seleccionados. La Dirección de Desarrollo Empresarial (DDE) coordina Alineación y mentorías en junio, el Encuentro con aliados estratégicos en julio, la salida al mercado en agosto y la premiación en Impulso TUAEMéx en septiembre.'
+  ];
+  const registration = [
+    '**Registro** · ' + convocatoria?.preparacion,
+    'Confirma el enlace y el plazo con la DDE antes de difundirlos. No se aceptan registros incompletos ni extemporáneos.'
+  ];
+
+  // Las bases de bachillerato tienen su propia respuesta. No heredan los pesos
+  // ni los entregables de la rúbrica general, tampoco en una pregunta de seguimiento.
+  function stemAnswer(detail, asksRegistration, asksDates) {
+    const lines = [
+      '### Edición STEM · Bachillerato',
+      'La convocatoria 2027 [1] incluye tres planteles de nivel medio superior con responsables de Unidades de Emprendimiento (UE).',
+      ...convocatoria.planteles.map(name => '- ' + name),
+      convocatoria.stem.objetivo,
+      '**Como responsable de UE de bachillerato**, acuerda con el Departamento de Unidades de Emprendimiento de la Dirección de Desarrollo Empresarial (DDE) los lineamientos, actividades y mecanismos de evaluación. La convocatoria no fija ponderaciones propias de STEM.',
+      'Como ejemplo opcional, el grupo puede probar un sensor de humedad en un huerto y comparar la luz del indicador con sus observaciones del suelo. Encontrarás la simulación en la pestaña Edición STEM.',
+      convocatoria.stem.evidencia
+    ];
+    if (asksDates || detail) lines.push('El periodo general va de febrero a septiembre de 2027. La convocatoria no detalla un calendario exclusivo para STEM.');
+    if (asksRegistration || detail) lines.push(...registration);
+    if (detail) lines.push('Antes de convocar, confirma quién guiará las prácticas de robótica, qué recursos tendrán y qué evidencias deberán presentar los estudiantes.');
+    return {answer: lines.join('\n'), sources: [basesSource(1)]};
+  }
+
+  function consultaBases(question, text, detail, previous) {
+    if (!convocatoria) return;
+    const exact = question === convocatoria.pregunta;
+    const stemPrompt = question === convocatoria.stem.pregunta;
+    const hasCall = /\b(convocatoria|bases del programa|promocion 2027)\b/.test(text);
+    const scope = hasCall || /\b2027\b/.test(text) || /\b((?:el|del|al) programa|emprende (?:uaemex|365|2027)|unidades de emprendimiento)\b/.test(text);
+    const school = /\b(stem|academia steam|prepas?|preparatorias?|bachillerato|medi[oa] superior|planteles)\b/.test(text);
+    const aliases = /\b(encuentro con aliados|alineacion y mentorias)\b/.test(text);
+    const phaseSpecific = /\b(hackathon|inspiration|academy|bootcamp|demo day|pasarela|alineacion)\b/.test(text);
+    const registrationQuery = /\b(registr(?:o|arme|an|arse)|inscri\w+|fecha de cierre|cierra|cierre del registro|formulario oficial)\b/.test(text);
+    const evaluation = /\b(evaluacion|evaluan?|califican?|rubrica|ponderaciones?|puntajes?|madurez|porcentajes?|55|45)\b/.test(text);
+    const locations = /\b(sedes?|espacios academicos|facultades|centros universitarios)\b/.test(text);
+    const dates = aliases || /\b(etapas?|duracion|dura|inicia|empieza|termina|periodo|enero|meses|fechas)\b/.test(text);
+    const teams = /\b(participa(?:r|ntes|cion)?|integrantes|individual|posgrado|nivel superior|requisitos|personas por equipo)\b/.test(text);
+    const work = /\b(entregables|evidencias|mvp|producto minimo viable|debe entregar|deben entregar)\b/.test(text);
+    const benefits = /\b(beneficios|apoyos|constancias?|incubacion|financiamiento)\b/.test(text);
+    const challenges = /\b(banco de retos|cambio de reto|cambiar de reto|cambiar el reto)\b/.test(text);
+    const related = registrationQuery || evaluation || locations || dates || teams || work || benefits || challenges;
+    const followUp = previous.startsWith('### Edición STEM') && !/\b(general|licenciatura|posgrado|nivel superior|convocatoria 2027)\b/.test(text);
+
+    // Conserva las consultas especializadas para el agente. Una mención aislada
+    // del año, del centro educativo o de una actividad no es una consulta de bases.
+    if (!exact && !stemPrompt) {
+      if (/\b(moodle|scrum|lean|design thinking|fomento|finanzas|becas?|titulacion|admision|inscripcion escolar|examen|cursos?|taller|programar|lenguajes?|carreras?|liderazgo|codigo|sat|marca registrada|ejemplos?|plantilla|formato|crea|genera|redacta|disena|personaliza|elabora|calcula|adapta|checklist|presupuesto|horario|guion|descargar|correo)\b/.test(text)) return;
+      if (phaseSpecific && !school && !aliases && !hasCall) return;
+      if (!school && !aliases && !hasCall && /\b(mes a mes|enero a septiembre|seis fases|ruta de trabajo|metodologia|calendario)\b/.test(text)) return;
+    }
+
+    if (stemPrompt || school || (followUp && related && !exact && !aliases)) {
+      return stemAnswer(detail, registrationQuery, dates || text.includes('calendario'));
+    }
+
+    const briefQuery = /\b(sedes|espacios academicos|como me registro|como me inscribo|enlace de registro|fecha de cierre|criterios de evaluacion|niveles de madurez|cuantos integrantes|personas por equipo|etapas|quien(?:es)? (?:pueden? )?participar)\b(?: (?:participan|participantes|hay|son|tiene|en 2027|en el equipo|por equipo|2027))?[?.! ]*$/.test(text);
+    const directQuery = /\b(fecha de cierre del registro|facultad no es sede|como se evalua|cuales son los entregables|cuando cierra el registro|que documentos debo entregar|como se califica)\b[?.! ]*$/.test(text);
+    if (!exact && !hasCall && !aliases && !briefQuery && !directQuery && !(related && (scope || previous.startsWith('### Convocatoria 2027')))) return;
+
+    const overview = exact || detail || !related;
+    const sources = [basesSource(1)];
+    const lines = ['### Convocatoria 2027 · Emprende UAEMéx 365 [1]'];
+    if (overview || teams) {
+      lines.push(
+        '**Participación** · El alumnado de nivel superior y posgrado puede participar de forma individual o en equipos interdisciplinarios de hasta cinco integrantes, validados por la persona responsable de la UE.',
+        'El alumnado de bachillerato tiene la Edición STEM con lineamientos propios en tres planteles. Los proyectos ganadores del Concurso Emprendedor UAEMéx ingresan directamente por conducto del Departamento de Unidades de Emprendimiento.'
+      );
+    }
+    if (overview || dates) {
+      sources.push(source(2, 'Preparación de responsables UE', 'planeacion', 5));
+      lines.push(...stages, 'Enero se dedica solo a la preparación de las UE [2]. En los manuales, las actividades de junio y julio se llaman **Alineación DDE** y **Pasarela de Negocios**, respectivamente.');
+    }
+    if (overview || registrationQuery) lines.push(...registration);
+    if (overview || evaluation) {
+      lines.push(
+        '**Evaluación general** · El **55 %** corresponde al proyecto y el **45 %** al equipo. La DDE y las UE de bachillerato definen por separado los criterios de STEM.',
+        'La rúbrica valora el problema, la validación con usuarios, la propuesta de valor, el prototipo, el modelo de negocio y la presentación. En el equipo considera la organización, el compromiso, el liderazgo, la comunicación, la colaboración y la ejecución.',
+        'El nivel de madurez es bajo con menos de 2.5 puntos, medio desde 2.5 y por debajo de 3.8, y alto a partir de 3.8. La selección al cierre del Bootcamp considera también las evidencias y la capacidad de ejecución.'
+      );
+    }
+    if (work || detail) lines.push('**Entregables** · ' + convocatoria.evidencia + ' El MVP debe poder probarse en un máximo de 30 días. Los ganadores documentan también su fortalecimiento, vinculación y salida al mercado.');
+    if (locations || detail) lines.push(
+      '### Once espacios académicos participantes',
+      ...convocatoria.sedes.map(name => '- ' + name),
+      'Si tu espacio no aparece, consulta una sede cercana o al Departamento de Unidades de Emprendimiento. La atención depende de la disponibilidad institucional. Para bachillerato consulta los tres planteles de la Edición STEM.'
+    );
+    if (detail || challenges) lines.push('Los equipos trabajan sobre retos reales del Banco Institucional de Retos Vigentes 2027. Para cambiar de reto deben justificarlo y solicitar autorización a la coordinación del programa.');
+    if (detail || benefits) lines.push('La constancia requiere registro y cumplimiento satisfactorio de las actividades y entregables. La participación no garantiza financiamiento, incubación, aceleración ni acuerdos comerciales.');
+    return {answer: lines.join('\n'), sources};
+  }
+
+  function consulta(question, detail, previous = '') {
     const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (/\b20(?!27)\d\d/.test(text)) return;
+    if (phases.some(item => item.pregunta === question)) return;
+    const bases = consultaBases(question, text, detail, previous);
+    if (bases) return bases;
     const general = /\b(ruta|calendario|programacion|fases|metodologia|mes a mes)\b/.test(text);
     const program = /\b(2027|emprende|unidades de emprendimiento|365)\b/.test(text);
-    if (!general || !program) return;
-    const otherPeriod = /\b20(?!27)\d\d/.test(text);
-    const otherTopic = /\b(fomento|incubacion|concurso|scrum|lean|finanzas|design thinking|moodle|registro|convocatoria|fecha exacta|horario|costos?|presupuesto|formato|rubrica|guion|checklist|compara|diferencias?|requisitos?|personaliza|plantilla|ejemplo|adapta|disena|evalua)\b/.test(text);
-    if (otherPeriod || otherTopic) return;
+    if (!general || !program || /\b(stem|prepas?|preparatorias?|bachillerato)\b/.test(text)) return;
+    const otherTopic = /\b(un evento|lenguajes?|fomento|incubacion|concurso|scrum|lean|finanzas|design thinking|moodle|registro|convocatoria|fecha exacta|horario|costos?|presupuesto|formato|rubrica|guion|checklist|compara|diferencias?|requisitos?|personaliza|plantilla|ejemplo|adapta|disena|evalua)\b/.test(text);
+    if (otherTopic) return;
     const specific = /\b(hackathon|inspiration|academy|bootcamp|alineacion|pasarela|demo day|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre)\b/.test(text);
     if (specific && !/mes a mes|enero a septiembre/.test(text)) return;
 
@@ -37,18 +139,21 @@
       source(2, 'Convocatoria y capacitación', 'planeacion', 5),
       source(3, 'Bootcamp · Demo Day', 'bootcamp', 3),
       source(4, 'Lanzamiento al mercado', 'planeacion', 15),
-      source(5, 'Impulso TUAEMéx', 'planeacion', 16)
+      source(5, 'Impulso TUAEMéx', 'planeacion', 16),
+      basesSource(6)
     ];
     const lines = [
       '### Guía del mapa · Emprende UAEMéx 365',
       'Las Unidades de Emprendimiento acompañan a los equipos en cinco pasos. Detectan el interés, diagnostican perfiles, integran equipos, activan proyectos y dan seguimiento con evidencias.',
-      'En 2027 hay **seis fases de febrero a julio** [1]. La convocatoria se prepara en enero. Agosto y septiembre son meses de seguimiento.',
+      'La convocatoria [6] organiza el programa en dos etapas de cuatro meses. De febrero a mayo se construyen y validan los proyectos. De junio a septiembre la DDE acompaña a los seleccionados en su fortalecimiento, vinculación y salida al mercado.',
+      'Enero es solo para la preparación de las UE [2]. La guía operativa describe **seis fases de febrero a julio** [1]. Agosto y septiembre completan la segunda etapa.',
       '| Mes | Actividad | Trabajo de la unidad |',
       '| --- | --- | --- |'
     ];
     window.agendaUE.forEach((event, i) => {
       const reference = event.id ? 1 : {5:2, 15:4, 16:5}[event.pagina];
-      const activity = event.id ? i + '. ' + phaseName(event) + ' · ' + event.verbo : event.nombre;
+      const alias = event.actividad && event.actividad !== event.nombre ? ' (' + event.actividad + ')' : '';
+      const activity = event.id ? i + '. ' + phaseName(event) + alias + ' · ' + event.verbo : event.nombre;
       const summary = event.objetivo || event.preparacion;
       lines.push('| ' + event.mes + ' | ' + activity + ' [' + reference + '] | ' + summary + ' |');
     });
@@ -86,6 +191,11 @@
   }
 
   mapLink(byId('route-map'), phases[0]);
+  if (convocatoria) {
+    mapLink(byId('route-convocatoria'), convocatoria);
+    mapLink(byId('route-stem'), convocatoria.stem);
+    byId('route-bases').hidden = false;
+  }
   for (const phase of phases) {
     const row = document.createElement('li');
     const link = document.createElement('a');
@@ -126,7 +236,7 @@
   function showPhase(phase) {
     guide.open = false;
     byId('suggest').classList.add('hidden');
-    byId('route-title').textContent = phase.mes + ' · ' + phaseName(phase);
+    byId('route-title').textContent = phase.mes ? phase.mes + ' · ' + phaseName(phase) : phase.nombre;
     byId('route-objective').textContent = phase.objetivo;
     byId('route-preparation').open = false;
     byId('route-timing').textContent = phase.preparacion;
@@ -161,7 +271,7 @@
 
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'nova:fase') return;
-    const phase = phases.find(item => item.id === event.data.id);
+    const phase = views.find(item => item.id === event.data.id);
     if (phase) showPhase(phase);
   });
   document.addEventListener('keydown', event => {

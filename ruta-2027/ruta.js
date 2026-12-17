@@ -2,8 +2,6 @@
   const fases = window.rutaUE;
   const porId = id => document.getElementById(id);
   const texto = (id, value) => { porId(id).textContent = value; };
-  const mapa = porId('ue-mapa');
-  const calendario = porId('ue-calendario');
   const paisaje = porId('ue-paisaje');
   const reducida = matchMedia('(prefers-reduced-motion: reduce)');
   const nombreClave = 'ue-2027-tareas-v1';
@@ -93,6 +91,9 @@
     porId('ue-siguiente').disabled = i === fases.length - 1;
     texto('ue-indice', (i + 1) + ' de ' + fases.length + ' · ' + fase.mes);
     texto('ue-mes', fase.mes);
+    texto('ue-etapa', 'Etapa ' + fase.etapa);
+    porId('ue-alias').hidden = !fase.actividad;
+    texto('ue-alias', fase.actividad ? 'En la convocatoria esta actividad se llama «' + fase.actividad + '».' : '');
     texto('ue-verbo', fase.verbo);
     texto('ue-nombre', fase.nombre);
     texto('ue-objetivo', fase.objetivo);
@@ -132,8 +133,15 @@
     const titulo = document.createElement('h3');
     const tareas = document.createElement('p');
     mes.textContent = evento.mes;
-    tipo.textContent = evento.id ? 'Fase ' + i + ' · ' + evento.verbo : i === 0 ? 'Preparación' : 'Seguimiento';
-    titulo.textContent = evento.nombre + (evento.propuesta ? ' · Propuesta pendiente de validación' : '');
+    tipo.textContent = evento.etapa ? 'Etapa ' + evento.etapa : 'Preparación UE';
+    if (evento.id) tipo.textContent += ' · Fase ' + i;
+    else if (evento.etapa) tipo.textContent += ' · Seguimiento';
+    titulo.textContent = evento.actividad ? evento.actividad + ' · ' + evento.nombre : evento.nombre;
+    if (evento.propuesta) {
+      const nota = document.createElement('small');
+      nota.textContent = 'Manual operativo pendiente de validación';
+      titulo.append(nota);
+    }
     tareas.textContent = evento.preparacion;
     mes.append(tipo);
     detalle.append(titulo, tareas);
@@ -149,31 +157,74 @@
     porId('ue-meses').append(fila);
   });
 
-  function vista(esCalendario) {
-    mapa.hidden = esCalendario;
-    calendario.hidden = !esCalendario;
-    porId('ue-ver-mapa').setAttribute('aria-pressed', String(!esCalendario));
-    porId('ue-ver-calendario').setAttribute('aria-pressed', String(esCalendario));
-    texto('ue-intro', esCalendario
-      ? 'Prepara la convocatoria en enero, coordina las seis fases de febrero a julio y da seguimiento en agosto y septiembre.'
-      : 'Elige una de las seis fases para ver qué preparar, qué evidencias reunir y cómo continuar.');
+  const bases = window.convocatoriaUE;
+  function listar(id, nombres) {
+    const contenedor = porId(id);
+    nombres.forEach(nombre => {
+      const item = document.createElement('li');
+      item.textContent = nombre;
+      contenedor.append(item);
+    });
   }
-  porId('ue-ver-mapa').onclick = () => {
-    vista(false);
-    history.replaceState(null, '', '#actividades/' + fases[indice].id);
+  listar('ue-sedes', bases.sedes);
+  listar('ue-planteles', bases.planteles);
+  texto('ue-aviso-registro', bases.preparacion);
+  texto('ue-entregables', bases.evidencia);
+  texto('ue-stem-objetivo', bases.stem.objetivo);
+  texto('ue-stem-preparacion', bases.stem.preparacion);
+  texto('ue-stem-evidencia', bases.stem.evidencia);
+
+  const suelos = document.querySelectorAll('#ue-huerto [data-suelo]');
+  function probarSensor(estado) {
+    porId('ue-huerto').dataset.estado = estado;
+    suelos.forEach(boton => boton.setAttribute('aria-pressed', String(boton.dataset.suelo === estado)));
+    texto('ue-lectura', estado === 'seco'
+      ? 'Luz encendida. El sensor indica suelo seco. ¿Cómo comprobarían que la planta necesita agua?'
+      : 'Luz apagada. El sensor indica suelo húmedo. ¿Qué pasaría si se regara de todos modos?');
+  }
+  suelos.forEach(boton => boton.onclick = () => probarSensor(boton.dataset.suelo));
+  probarSensor('seco');
+
+  const vistas = {
+    mapa: ['Ruta de activación', '2027', 'Elige una fase para ver tareas y evidencias. Si trabajas en preparatoria, abre Edición STEM.'],
+    calendario: ['Calendario', '2027', 'Enero es preparación interna. La etapa I va de febrero a mayo y la etapa II, de junio a septiembre, para proyectos seleccionados.'],
+    convocatoria: ['Convocatoria', '2027', bases.objetivo],
+    stem: ['Edición', 'STEM', 'Guía 2027 para responsables de Unidades de Emprendimiento de bachillerato.']
   };
-  porId('ue-ver-calendario').onclick = () => {
-    vista(true);
-    history.replaceState(null, '', '#actividades/calendario');
-  };
+
+  function vista(nombre) {
+    for (const clave of Object.keys(vistas)) {
+      porId('ue-' + clave).hidden = clave !== nombre;
+      porId('ue-ver-' + clave).setAttribute('aria-pressed', String(clave === nombre));
+    }
+    const [titulo, destacado, intro] = vistas[nombre];
+    porId('ue-titulo').querySelector('b').textContent = titulo;
+    porId('ue-titulo').querySelector('span').textContent = destacado;
+    texto('ue-intro', intro);
+    porId('ue-contacto').hidden = !['convocatoria', 'stem'].includes(nombre);
+    const hash = nombre === 'mapa' ? '#actividades' : '#actividades/' + nombre;
+    document.querySelectorAll('.nav-item[href^="#actividades"]').forEach(enlace => {
+      enlace.classList.toggle('active', enlace.hash === hash);
+    });
+  }
+
+  for (const nombre of Object.keys(vistas)) {
+    const boton = porId('ue-ver-' + nombre);
+    boton.onclick = () => {
+      if (boton.getAttribute('aria-pressed') === 'true') return;
+      const destino = nombre === 'mapa' ? fases[indice].id : nombre;
+      location.hash = 'actividades/' + destino;
+    };
+  }
 
   function abrirRuta() {
     const [seccion, destino] = location.hash.slice(1).split('/');
     if (seccion === 'metodologia') goTo(seccion);
     else if (seccion === 'actividades') {
       goTo(seccion);
-      vista(destino === 'calendario');
-      seleccionar(Math.max(0, fases.findIndex(fase => fase.id === destino)), false);
+      const nombre = Object.hasOwn(vistas, destino) ? destino : 'mapa';
+      vista(nombre);
+      if (nombre === 'mapa') seleccionar(Math.max(0, fases.findIndex(fase => fase.id === destino)), false);
     } else if (!seccion && document.querySelector('.ue.active')) {
       goTo('home');
     } else return;
@@ -205,11 +256,15 @@
     frame.contentWindow.postMessage({type: 'nova:fase', id: pendiente}, location.origin);
     pendiente = null;
   }
-  porId('ue-preguntar').onclick = () => {
-    pendiente = fases[indice].id;
+  function consultar(id) {
+    pendiente = id;
     if (panel.hidden) porId('nova-launcher').click();
     enviarFase();
-  };
+  }
+  porId('ue-preguntar').onclick = () => consultar(fases[indice].id);
+  document.querySelectorAll('#actividades [data-consulta]').forEach(boton => {
+    boton.onclick = () => consultar(boton.dataset.consulta);
+  });
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
     if (e.data?.type === 'nova:lista') {
@@ -218,12 +273,15 @@
     } else if (e.data?.type === 'nova:cerrar' && !panel.hidden) {
       porId('nova-close').click();
     } else if (e.data?.type === 'nova:mapa') {
-      const i = fases.findIndex(fase => fase.id === e.data.id);
-      if (i < 0) return;
+      const id = e.data.id;
+      const i = fases.findIndex(fase => fase.id === id);
+      if (i < 0 && ![bases.id, bases.stem.id].includes(id)) return;
       porId('nova-close').click();
-      history.pushState(null, '', '#actividades/' + fases[i].id);
+      const hash = '#actividades/' + id;
+      if (location.hash !== hash) history.pushState(null, '', hash);
       abrirRuta();
-      paradas[i].focus({preventScroll: true});
+      const control = i < 0 ? porId('ue-ver-' + id) : paradas[i];
+      control.focus({preventScroll: true});
     }
   });
 })();
