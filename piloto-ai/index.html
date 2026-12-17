@@ -142,7 +142,59 @@ function sourceHref(source) {
   return "../documentos-2027/index.html" + url.hash;
 }
 function append(role,body,sources=[],question="",exportQuestion=null){const node=document.createElement("article");node.className="bubble "+role;if(role==="assistant"){const label=document.createElement("div");label.className="assistant-label";const avatar=document.createElement("img");avatar.src="nova-avatar.svg";avatar.alt="";avatar.width=32;avatar.height=32;label.append(avatar,document.createTextNode("NOVA 365"));node.append(label)}const content=document.createElement("div");content.className="answer-content";if(role==="assistant")renderAnswer(content,body);else content.textContent=body;node.append(content);if(sources.length){const refs=document.createElement("details");refs.className="sources";const summary=document.createElement("summary");summary.textContent="Consultar fuentes ("+sources.length+")";refs.append(summary);for(const s of sources){const a=document.createElement("a");a.textContent="["+s.id+"] "+s.title+" · "+s.page;const href=sourceHref(s);if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}refs.append(a)}node.append(refs)}if(role==="assistant"&&question&&sources.length){const tools=document.createElement("div");tools.className="answer-actions";const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="Ampliar respuesta";more.onclick=()=>sendQuestion(question,true,body);const copy=document.createElement("button");copy.type="button";copy.className="secondary";copy.textContent="Copiar";copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent="Copiado"}catch{copy.textContent="No se pudo copiar"}};tools.append(more,copy);node.append(tools)}if(role==="assistant"&&exportQuestion!==null&&typeof body==="string"&&body.trim())documentActions(node,body,exportQuestion,sources);$("messages").append(node);node.scrollIntoView({behavior:"smooth",block:"start"})}
-function appendRetry(message,sources,q,detail,retryable){append("assistant",message,sources);if(!retryable)return;const node=$("messages").lastElementChild;const actions=document.createElement("div");actions.className="answer-actions";const button=document.createElement("button");button.type="button";button.className="secondary";button.textContent="↻ Reintentar consulta";button.onclick=()=>{if(busy)return;const current=$("question").value.trim();if(current&&current!==q){$("status").textContent="Tienes otra pregunta escrita. Envíala o limpia el campo para reintentar."; $("question").focus();return;} $("question").value=q;detailNext=detail;button.disabled=true;$("form").requestSubmit()};const library=document.createElement("a");library.href="../documentos-2027/";library.target="_blank";library.rel="noopener noreferrer";library.textContent="Consultar biblioteca";library.className="retry-library";actions.append(button,library);node.append(actions)}
+// La guía se toma del mapa. No se guarda como respuesta del agente ni se
+// atribuyen fuentes recuperadas para una consulta que no se completó.
+function appendRetry(message, q, detail) {
+  const ficha = window.NovaRuta?.ficha(q);
+  if (ficha) message += "\n**Guía del mapa 2027**\n" + ficha.answer;
+  append("assistant", message, ficha?.sources || []);
+  const node = $("messages").lastElementChild;
+  const actions = document.createElement("div");
+  actions.className = "answer-actions";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.textContent = "↻ Reintentar consulta";
+  button.onclick = () => {
+    if (busy) return;
+    const current = $("question").value.trim();
+    if (current && current !== q) {
+      $("status").textContent = "Tienes otra pregunta escrita. Envíala o limpia el campo para reintentar.";
+      $("question").focus();
+      return;
+    }
+    $("question").value = q;
+    detailNext = detail;
+    button.disabled = true;
+    $("form").requestSubmit();
+  };
+  actions.append(button);
+  const guide = $("route-guide");
+  if (ficha) {
+    node.querySelector(".sources").open = true;
+  } else if (!guide.hidden) {
+    const showGuide = document.createElement("button");
+    showGuide.type = "button";
+    showGuide.className = "secondary";
+    showGuide.textContent = "Ver guía de las seis fases";
+    showGuide.setAttribute("aria-controls", guide.id);
+    showGuide.onclick = () => {
+      guide.open = true;
+      const summary = guide.querySelector("summary");
+      summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:"start"});
+    };
+    actions.append(showGuide);
+  }
+  const library = document.createElement("a");
+  library.href = "../documentos-2027/";
+  library.target = "_blank";
+  library.rel = "noopener noreferrer";
+  library.textContent = "Consultar biblioteca";
+  library.className = "retry-library";
+  actions.append(library);
+  node.append(actions);
+}
 document.querySelectorAll(".example").forEach(b=>b.onclick=()=>{$("question").value=b.textContent;$("question").focus()});
 $("form").onsubmit = event => {
   event.preventDefault();
@@ -179,7 +231,12 @@ async function sendQuestion(q, detail, previous = turns.at(-1)?.answer) {
     const data = await res.json();
     const sources = Array.isArray(data.sources) ? data.sources : [];
     if (!res.ok) {
-      appendRetry(data.error || "No se pudo responder. Intenta de nuevo.", sources, q, detail, [500,502,503,504].includes(res.status));
+      // Una cuota o un rechazo del proveedor también puede llegar como 502.
+      if (res.status >= 500 && !(data.provider_status >= 400 && data.provider_status < 500)) {
+        appendRetry("No se pudo generar una respuesta en este momento.", q, detail);
+      } else {
+        append("assistant", data.error || "No se pudo responder. Intenta de nuevo.");
+      }
     } else {
       const hasAnswer = typeof data.answer === "string" && data.answer.trim();
       const canExport = ["institutional","mixed","general"].includes(data.kind) && hasAnswer;
@@ -187,10 +244,7 @@ async function sendQuestion(q, detail, previous = turns.at(-1)?.answer) {
       if (hasAnswer) remember(q,data.answer);
     }
   } catch {
-    const ficha = window.NovaRuta?.ficha(q);
-    const message = "No se pudo conectar con el servicio de consultas. " +
-      (ficha ? "Mientras tanto, puedes consultar esta ficha del mapa.\n" + ficha.answer : "Revisa tu conexión o vuelve a intentarlo.");
-    appendRetry(message, ficha?.sources || [], q, detail, true);
+    appendRetry("No se pudo conectar con el servicio de consultas.", q, detail);
   } finally {
     busy = false;
     $("send").disabled = $("reset").disabled = false;
@@ -199,6 +253,6 @@ async function sendQuestion(q, detail, previous = turns.at(-1)?.answer) {
   }
 }
 </script>
-<script src="../ruta-2027/datos.js?v=4"></script>
-<script src="nova-ruta.js?v=4"></script>
+<script src="../ruta-2027/datos.js?v=5"></script>
+<script src="nova-ruta.js?v=5"></script>
 </body></html>

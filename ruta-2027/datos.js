@@ -1,3 +1,17 @@
+// Las claves coinciden con las citas de NOVA y los identificadores de la biblioteca.
+window.archivosUE = Object.freeze({
+  inspiration: 'documentos-2027/ManualOperativoEmprende365_Ins_V3.pdf',
+  hackathon: 'documentos-2027/ManualOperativoEmprende365_Hack_V3.pdf',
+  academy: 'documentos-2027/ManualOperativoEmAcademy.pdf',
+  bootcamp: 'documentos-2027/ManualOperativoEmprende365_BC_V3.pdf',
+  alineacion: 'documentos-2027/ManualOperativoAlineacion.pdf',
+  pasarela: 'documentos-2027/ManualOperativoPasarela.pdf',
+  moderador: 'documentos-2027/Anexo_Guion_Moderador_InspirationDays_2027.pdf',
+  planeacion: 'documentos-2027/Planeacion_Emprende365_2027.pdf',
+  rubrica: 'documentos-2027/Rubrica_Bootcamp_Consulta.pdf',
+  convocatoria: 'documentos-2027/Convocatoria_Emprende365_2027.pdf'
+});
+
 // Fuente común del mapa y de la guía local de NOVA. El id coincide con el
 // ancla del manual en documentos-2027. Planeación 2027, pp. 2 y 9–14.
 window.rutaUE = [
@@ -15,7 +29,7 @@ window.rutaUE = [
     equipo: 'Cada estudiante identifica un problema, plantea una hipótesis y define cómo medir su experimento en siete días.',
     pregunta: '¿Cómo organizo Inspiration Days 2027 en mi unidad? Incluye el guion del moderador, el reto de siete días y las evidencias.',
     recursos: [
-      ['Guion del moderador', 'documentos-2027/index.html#moderador'],
+      ['Guion del moderador', window.archivosUE.moderador],
       ['Presentación de Inspiration Days', 'PDF/Inspitation_Day.pdf']
     ]
   },
@@ -49,10 +63,10 @@ window.rutaUE = [
     equipo: 'El alumnado continúa con los proyectos del Hackathon. Tu labor es orientar a los equipos para que prueben sus propuestas y documenten sus avances.',
     pregunta: 'Soy responsable de una Unidad de Emprendimiento. ¿Qué cursos debo completar en Moodle en Emprende Academy y cómo entrego mis actividades?',
     recursos: [
-      ['Funciones del asesor en abril', 'documentos-2027/index.html#planeacion-p11'],
-      ['Contenido de los cursos', 'documentos-2027/index.html#academy-p3'],
-      ['Guía de acceso a Moodle', 'documentos-2027/index.html#academy-p4'],
-      ['Entregas en Moodle', 'documentos-2027/index.html#academy-p5']
+      ['Funciones del asesor en abril', window.archivosUE.planeacion + '#page=11'],
+      ['Contenido de los cursos', window.archivosUE.academy + '#page=3'],
+      ['Guía de acceso a Moodle', window.archivosUE.academy + '#page=4'],
+      ['Entregas en Moodle', window.archivosUE.academy + '#page=5']
     ]
   },
   {
@@ -69,7 +83,7 @@ window.rutaUE = [
     equipo: 'El equipo usa un método con al menos cinco usuarios en el formato corto, o dos métodos con al menos diez usuarios en el extendido. Presenta los ajustes y el plan de mercado en el Demo Day.',
     pregunta: 'Compara los dos formatos del Bootcamp 2027, la validación con usuarios, las evidencias y el Demo Day según el manual V3.',
     recursos: [
-      ['Rúbrica de consulta · Pendiente de validación', 'documentos-2027/index.html#rubrica'],
+      ['Rúbrica de consulta · Pendiente de validación', window.archivosUE.rubrica],
       ['Ejemplo de presentación', 'PDF/BOOTCAMP.pdf'],
       ['Vive la experiencia · Video', 'Videos/Bootcam_Tecamac.mp4']
     ]
@@ -87,7 +101,7 @@ window.rutaUE = [
     preparacion: 'Se propone recibir la lista de ganadores 15 días hábiles antes. Coordina agenda, sede y revisión de expedientes con la DDE. La sesión conserva el dictamen del Bootcamp.',
     equipo: 'El equipo expone avances y necesidades. Junto con la DDE acuerda qué hará, quién lo hará, cuándo y con qué evidencia demostrará el cumplimiento.',
     pregunta: 'Según la propuesta de Alineación DDE, ¿cómo priorizo las necesidades de cada equipo ganador y preparo la minuta de acuerdos?',
-    recursos: [['Acuerdos y compromisos', 'documentos-2027/index.html#alineacion-p7']]
+    recursos: [['Acuerdos y compromisos', window.archivosUE.alineacion + '#page=7']]
   },
   {
     id: 'pasarela', etapa: 'II', actividad: 'Encuentro con aliados estratégicos', nombre: 'Pasarela de Negocios', mes: 'Julio', verbo: 'Activa', propuesta: true,
@@ -102,7 +116,7 @@ window.rutaUE = [
     preparacion: 'Se propone que la DDE confirme aliados 20 días hábiles antes. Coordina las reuniones según las necesidades del proyecto. Registrar interés no garantiza inversión.',
     equipo: 'El equipo presenta su modelo de negocio en hasta cinco minutos, responde preguntas y acuerda con cada aliado un siguiente paso, como una mentoría o un piloto.',
     pregunta: 'Según la propuesta de Pasarela de Negocios, ¿cómo preparo a los equipos, registro las vinculaciones y doy seguimiento a los acuerdos?',
-    recursos: [['Vinculaciones y compromisos', 'documentos-2027/index.html#pasarela-p10']]
+    recursos: [['Vinculaciones y compromisos', window.archivosUE.pasarela + '#page=10']]
   }
 ];
 

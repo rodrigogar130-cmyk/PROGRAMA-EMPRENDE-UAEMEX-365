@@ -27,6 +27,9 @@ PHASES = {
     "pasarela": "Pasarela de Negocios",
 }
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre".split()
+PLAN = "documentos-2027/Planeacion_Emprende365_2027.pdf"
+CALL = "documentos-2027/Convocatoria_Emprende365_2027.pdf"
+VIDEO = "Videos/Bootcam_Tecamac.mp4"
 
 
 class StaticSite(SimpleHTTPRequestHandler):
@@ -37,8 +40,8 @@ class StaticSite(SimpleHTTPRequestHandler):
         try:
             super().copyfile(source, outputfile)
         except (BrokenPipeError, ConnectionResetError):
-            # Chromium puede cancelar la transferencia al cerrar el visor de PDF.
-            if not self.path.endswith(".pdf"):
+            # Chromium puede cancelar la transferencia al cerrar el visor.
+            if not self.path.endswith((".pdf", ".mp4")):
                 raise
 
 
@@ -57,6 +60,7 @@ class RutaUE(unittest.TestCase):
 
     def setUp(self):
         self.errors = []
+        self.mock_errors = []
         self.context = self.browser.new_context(service_workers="block")
         self.addCleanup(self.context.close)
         self.context.route("**/*", self.local_only)
@@ -67,7 +71,7 @@ class RutaUE(unittest.TestCase):
 
     def local_only(self, route):
         request = route.request
-        if request.resource_type == "media":
+        if request.resource_type == "media" and request.url != self.base + VIDEO:
             return route.abort()
         if request.url.startswith(self.base):
             return route.continue_()
@@ -76,11 +80,16 @@ class RutaUE(unittest.TestCase):
         route.abort()
 
     def check_response(self, response):
+        if (self.mock_errors and response.url.endswith("/functions/v1/emprende365-agent")
+                and response.status == self.mock_errors[0]):
+            self.mock_errors.pop(0)
+            return
         if response.status >= 400:
             self.errors.append(f"HTTP {response.status} al cargar {response.url}")
 
     def tearDown(self):
         self.assertEqual(self.errors, [])
+        self.assertEqual(self.mock_errors, [])
 
     def check_width(self):
         width = self.page.viewport_size["width"]
@@ -92,6 +101,31 @@ class RutaUE(unittest.TestCase):
         expect(selected).to_have_attribute("data-parada", key)
         expect(self.page.locator("#ue-ficha h3")).to_contain_text(PHASES[key])
         self.check_width()
+
+    def open_viewer(self, link, path, number=1):
+        tabs = len(self.context.pages)
+        link.click()
+        viewer = self.page.locator("dialog#ue-visor")
+        expect(viewer).to_be_visible()
+        expect(viewer.locator("#ue-cerrar-visor")).to_be_in_viewport()
+        expect(viewer.locator("#ue-descargar[download]")).to_have_js_property("href", self.base + path)
+        expect(viewer.locator("#ue-original")).to_have_attribute(
+            "href", re.compile(rf"^(?:{re.escape(self.base)})?{re.escape(path)}(?:#page=\d+)?$")
+        )
+        if path.endswith(".pdf"):
+            expect(viewer.locator("#ue-pagina")).to_have_value(str(number), timeout=15000)
+            expect(viewer.locator("canvas").first).to_be_visible(timeout=15000)
+            # Un canvas vacío también puede ser visible mientras carga el documento.
+            self.page.wait_for_function("""() => {
+                const pdf = document.querySelector('#ue-visor canvas');
+                if (!pdf?.width || !pdf.height) return false;
+                const ctx = document.createElement('canvas').getContext('2d');
+                ctx.drawImage(pdf, 0, 0, 64, 64);
+                const pixels = ctx.getImageData(0, 0, 64, 64).data;
+                return pixels.some((v, i) => i % 4 === 0 && v !== pixels[0]);
+            }""", timeout=15000)
+        self.assertEqual(len(self.context.pages), tabs)
+        return viewer
 
     def test_home_and_six_phases_without_case_studies(self):
         self.page.set_viewport_size({"width": 360, "height": 680})
@@ -121,7 +155,7 @@ class RutaUE(unittest.TestCase):
         expect(self.page.locator("#ue-apoyo")).not_to_contain_text("Participación estudiantil")
         expect(self.page.locator("#ue-tareas")).to_contain_text("Design Thinking, Lean, Scrum y Finanzas")
         expect(self.page.locator("#ue-tareas")).to_contain_text("Envía tus actividades en PDF")
-        expect(self.page.locator('#ue-recursos a[href$="#planeacion-p11"]')).to_be_visible()
+        expect(self.page.locator(f'#ue-recursos a[href="{PLAN}#page=11"]')).to_be_visible()
         self.page.evaluate("""localStorage.setItem('ue-2027-tareas-v1', '["academy-1","bootcamp-0"]')""")
         self.page.reload()
         expect(self.page.locator("#ue-total")).to_have_text("0 de 3")
@@ -235,13 +269,74 @@ class RutaUE(unittest.TestCase):
             with self.subTest(phase=key):
                 self.page.goto(f"{self.base}index.html#actividades/{key}")
                 self.check_phase(key)
-                url = self.page.locator("#ue-manual").evaluate("link => link.href")
-                self.assertEqual(url, f"{self.base}documentos-2027/index.html#{key}")
-                library.goto(url)
+                library.goto(f"{self.base}documentos-2027/index.html#{key}")
                 expect(library.locator("#viewer")).to_be_visible()
                 pdf = library.locator(f"#{key} .download").get_attribute("href")
                 self.assertTrue(pdf.startswith("ManualOperativo") and pdf.endswith(".pdf"))
                 expect(library.locator("#pdfFrame")).to_have_attribute("src", f"{pdf}#page=1")
+                expect(self.page.locator("#ue-manual")).to_have_attribute("href", f"documentos-2027/{pdf}")
+                for resource in self.page.locator("#ue-recursos a").all():
+                    href = resource.get_attribute("href")
+                    self.assertRegex(href, r"^(?:documentos-2027|PDF|Videos)/[^/]+\.(?:pdf|mp4)(?:#page=\d+)?$")
+                    self.assertTrue((ROOT / href.split("#")[0]).is_file(), href)
+
+    def test_viewer_page_controls_and_return_to_phase(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        for width in [1280, 360]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 720})
+                url = f"{self.base}?ancho={width}#actividades/academy"
+                self.page.goto(url)
+                task = self.page.locator("#ue-tareas input").first
+                task.check()
+                link = self.page.locator(f'#ue-recursos a[href="{PLAN}#page=11"]')
+                link.evaluate("a => a.scrollIntoView({block: 'center', behavior: 'instant'})")
+                before = self.page.evaluate("scrollY")
+                viewer = self.open_viewer(link, PLAN, 11)
+                number = viewer.locator("#ue-pagina")
+                original = viewer.locator("#ue-original")
+                expect(original).to_have_js_property("href", self.base + PLAN + "#page=11")
+                viewer.locator("#ue-siguiente-pagina").click()
+                expect(number).to_have_value("12")
+                expect(original).to_have_js_property("href", self.base + PLAN + "#page=12")
+                viewer.locator("#ue-anterior-pagina").click()
+                expect(number).to_have_value("11")
+                number.select_option("1")
+                expect(viewer.locator("#ue-anterior-pagina")).to_be_disabled()
+                if width == 360:
+                    self.page.go_back()
+                else:
+                    self.page.keyboard.press("Escape")
+                expect(viewer).to_be_hidden()
+                expect(self.page).to_have_url(url)
+                expect(link).to_be_focused()
+                expect(task).to_be_checked()
+                self.check_phase("academy")
+                self.page.wait_for_function("y => Math.abs(scrollY - y) <= 1", arg=before)
+
+    def test_viewer_manual_download_and_video(self):
+        self.page.goto(f"{self.base}index.html#actividades/bootcamp")
+        manual = self.page.locator("#ue-manual")
+        path = "documentos-2027/ManualOperativoEmprende365_BC_V3.pdf"
+        viewer = self.open_viewer(manual, path)
+        with self.page.expect_download() as download:
+            viewer.locator("#ue-descargar").click()
+        self.assertEqual(download.value.path().read_bytes(), (ROOT / path).read_bytes())
+        viewer.locator("#ue-cerrar-visor").click()
+        expect(manual).to_be_focused()
+        link = self.page.locator(f'#ue-recursos a[href="{VIDEO}"]')
+        viewer = self.open_viewer(link, VIDEO)
+        video = viewer.locator("video")
+        expect(video).to_be_visible()
+        expect(video).to_have_js_property("controls", True)
+        expect(video).to_have_js_property("paused", True)
+        expect(video).to_have_js_property("currentSrc", self.base + VIDEO)
+        if video.evaluate("""v => v.canPlayType('video/mp4; codecs="avc1.42E01E"')"""):
+            self.page.wait_for_function("document.querySelector('#ue-visor video').videoWidth > 0")
+        viewer.locator("#ue-cerrar-visor").click()
+        expect(viewer).to_be_hidden()
+        expect(link).to_be_focused()
+        self.check_phase("bootcamp")
 
     def test_map_and_calendar(self):
         for width, height in [(1440, 900), (390, 844), (320, 640)]:
@@ -309,16 +404,20 @@ class RutaUE(unittest.TestCase):
         for site in ["Ciencias de la Conducta", "Ingeniería", "Texcoco", "Temascaltepec"]:
             expect(sites.filter(has_text=site)).to_have_count(1)
 
-        pdf = "Convocatoria_Emprende365_2027.pdf"
-        file_url = f"{self.base}documentos-2027/{pdf}"
-        library = f"{self.base}documentos-2027/index.html#convocatoria-p1"
-        links = call.locator("a").evaluate_all("links => links.map(link => link.href)")
-        self.assertIn(file_url, links)
-        self.assertIn(library, links)
+        link = call.locator(f'a[href="{CALL}"]').first
+        viewer = self.open_viewer(link, CALL)
+        viewer.locator("#ue-cerrar-visor").click()
+        expect(link).to_be_focused()
+        expect(sites.first).to_be_visible()
+
+        # La biblioteca conserva su visor y su descarga independientes.
+        pdf = Path(CALL).name
+        library = call.locator('a[href="documentos-2027/index.html#convocatoria-p1"]')
+        expect(library).to_be_visible()
         with self.page.expect_event(
-            "requestfinished", predicate=lambda r: r.url == file_url and r.method == "GET"
+            "requestfinished", predicate=lambda r: r.url == self.base + CALL and r.method == "GET"
         ):
-            self.page.goto(library)
+            self.page.goto(library.evaluate("link => link.href"))
         expect(self.page.locator("#viewer")).to_be_visible()
         expect(self.page.locator("#pdfFrame")).to_have_attribute("src", f"{pdf}#page=1")
         expect(self.page.locator("#convocatoria .download")).to_have_attribute("href", pdf)
@@ -386,14 +485,12 @@ class RutaUE(unittest.TestCase):
         expect(answer).not_to_contain_text(re.compile(r"(55|45)\s*%"))
         expect(answer).not_to_contain_text(re.compile(r"huerto|simulación", re.I))
         answer.locator(".sources summary").click()
-        with self.context.expect_page() as opened:
-            answer.locator(".sources a").first.click()
-        library = opened.value
-        expect(library).to_have_url(f"{self.base}documentos-2027/index.html#convocatoria-p1")
-        expect(library.locator("#pdfFrame")).to_have_attribute(
-            "src", "Convocatoria_Emprende365_2027.pdf#page=1"
-        )
-        library.close()
+        source = answer.locator(".sources a").first
+        expect(source).to_have_attribute("href", "../documentos-2027/index.html#convocatoria-p1")
+        viewer = self.open_viewer(source, CALL)
+        viewer.locator("#ue-cerrar-visor").click()
+        expect(self.page.locator("#nova-window")).to_be_visible()
+        expect(self.page.locator("#ue-stem")).to_be_visible()
         chat.locator("#question").fill("¿Cómo se evalúa?")
         chat.locator("#question").press("Enter")
         expect(chat.locator(".assistant")).to_have_count(2)
@@ -424,6 +521,14 @@ class RutaUE(unittest.TestCase):
                 expect(replies.last.locator(".sources a").first).to_have_attribute(
                     "href", "../documentos-2027/index.html#convocatoria-p1"
                 )
+        references = self.page.locator(".assistant").last.locator(".sources")
+        references.locator("summary").click()
+        with self.context.expect_page() as opened:
+            references.locator("a").first.click()
+        library = opened.value
+        expect(library).to_have_url(f"{self.base}documentos-2027/index.html#convocatoria-p1")
+        expect(library.locator("#pdfFrame")).to_have_attribute("src", Path(CALL).name + "#page=1")
+        library.close()
         self.check_width()
 
     def test_nova_overview_and_downloads(self):
@@ -489,6 +594,63 @@ class RutaUE(unittest.TestCase):
         expect(failure).to_contain_text("Marzo · Hackathon")
         expect(failure).to_contain_text("Reintentar consulta")
         self.assertEqual(requests[1]["turns"][0]["question"], custom)
+
+    def test_nova_guide_on_provider_failure_and_retry(self):
+        # Un fallo con ocho resultados de búsqueda no debe atribuirle ocho citas a NOVA.
+        requests = []
+        self.mock_errors = [503, 504, 502]
+        replies = [
+            (503, {"provider_status": 503, "sources": [{"title": "Sin usar"}] * 8}),
+            (200, {"kind": "institutional", "answer": "Respuesta recuperada"}),
+            (504, {"provider_status": 504, "sources": [{"title": "Sin usar"}] * 8}),
+            (502, {"provider_status": 429, "error": "Cuota agotada"}),
+        ]
+
+        def agent(route):
+            requests.append(route.request.post_data_json)
+            status, data = replies.pop(0)
+            route.fulfill(status=status, json=data, headers={"Access-Control-Allow-Origin": "*"})
+
+        self.page.route("**/functions/v1/emprende365-agent", agent)
+        self.page.set_viewport_size({"width": 360, "height": 800})
+        self.page.goto(f"{self.base}index.html#actividades/hackathon")
+        self.page.locator("#ue-preguntar").click()
+        chat = self.page.frame_locator("#nova-frame")
+        question = chat.locator("#question")
+        question.fill("Crea una lista de verificación para el Hackathon")
+        chat.locator("#send").click()
+        first = chat.locator(".assistant").first
+        expect(first).to_contain_text("Guía del mapa 2027")
+        expect(first).to_contain_text("Marzo · Hackathon")
+        source = first.locator(".sources a")
+        expect(source).to_have_count(1)
+        expect(source).to_be_visible()
+        viewer = self.open_viewer(source, "documentos-2027/ManualOperativoEmprende365_Hack_V3.pdf", 2)
+        viewer.get_by_role("button", name="Volver a NOVA").click()
+        expect(viewer).to_be_hidden()
+        expect(source).to_be_focused()
+
+        retry = first.get_by_text("Reintentar consulta")
+        question.fill("Borrador")
+        retry.click()
+        expect(question).to_have_value("Borrador")
+        self.assertEqual(len(requests), 1)
+        question.fill("")
+        retry.click()
+        last = chat.locator(".assistant").last
+        expect(last).to_contain_text("Respuesta recuperada")
+        self.assertEqual(requests[0], requests[1])
+
+        question.fill("Compara el Hackathon con el Bootcamp")
+        chat.locator("#send").click()
+        last.get_by_text("Ver guía de las seis fases").click()
+        expect(last.locator(".sources")).to_have_count(0)
+        expect(chat.locator("#route-guide")).to_have_js_property("open", True)
+        self.assertEqual(len(requests[-1]["turns"]), 1)
+        question.fill("Prepara el programa del Hackathon")
+        chat.locator("#send").click()
+        expect(last).to_contain_text("Cuota agotada")
+        expect(last.locator("button")).to_have_count(0)
 
     def test_nova_draft(self):
         self.page.set_viewport_size({"width": 390, "height": 844})

@@ -11,11 +11,10 @@
     marcas = new Set(JSON.parse(localStorage.getItem(nombreClave) || '[]'));
   } catch { /* La lista también funciona en memoria si el almacenamiento está bloqueado. */ }
 
-  function enlaceExterno(nombre, url) {
+  function enlaceDeArchivo(nombre, url) {
     const enlace = document.createElement('a');
     enlace.href = url;
-    enlace.target = '_blank';
-    enlace.rel = 'noopener';
+    enlace.setAttribute('aria-haspopup', 'dialog');
     enlace.textContent = nombre;
     return enlace;
   }
@@ -103,14 +102,15 @@
     mostrarTareas(fase);
     texto('ue-evidencia', fase.evidencia);
     texto('ue-transicion', fase.siguiente);
-    porId('ue-manual').href = 'documentos-2027/index.html#' + fase.id;
+    porId('ue-manual').href = window.archivosUE[fase.id];
+    porId('ue-manual').dataset.titulo = 'Manual operativo · ' + fase.nombre;
     const formacion = fase.id === 'academy';
     texto('ue-apoyo-titulo', formacion ? 'Tu capacitación en Emprende Academy' : 'Cómo organizar ' + fase.nombre);
     texto('ue-preparacion-titulo', formacion ? 'Cursos en Moodle' : 'Preparación de la unidad');
     texto('ue-equipo-titulo', formacion ? 'Seguimiento a los equipos' : 'Participación estudiantil');
     texto('ue-preparacion', fase.preparacion);
     texto('ue-equipo', fase.equipo);
-    porId('ue-recursos').replaceChildren(...fase.recursos.map(([nombre, url]) => enlaceExterno(nombre, url)));
+    porId('ue-recursos').replaceChildren(...fase.recursos.map(([nombre, url]) => enlaceDeArchivo(nombre, url)));
     if (actualizarURL && i !== anterior && !reducida.matches && !paisaje.classList.contains('pausado')) {
       animarRecorrido(anterior, i);
       porId('ue-fase').animate([{opacity: .4, transform: 'translateY(6px)'}, {opacity: 1, transform: 'translateY(0)'}], 240);
@@ -162,7 +162,7 @@
       enlace.textContent = 'Ver fase ' + i + ' →';
       fila.append(enlace);
     } else {
-      fila.append(enlaceExterno('Planeación, p. ' + evento.pagina, 'documentos-2027/index.html#planeacion-p' + evento.pagina));
+      fila.append(enlaceDeArchivo('Planeación, p. ' + evento.pagina, window.archivosUE.planeacion + '#page=' + evento.pagina));
     }
     porId('ue-meses').append(fila);
   });
