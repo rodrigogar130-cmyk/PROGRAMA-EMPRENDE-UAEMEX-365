@@ -93,27 +93,75 @@ class RutaUE(unittest.TestCase):
         expect(self.page.locator("#ue-ficha h3")).to_contain_text(PHASES[key])
         self.check_width()
 
-    def test_home_and_case_study(self):
+    def test_home_and_six_phases_without_case_studies(self):
         self.page.set_viewport_size({"width": 360, "height": 680})
         self.page.emulate_media(reduced_motion="reduce")
         self.page.goto(self.base)
         self.page.locator("#home .ue-inicio").click()
         expect(self.page.locator("#ue-metodo-titulo")).to_be_focused()
         self.check_width()
-        self.page.locator("#metodologia .ue-ejemplo .ue-principal").click()
-        answers = set()
-        for key, name in PHASES.items():
+        expect(self.page.locator(".ue-ejemplo, #ue-caso, #ue-huerto")).to_have_count(0)
+        expect(self.page.locator("#metodologia")).not_to_contain_text("cafetería")
+        self.page.locator("#metodologia .ue-principal").click()
+        for key in PHASES:
+            self.page.locator(f'[data-parada="{key}"]').click()
             self.check_phase(key)
-            expect(self.page.locator("#ue-caso-titulo")).to_be_in_viewport()
-            expect(self.page.locator("#ue-fase-caso")).to_contain_text(name)
-            answer = self.page.locator("#ue-respuesta")
-            expect(answer).not_to_be_visible()
-            self.page.locator("#ue-caso summary").press("Enter")
-            expect(answer).to_be_visible()
-            answers.add(answer.inner_text())
-            self.page.locator("#ue-continuar").click()
-        self.assertEqual(len(answers), 6)
+            expect(self.page.locator("#ue-mapa")).not_to_contain_text(
+                re.compile(r"caso práctico|cafetería|posible respuesta", re.I)
+            )
+        self.page.locator("#ue-ver-calendario").click()
         expect(self.page.locator("#ue-calendario")).to_be_visible()
+
+    def test_academy_unit_lead_training(self):
+        # Los enlaces compartidos antes del cambio siguen abriendo la fase.
+        self.page.goto(f"{self.base}index.html#actividades/academy/caso")
+        self.check_phase("academy")
+        expect(self.page.locator("#ue-objetivo")).to_contain_text("responsables de las Unidades")
+        expect(self.page.locator("#ue-equipo-titulo")).to_contain_text("Seguimiento a los equipos")
+        expect(self.page.locator("#ue-apoyo")).not_to_contain_text("Participación estudiantil")
+        expect(self.page.locator("#ue-tareas")).to_contain_text("Design Thinking, Lean, Scrum y Finanzas")
+        expect(self.page.locator("#ue-tareas")).to_contain_text("Envía tus actividades en PDF")
+        expect(self.page.locator('#ue-recursos a[href$="#planeacion-p11"]')).to_be_visible()
+        self.page.evaluate("""localStorage.setItem('ue-2027-tareas-v1', '["academy-1","bootcamp-0"]')""")
+        self.page.reload()
+        expect(self.page.locator("#ue-total")).to_have_text("0 de 3")
+        self.page.locator("#ue-tareas input").nth(1).check()
+        self.page.reload()
+        expect(self.page.locator("#ue-total")).to_have_text("1 de 3")
+        self.page.locator("#ue-siguiente").click()
+        self.check_phase("bootcamp")
+        expect(self.page.locator("#ue-tareas input").first).to_be_checked()
+        expect(self.page.locator("#ue-equipo-titulo")).to_have_text("Participación estudiantil")
+        self.page.locator("#ue-ver-calendario").click()
+        april = self.page.locator("#ue-meses > li").nth(3)
+        for word in ["Abril", "responsable", "Moodle", "cuatro cursos"]:
+            expect(april).to_contain_text(word)
+        self.page.locator("#ue-ver-convocatoria").click()
+        expect(self.page.locator(".ue-etapas")).to_contain_text("se capacitan en Moodle")
+
+    def test_nova_academy_audience(self):
+        self.page.goto(f"{self.base}index.html#actividades/academy")
+        self.page.locator("#ue-preguntar").click()
+        chat = self.page.frame_locator("#nova-frame")
+        question = chat.locator("#question")
+        expect(question).to_have_value(re.compile("Soy responsable.*Moodle"))
+        chat.locator("#send").click()
+        reply = chat.locator(".assistant").last
+        for text in ["responsables de las Unidades", "se capacitan en Moodle", "Finanzas", "PDF"]:
+            expect(reply).to_contain_text(text)
+        expect(reply.locator(".sources a").first).to_have_attribute(
+            "href", "../documentos-2027/index.html#planeacion-p11"
+        )
+        reply.get_by_text("Ampliar respuesta").click()
+        expect(reply).to_contain_text("Seguimiento de tu capacitación")
+        for i, prompt in enumerate(["¿Los alumnos también?", "¿Quién entrega los PDF?",
+                                    "¿Los estudiantes deben entrar a Moodle?",
+                                    "¿Quién se capacita en Moddle?", "¿Qué debo hacer en Emprende Academy?"], 3):
+            question.fill(prompt)
+            question.press("Enter")
+            expect(chat.locator(".assistant")).to_have_count(i)
+            expect(reply).to_contain_text("se capacitan en Moodle")
+            expect(reply).not_to_contain_text("cafetería")
 
     def test_desktop_dropdown_and_mobile_focus(self):
         self.page.set_viewport_size({"width": 1280, "height": 780})
@@ -139,16 +187,17 @@ class RutaUE(unittest.TestCase):
         expect(self.page.locator("#ue-ficha")).to_be_focused()
         expect(self.page.locator("#ue-tareas")).to_be_in_viewport()
 
-    def test_nova_method_and_case(self):
+    def test_nova_method_without_examples(self):
         self.page.goto(f"{self.base}piloto-ai/")
         self.page.locator(".example").filter(has_text="metodología de Emprende").click()
         self.page.locator("#send").click()
         guide = self.page.locator(".assistant").last
         expect(guide).to_contain_text("cinco pasos")
-        expect(guide).to_contain_text("cafetería")
+        expect(guide).not_to_contain_text("cafetería")
         expect(guide.locator(".sources a").first).to_have_attribute("href", "../index.html#metodologia")
         guide.get_by_text("Ampliar respuesta").click()
-        expect(guide).to_contain_text("El caso práctico por fase")
+        expect(guide).to_contain_text("Tareas y evidencias por fase")
+        expect(guide).not_to_contain_text(re.compile(r"cafetería|caso práctico", re.I))
         for name in PHASES.values():
             expect(guide).to_contain_text(name)
 
@@ -278,7 +327,7 @@ class RutaUE(unittest.TestCase):
         self.assertEqual(download.value.suggested_filename, pdf)
         self.assertEqual(download.value.path().read_bytes(), (ROOT / "documentos-2027" / pdf).read_bytes())
 
-    def test_stem_and_experiment(self):
+    def test_stem_guidance_without_examples(self):
         self.page.goto(f"{self.base}index.html#actividades/stem")
         stem = self.page.locator("#ue-stem")
         expect(stem).to_be_visible()
@@ -291,16 +340,7 @@ class RutaUE(unittest.TestCase):
         expect(stem).not_to_contain_text(re.compile(r"(55|45)\s*%"))
         expect(stem.locator('a[href="documentos-2027/Convocatoria_Emprende365_2027.pdf"]')).to_be_visible()
 
-        reading = stem.get_by_role("status")
-        for soil, signal in [("humedo", "Luz apagada"), ("seco", "Luz encendida")]:
-            control = stem.locator(f'[data-suelo="{soil}"]')
-            expect(control).to_have_accessible_name(re.compile("Suelo", re.I))
-            expect(control).to_have_attribute("aria-controls", "ue-lectura")
-            control.press("Enter")
-            expect(control).to_have_attribute("aria-pressed", "true")
-            expect(stem.locator('[data-suelo][aria-pressed="true"]')).to_have_count(1)
-            expect(reading).to_be_visible()
-            expect(reading).to_contain_text(signal)
+        expect(stem).not_to_contain_text(re.compile(r"huerto|simulación|ejemplo opcional", re.I))
 
     def test_convocatoria_and_stem_navigation(self):
         for width in [1440, 390, 320]:
@@ -344,6 +384,7 @@ class RutaUE(unittest.TestCase):
                      "Adolfo López Mateos", "Garibay Kintana", "mecanismos de evaluación"]:
             expect(answer).to_contain_text(term)
         expect(answer).not_to_contain_text(re.compile(r"(55|45)\s*%"))
+        expect(answer).not_to_contain_text(re.compile(r"huerto|simulación", re.I))
         answer.locator(".sources summary").click()
         with self.context.expect_page() as opened:
             answer.locator(".sources a").first.click()
@@ -403,7 +444,8 @@ class RutaUE(unittest.TestCase):
         expect(rows.first).to_contain_text("Convocatoria y capacitación")
         expect(rows.last).to_contain_text("Impulso TUAEMéx")
         expect(rows.last).to_contain_text("premiación")
-        expect(guide.locator(".sources a")).to_have_count(6)
+        expect(rows.nth(3)).to_contain_text("se capacitan en Moodle")
+        expect(guide.locator(".sources a")).to_have_count(7)
         for button in [".word", ".excel"]:
             with self.page.expect_download() as file:
                 guide.locator(button).click()
