@@ -263,7 +263,7 @@
     enviarFase();
   }
   porId('ue-preguntar').onclick = () => consultar(fases[indice].id);
-  document.querySelectorAll('#actividades [data-consulta]').forEach(boton => {
+  document.querySelectorAll('.section.ue [data-consulta]').forEach(boton => {
     boton.onclick = () => consultar(boton.dataset.consulta);
   });
   window.addEventListener('message', e => {
@@ -273,6 +273,11 @@
       enviarFase();
     } else if (e.data?.type === 'nova:cerrar' && !panel.hidden) {
       porId('nova-close').click();
+    } else if (e.data?.type === 'nova:metodologia') {
+      porId('nova-close').click();
+      if (location.hash !== '#metodologia') history.pushState(null, '', '#metodologia');
+      abrirRuta();
+      porId('ue-metodo-titulo').focus({preventScroll: true});
     } else if (e.data?.type === 'nova:mapa') {
       const id = e.data.id;
       const i = fases.findIndex(fase => fase.id === id);

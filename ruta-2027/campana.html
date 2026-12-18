@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c4236">
+<link rel="icon" href="data:,">
+<title>¿Qué sostiene tu proyecto? · Kit de difusión · Emprende UAEMéx 365</title>
+<style>
+*{box-sizing:border-box}
+:root{--verde:#0c4236;--crema:#fff8e6;--ocre:#ffbf42;--menta:#a8dfbb;--linea:#c0cfc6;--tinta:#132e28}
+body{margin:0;font-family:'Helvetica Neue','Segoe UI','Liberation Sans',sans-serif;background:#f9f8f1;color:var(--tinta);line-height:1.46}
+h1,h2,h3,p,figure,blockquote,ol{margin:0}
+a,button{font:inherit;color:inherit;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+button{cursor:pointer;border:none;background:transparent}
+button:disabled{cursor:wait}
+:focus-visible{outline:3px solid #d4551f;outline-offset:4px}
+svg{display:block}
+.limite{width:min(1312px,91%);margin:auto}
+header{background:var(--verde);color:var(--crema)}
+nav,footer,.acciones,.fila,figcaption,.boton,.guardar,.sello{display:flex;align-items:center;gap:1rem}
+nav,footer,.fila,figcaption{justify-content:space-between}
+nav{border-bottom:1px solid #729487;padding:21px 0}
+.sello{font-size:1.17rem;letter-spacing:-.028em;font-weight:750;gap:.3rem}
+.sello b{color:var(--ocre)}
+.boton,.guardar{font-weight:700;text-decoration:none;justify-content:center;gap:.45rem;min-height:44px;text-align:center}
+.boton{border:1px solid #699081;border-radius:6px;padding:.55rem 1rem}
+.boton.oro{color:var(--verde);background:var(--ocre);border-color:transparent}
+.boton:hover{background:var(--crema);color:var(--verde)}
+.cabecera{display:grid;grid-template-columns:1.8fr 1fr;gap:2.4rem;align-items:end;padding:3.6rem 0 4.3rem}
+.antetitulo{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.cabecera .antetitulo{color:var(--menta);margin-bottom:1rem}
+h1{font-size:clamp(3.4rem,7.5vw,7.3rem);line-height:1;letter-spacing:-.064em;font-weight:750}
+h1 em{font-family:Georgia,'Noto Serif',serif;color:var(--ocre);font-weight:400;letter-spacing:-.055em}
+.cabecera aside{max-width:400px;font-size:clamp(1rem,1.5vw,1.25rem);padding-bottom:.2rem}
+.cabecera aside a{display:inline-block;margin-top:1.2em;color:var(--menta);font-size:.94em;font-weight:700}
+main{padding-top:3rem}
+h2{color:var(--verde);font-size:clamp(1.65rem,3.2vw,2.8rem);letter-spacing:-.045em;line-height:1.12}
+.fila{gap:.5rem;flex-wrap:wrap;align-items:baseline;margin-bottom:1.6rem}
+.fila p{color:#43594e;font-size:.98rem}
+#piezas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 1.5rem}
+figure .lamina{width:100%;height:auto;box-shadow:0 5px 12px -7px #17392d52;outline:1px solid #0c42361a}
+figcaption{margin-top:.5rem;gap:.5rem}
+figcaption h3{font-size:1.03rem;letter-spacing:-.024em}
+.guardar{padding:.4em .8em;font-size:.93rem;white-space:nowrap;border-radius:5px;color:var(--verde);background:#e0eee3}
+.guardar:hover{color:var(--crema);background:var(--verde)}
+#estado{color:var(--verde);margin:.9rem 0;min-height:1.5em}
+#guia{border-top:3px solid var(--verde);padding:2.5rem 0;scroll-margin-top:1rem}
+#guia h2{margin:.4rem 0 .75rem}
+.pag{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem}
+.guion{background:#f2ebd7;padding:2rem;border-left:5px solid var(--ocre)}
+#guia h3{font-size:1.32rem;letter-spacing:-.025em;color:var(--verde);line-height:1.2;margin-bottom:.7em}
+blockquote{font-family:Georgia,'Noto Serif',serif;font-size:clamp(1.18rem,1.6vw,1.5rem);line-height:1.4;letter-spacing:-.015em}
+.consejos{padding:1.4rem 0}
+.consejos ol{padding-left:1.2rem}
+.consejos li{padding-left:.3rem;margin:.6rem 0}
+.consejos li::marker{font-weight:700;color:var(--verde)}
+#guia .nota{padding:1.2rem 0;margin-bottom:1rem;max-width:85ch}
+#guia .seguimiento{display:flex;gap:2rem;align-items:center;margin-top:1.5rem;padding:1.9rem;background:var(--verde);color:var(--crema)}
+#guia .seguimiento h3{color:var(--ocre);margin-bottom:.5rem}
+.seguimiento a{display:inline-block;margin-top:1rem;font-weight:700}
+#codigo{display:block;width:130px;flex-shrink:0}
+#codigo svg{width:100%}
+footer{font-size:.95rem;padding:1.4rem 0 2rem;border-top:1px solid var(--linea)}
+@media(max-width:1100px){#piezas{grid-template-columns:repeat(2,minmax(0,1fr))}.pag{gap:1rem}.guion{padding:1.4rem}}
+@media(max-width:760px){.cabecera,.pag{grid-template-columns:auto;gap:1.4rem}.cabecera{padding:2rem 0 2.5rem}.cabecera aside{max-width:48ch}nav,footer{flex-wrap:wrap}.acciones{gap:.6rem}.boton{font-size:.92rem;padding:.4rem .7rem}.cabecera .antetitulo,.antetitulo{font-size:.72rem}.sello{font-size:1.07rem}#piezas{gap:1.7rem 1rem}.seguimiento{flex-wrap:wrap}#guia .seguimiento{padding:1.35rem;gap:1rem}.guardar{padding-inline:.45rem}.guardar span{display:none}figcaption h3{font-size:1rem}#guia{padding-top:1.5rem}.consejos{padding:0}h1{font-size:clamp(2.6rem,12.4vw,4.5rem)}main{padding-top:2rem}}
+@media(max-width:640px){#piezas{grid-template-columns:minmax(0,1fr)}.guardar span{display:inline}}
+@media(max-width:370px){.guardar span{display:none}}
+@page{size:portrait;margin:10mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:11pt}
+ .limite{width:100%}header,footer,.fila,figcaption,#estado,noscript{display:none}
+ main{padding:0}#piezas{display:block}
+ figure{display:grid;place-items:center;break-after:page;break-inside:avoid}
+ figure .lamina{width:100%;max-width:78vh;height:auto;max-height:98vh;outline:none;box-shadow:none}
+ #guia{padding:6mm 0 0;border-top-width:2pt;break-inside:avoid}
+ #guia h2{font-size:24pt}#guia h3{font-size:14pt}#guia .nota{padding:.6rem 0}
+ .pag{display:block}.guion,.consejos{padding:1.1rem}blockquote{font-size:13pt}
+ .consejos li{margin:.35em 0}#guia .seguimiento{margin:.25rem 0 0;padding:1rem;gap:1rem;flex-wrap:nowrap}#codigo{width:30mm}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="limite">
+  <nav aria-label="Acciones del kit">
+   <span class="sello">Emprende UAEMéx <b>365</b></span>
+   <div class="acciones">
+    <a href="#guia" class="boton" aria-label="Guía de uso para responsables">Guía de uso</a>
+    <button type="button" class="boton oro" id="imprimir"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg>Imprimir todo</button>
+   </div>
+  </nav>
+  <div class="cabecera">
+   <div>
+    <p class="antetitulo">Propuesta de campaña · Unidades de Emprendimiento</p>
+    <h1>¿Qué sostiene<br><em>tu proyecto?</em></h1>
+   </div>
+   <aside>
+    <p>Ayuda al alumnado a distinguir entre comercializar, trabajar por cuenta propia y construir un emprendimiento que pueda sostenerse.</p>
+    <a href="https://rodrigogar130-cmyk.github.io/PROGRAMA-EMPRENDE-UAEMEX-365/#actividades">Explorar el mapa de actividades <svg style="display:inline-block;vertical-align:middle" width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15L15 3M3 3H15V15"/></svg></a>
+   </aside>
+  </div>
+ </div>
+</header>
+<main class="limite">
+ <div class="fila">
+  <h2>Un carrusel y un cartel</h2>
+  <p>Cinco láminas en orden y un cartel independiente · PNG de 1080 × 1350 px</p>
+ </div>
+ <noscript>Activa JavaScript para ver las láminas y descargar los archivos PNG.</noscript>
+ <div id="piezas"></div>
+ <p id="estado" role="status"></p>
+ <section id="guia" aria-labelledby="titulo-guia">
+  <p class="antetitulo">Emprende UAEMéx 365 · Dirección de Desarrollo Empresarial</p>
+  <h2 id="titulo-guia">Cómo abrir la conversación</h2>
+  <p class="nota">Como responsable de una Unidad de Emprendimiento, comparte las cinco láminas en orden. Antes de presentar los servicios de la Dirección, ayuda al grupo a describir su actividad y a reconocer qué le falta para darle continuidad. Una persona puede comercializar, trabajar por cuenta propia y construir un emprendimiento al mismo tiempo.</p>
+  <div class="pag">
+   <div class="guion">
+    <h3>Guion de apertura · 30 segundos</h3>
+    <blockquote>«¿Qué sostiene su proyecto? Vender es comercializar. Trabajar por cuenta propia puede ser autoempleo. Desde ahí también se puede emprender. En Emprende UAEMéx 365 ponemos a prueba una solución y organizamos tareas, costos e ingresos para darle continuidad. Empecemos por su idea. ¿Qué necesidad identificaron y cómo saben que su propuesta ayuda?»</blockquote>
+   </div>
+   <div class="consejos">
+    <h3>Elijan qué trabajar en la ruta 365</h3>
+    <ol>
+     <li><b>Detectar una necesidad.</b> En Inspiration Days, identifiquen un problema y propongan un experimento de siete días.</li>
+     <li><b>Diseñar la solución.</b> Retomen el Hackathon para reunir habilidades, definir responsabilidades y preparar una primera versión.</li>
+     <li><b>Probar el prototipo.</b> Consulten el Bootcamp para validar la propuesta con usuarios, ajustar el modelo de negocio y documentar los cambios.</li>
+    </ol>
+    <p>En Emprende Academy, tú te capacitas en Moodle para acompañar al alumnado.</p>
+   </div>
+  </div>
+  <div class="seguimiento">
+   <div>
+    <h3>En la Muestra o el Mercado Emprendedor</h3>
+    <p>Usen el cartel para conversar con quienes compran y con quienes solo observan. Registren comentarios sin datos personales. Al cierre, pregúntales qué aprendieron, qué van a cambiar y cómo sabrán si funcionó. Acuerden quién hará la prueba y cuándo revisarán los resultados.</p>
+    <a href="https://rodrigogar130-cmyk.github.io/PROGRAMA-EMPRENDE-UAEMEX-365/#metodologia">Consultar los cinco pasos de la metodología 365 <svg style="display:inline-block;vertical-align:middle" width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15L15 3M3 3H15V15"/></svg></a>
+   </div>
+   <a id="codigo" href="https://rodrigogar130-cmyk.github.io/PROGRAMA-EMPRENDE-UAEMEX-365/#metodologia" aria-label="Abrir la metodología de Emprende UAEMéx 365"></a>
+  </div>
+ </section>
+ <footer><span>Material de orientación · Unidades de Emprendimiento</span><a href="#piezas">Volver a las láminas</a></footer>
+</main>
+<script>
+'use strict';
+const G='#0c4236', C='#fff8e6', O='#ffbf42', M='#a8dfbb';
+const codePath='M4 4h7v1H4ZM13 4h2v1H13ZM21 4h1v1H21ZM26 4h3v1H26ZM30 4h2v1H30ZM34 4h7v1H34ZM4 5h1v1H4ZM10 5h1v1H10ZM13 5h2v1H13ZM16 5h3v1H16ZM20 5h2v1H20ZM24 5h2v1H24ZM27 5h1v1H27ZM29 5h4v1H29ZM34 5h1v1H34ZM40 5h1v1H40ZM4 6h1v1H4ZM6 6h3v1H6ZM10 6h1v1H10ZM12 6h2v1H12ZM16 6h3v1H16ZM20 6h1v1H20ZM22 6h1v1H22ZM25 6h2v1H25ZM30 6h1v1H30ZM34 6h1v1H34ZM36 6h3v1H36ZM40 6h1v1H40ZM4 7h1v1H4ZM6 7h3v1H6ZM10 7h1v1H10ZM12 7h3v1H12ZM20 7h2v1H20ZM26 7h2v1H26ZM29 7h3v1H29ZM34 7h1v1H34ZM36 7h3v1H36ZM40 7h1v1H40ZM4 8h1v1H4ZM6 8h3v1H6ZM10 8h1v1H10ZM12 8h2v1H12ZM15 8h1v1H15ZM18 8h2v1H18ZM21 8h3v1H21ZM25 8h1v1H25ZM27 8h1v1H27ZM32 8h1v1H32ZM34 8h1v1H34ZM36 8h3v1H36ZM40 8h1v1H40ZM4 9h1v1H4ZM10 9h1v1H10ZM12 9h2v1H12ZM16 9h2v1H16ZM20 9h2v1H20ZM25 9h1v1H25ZM31 9h2v1H31ZM34 9h1v1H34ZM40 9h1v1H40ZM4 10h7v1H4ZM12 10h1v1H12ZM14 10h1v1H14ZM16 10h1v1H16ZM18 10h1v1H18ZM20 10h1v1H20ZM22 10h1v1H22ZM24 10h1v1H24ZM26 10h1v1H26ZM28 10h1v1H28ZM30 10h1v1H30ZM32 10h1v1H32ZM34 10h7v1H34ZM12 11h1v1H12ZM15 11h3v1H15ZM20 11h4v1H20ZM26 11h1v1H26ZM32 11h1v1H32ZM4 12h1v1H4ZM6 12h5v1H6ZM14 12h3v1H14ZM20 12h1v1H20ZM27 12h1v1H27ZM29 12h1v1H29ZM34 12h5v1H34ZM5 13h1v1H5ZM8 13h2v1H8ZM11 13h9v1H11ZM21 13h2v1H21ZM24 13h1v1H24ZM26 13h3v1H26ZM30 13h3v1H30ZM35 13h1v1H35ZM39 13h1v1H39ZM5 14h4v1H5ZM10 14h3v1H10ZM17 14h4v1H17ZM22 14h2v1H22ZM27 14h1v1H27ZM31 14h1v1H31ZM34 14h1v1H34ZM36 14h1v1H36ZM39 14h2v1H39ZM11 15h1v1H11ZM14 15h1v1H14ZM19 15h1v1H19ZM23 15h4v1H23ZM28 15h1v1H28ZM30 15h1v1H30ZM36 15h2v1H36ZM40 15h1v1H40ZM5 16h2v1H5ZM9 16h4v1H9ZM15 16h1v1H15ZM17 16h1v1H17ZM19 16h1v1H19ZM21 16h1v1H21ZM23 16h1v1H23ZM28 16h3v1H28ZM33 16h4v1H33ZM39 16h2v1H39ZM5 17h1v1H5ZM7 17h3v1H7ZM12 17h2v1H12ZM17 17h2v1H17ZM22 17h3v1H22ZM27 17h1v1H27ZM30 17h1v1H30ZM32 17h1v1H32ZM35 17h1v1H35ZM39 17h1v1H39ZM5 18h4v1H5ZM10 18h1v1H10ZM12 18h2v1H12ZM17 18h1v1H17ZM20 18h1v1H20ZM22 18h1v1H22ZM24 18h3v1H24ZM31 18h7v1H31ZM5 19h1v1H5ZM7 19h1v1H7ZM9 19h1v1H9ZM11 19h1v1H11ZM13 19h6v1H13ZM24 19h1v1H24ZM26 19h4v1H26ZM32 19h2v1H32ZM35 19h2v1H35ZM4 20h2v1H4ZM8 20h1v1H8ZM10 20h2v1H10ZM13 20h1v1H13ZM17 20h1v1H17ZM22 20h1v1H22ZM24 20h2v1H24ZM31 20h4v1H31ZM36 20h1v1H36ZM38 20h2v1H38ZM4 21h3v1H4ZM9 21h1v1H9ZM11 21h1v1H11ZM13 21h3v1H13ZM18 21h4v1H18ZM26 21h1v1H26ZM28 21h1v1H28ZM31 21h1v1H31ZM34 21h6v1H34ZM10 22h2v1H10ZM15 22h1v1H15ZM17 22h1v1H17ZM21 22h1v1H21ZM24 22h1v1H24ZM26 22h2v1H26ZM29 22h1v1H29ZM31 22h3v1H31ZM35 22h2v1H35ZM39 22h2v1H39ZM4 23h5v1H4ZM12 23h7v1H12ZM20 23h1v1H20ZM25 23h1v1H25ZM31 23h1v1H31ZM33 23h1v1H33ZM35 23h1v1H35ZM37 23h1v1H37ZM40 23h1v1H40ZM7 24h1v1H7ZM10 24h3v1H10ZM15 24h1v1H15ZM18 24h1v1H18ZM21 24h2v1H21ZM24 24h1v1H24ZM26 24h4v1H26ZM31 24h1v1H31ZM33 24h2v1H33ZM36 24h3v1H36ZM4 25h3v1H4ZM8 25h1v1H8ZM11 25h1v1H11ZM14 25h3v1H14ZM18 25h1v1H18ZM20 25h5v1H20ZM27 25h1v1H27ZM29 25h2v1H29ZM32 25h1v1H32ZM37 25h1v1H37ZM39 25h2v1H39ZM7 26h1v1H7ZM9 26h3v1H9ZM15 26h1v1H15ZM17 26h1v1H17ZM21 26h1v1H21ZM25 26h2v1H25ZM30 26h3v1H30ZM34 26h4v1H34ZM40 26h1v1H40ZM6 27h1v1H6ZM8 27h2v1H8ZM12 27h1v1H12ZM15 27h2v1H15ZM21 27h2v1H21ZM26 27h1v1H26ZM29 27h3v1H29ZM33 27h4v1H33ZM40 27h1v1H40ZM6 28h3v1H6ZM10 28h6v1H10ZM17 28h1v1H17ZM20 28h1v1H20ZM23 28h1v1H23ZM27 28h1v1H27ZM29 28h1v1H29ZM33 28h1v1H33ZM35 28h1v1H35ZM38 28h2v1H38ZM4 29h6v1H4ZM12 29h2v1H12ZM16 29h2v1H16ZM19 29h1v1H19ZM22 29h1v1H22ZM24 29h2v1H24ZM27 29h2v1H27ZM30 29h1v1H30ZM32 29h2v1H32ZM35 29h1v1H35ZM37 29h1v1H37ZM4 30h1v1H4ZM6 30h1v1H6ZM8 30h1v1H8ZM10 30h1v1H10ZM12 30h3v1H12ZM16 30h5v1H16ZM22 30h2v1H22ZM26 30h2v1H26ZM31 30h4v1H31ZM36 30h2v1H36ZM39 30h2v1H39ZM4 31h1v1H4ZM7 31h2v1H7ZM12 31h1v1H12ZM14 31h1v1H14ZM17 31h1v1H17ZM19 31h1v1H19ZM21 31h6v1H21ZM28 31h1v1H28ZM30 31h1v1H30ZM32 31h1v1H32ZM34 31h1v1H34ZM36 31h2v1H36ZM40 31h1v1H40ZM4 32h1v1H4ZM6 32h1v1H6ZM10 32h2v1H10ZM13 32h4v1H13ZM19 32h3v1H19ZM23 32h1v1H23ZM26 32h1v1H26ZM28 32h2v1H28ZM32 32h5v1H32ZM39 32h2v1H39ZM12 33h6v1H12ZM19 33h1v1H19ZM23 33h3v1H23ZM27 33h2v1H27ZM30 33h3v1H30ZM36 33h2v1H36ZM4 34h7v1H4ZM13 34h4v1H13ZM22 34h1v1H22ZM25 34h2v1H25ZM28 34h1v1H28ZM30 34h1v1H30ZM32 34h1v1H32ZM34 34h1v1H34ZM36 34h1v1H36ZM38 34h2v1H38ZM4 35h1v1H4ZM10 35h1v1H10ZM12 35h1v1H12ZM14 35h3v1H14ZM18 35h2v1H18ZM24 35h1v1H24ZM26 35h1v1H26ZM28 35h3v1H28ZM32 35h1v1H32ZM36 35h2v1H36ZM40 35h1v1H40ZM4 36h1v1H4ZM6 36h3v1H6ZM10 36h1v1H10ZM12 36h3v1H12ZM17 36h1v1H17ZM22 36h1v1H22ZM25 36h1v1H25ZM31 36h6v1H31ZM38 36h2v1H38ZM4 37h1v1H4ZM6 37h3v1H6ZM10 37h1v1H10ZM12 37h1v1H12ZM14 37h2v1H14ZM19 37h2v1H19ZM30 37h5v1H30ZM36 37h1v1H36ZM4 38h1v1H4ZM6 38h3v1H6ZM10 38h1v1H10ZM12 38h3v1H12ZM17 38h1v1H17ZM21 38h1v1H21ZM25 38h1v1H25ZM27 38h1v1H27ZM29 38h1v1H29ZM31 38h1v1H31ZM33 38h1v1H33ZM37 38h1v1H37ZM40 38h1v1H40ZM4 39h1v1H4ZM10 39h1v1H10ZM14 39h1v1H14ZM17 39h1v1H17ZM20 39h2v1H20ZM24 39h3v1H24ZM30 39h1v1H30ZM33 39h2v1H33ZM36 39h1v1H36ZM40 39h1v1H40ZM4 40h7v1H4ZM12 40h1v1H12ZM16 40h2v1H16ZM21 40h2v1H21ZM24 40h1v1H24ZM26 40h1v1H26ZM29 40h1v1H29ZM36 40h5v1H36Z';
+const qr='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path fill="'+G+'" d="'+codePath+'"/></svg>';
+document.getElementById('codigo').innerHTML = qr;
+const sans="'Helvetica Neue','Segoe UI','Liberation Sans',sans-serif";
+const serif="Georgia,'Noto Serif',serif";
+const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function txt(text,x,y,sz,color=G,weight=500,anchor='start',tracking=0,italic=false){
+ return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+sz+'" font-family="'+(italic?serif:sans)+'" font-weight="'+weight+'" text-anchor="'+anchor+'" letter-spacing="'+tracking+'"'+(italic?' font-style="italic"':'')+'>'+xml(text)+'</text>';
+}
+function lines(text,y,sz,step,color=G,weight=500,x=70){
+ return text.map((s,i)=>txt(s,x,y+i*step,sz,color,weight,'start',-.65)).join('');
+}
+const group=(move,content)=>'<g transform="'+move+'">'+content+'</g>';
+const path=(d,fill='none',stroke=G,w=8,other='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+other+'/>';
+const round=(x,y,w,h,r,c,stroke=G,sw=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const dot=(x,y,r,c,stroke='none',sw=8)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const star=(x,y,r,c)=>group('translate('+x+' '+y+') scale('+r/40+')',path('M0 -40Q5 -5 40 0Q5 5 0 40Q-5 5 -40 0Q-5 -5 0 -40Z',c,'none'));
+const dash=(d,col)=>path(d,'none',col,5,'stroke-dasharray="8 16"');
+function rings(x,y,r,c,n=5){
+ return Array.from({length:n},(_,i)=>dot(x,y,r+i*14,'none',c,2)).join('');
+}
+const check=(x,y,c)=>group('translate('+x+' '+y+')',path('M-19 0l13 14 25 -29','none',c,10));
+function opening(){
+ return rings(474,186,135,'#387561',7)+dash('M10 250C140 80 230 320 344 200M558 240C750 90 791 328 930 95',M)+
+ dot(475,186,175,O)+star(132,65,34,O)+star(790,235,51,C)+dot(719,97,11,M)+dot(232,270,9,C)+
+ group('rotate(-12 380 206)',path('M264 82h198v230l-16 -12 -17 12 -16 -12 -17 12 -16 -12 -17 12 -16 -12 -17 12 -17 -12 -16 12 -17 -12 -16 12Z',C)+
+ path('M297 205h130M297 230h130M297 258h66','none',G,7)+txt('$',315,178,81,G,800)+path('M378 145h45M378 165h30','none',G,7))+
+ path('M532 265Q538 175 578 145M541 206Q522 166 509 159','none',G,12)+
+ path('M552 176Q542 72 665 54Q673 157 552 176Z',M)+path('M549 182l63 -78','none',G,7)+
+ path('M539 207Q442 206 445 124Q530 120 539 207Z',M)+path('M535 205l-53 -52','none',G,7)+
+ path('M458 318L444 247H631L614 318Z',G)+path('M450 249h169','none',C,12);
+}
+function shopping(){
+ return dot(475,183,167,M)+rings(475,183,179,'#a5cbb0',3)+
+ group('translate(125 37)',path('M0 75l121 -60 125 56 -120 63z',O)+path('M0 75v142l126 66V134z',C)+
+ path('M126 134l120 -63v146l-120 66z',O)+path('M48 52l124 60v66l40 -19V91L90 30z',G)+
+ path('M28 173l40 21M28 193l25 14','none',G,7))+
+ path('M416 185h112m-34 -34l34 34 -34 34','none',G,15)+
+ path('M612 110h169l23 202H591z',O)+
+ path('M798 252l-15 -142 47 32 17 170h-43z',M)+
+ path('M653 146V92a43 43 0 0 1 86 0v54','none',G,12)+dot(653,146,10,G)+dot(739,146,10,G)+
+ dot(699,230,41,C,G,7)+check(699,230,G)+star(80,56,30,G)+star(863,77,36,G)+dot(534,296,9,G)+dot(415,72,8,G);
+}
+function work(){
+ let ticks='';
+ for(let i=0;i<12;i++)ticks+=group('rotate('+i*30+' 331 180)',path('M331 60v14','none',G,7));
+ return rings(436,182,149,'#cd8d20',5)+dash('M12 112Q144 42 246 181M595 100Q760 -1 841 147T929 207',G)+
+ dot(331,180,155,G)+dot(331,180,134,C)+ticks+path('M331 101v79l-60 35','none',G,13)+dot(331,180,15,O,G,6)+
+ group('rotate(7 608 210)',round(544,69,118,82,19,O,G,13)+round(443,111,320,194,24,M)+
+ path('M443 136q0 -25 23 -25h273q24 0 24 25v61l-160 39 -160 -39Z',G)+
+ round(585,204,38,53,6,C,G,7)+path('M470 275h83','none',G,7))+
+ star(812,256,41,C)+star(107,235,30,G)+dot(537,24,7,G);
+}
+function model(){
+ return dash('M55 231Q160 190 226 229L473 112 716 229Q795 194 879 235',C)+
+ path('M227 226L466 112 710 226ZM466 112V262','none',C,8)+
+ dot(467,121,104,O)+dot(467,121,66,'none',G,10)+check(467,121,G)+
+ dot(219,223,107,M)+dot(219,199,32,C,G,8)+path('M163 268C164 220 272 220 275 268v13H163Z',C)+
+ dot(718,223,107,C)+round(669,234,18,37,3,G,G,5)+round(708,207,18,64,3,G,G,5)+round(747,183,18,88,3,O,G,5)+
+ dot(466,262,21,M,G,5)+star(257,66,25,C)+star(672,44,33,M)+dot(841,111,8,O)+dot(91,127,10,O);
+}
+function test(){
+ return rings(457,182,159,'#75b895',4)+dot(457,175,169,O)+star(120,141,32,G)+star(812,234,44,C)+
+ group('rotate(-9 340 190)',round(229,45,237,279,11,C)+round(296,28,102,40,8,M)+
+ [116,187,258].map(y=>dot(278,y,22,G)+group('translate(278 '+y+') scale(.55)',check(0,0,C))+path('M323 '+y+'h101','none',G,9)).join(''))+
+ path('M551 76h151q48 0 48 48v66q0 46-48 46h-40l-70 58 4-58h-45q-48 0-48-46v-66q0-48 48-48Z',G)+
+ dot(568,157,12,O)+dot(626,157,12,O)+dot(684,157,12,O)+dot(751,41,10,G)+dot(180,270,10,G);
+}
+const deco=(n,c)=>[0,1,2,3,4].map(i=>dot(853+i*36,1281,i===n?10:6,i===n?c:'none',c,3)).join('');
+const mainArt=(func,y,scale=1)=>group('translate('+(540-470*scale)+' '+y+') scale('+scale+')',func());
+function header(n,ink){
+ return txt('Emprende UAEMéx 365',70,89,39,ink,750,'start',-1.25)+
+ txt(n<5?'0'+(n+1)+' / 05':'CARTEL',1010,87,n<5?34:29,ink,700,'end',1.5)+path('M70 128H1010','none',ink,2);
+}
+function foot(n,ink){
+ return path('M70 1224H1010','none',ink,2)+txt('Dirección de Desarrollo Empresarial',70,1292,34,ink,650,'start',-.55)+(n<5?deco(n,ink):star(983,1281,25,ink));
+}
+const slides=[
+ {name:'¿Vender ya es emprender?',file:'01-vender',bg:G,ink:C,draw:()=>
+ txt('¿Vender ya es',66,286,140,C,750,'start',-7)+txt('emprender?',66,428,143,O,500,'start',-6,true)+
+ mainArt(opening,470,.96)+lines(['Una venta te dice que alguien compró.'],924,50,60,C,700)+
+ lines(['¿Qué necesidad resolviste? ¿Por qué te','eligieron? ¿Cómo podrías seguir ofreciendo','esa solución?'],1011,46,60,C)},
+ {name:'Comercialización',file:'02-comercializacion',bg:C,ink:G,draw:()=>
+ txt('Comercialización',65,298,116,G,750,'start',-5.5)+mainArt(shopping,371)+
+ lines(['Cuando vendes lo que elaboras o revendes','lo que compraste, estás comercializando.'],843,46,61,G,600)+
+ lines(['Una venta por sí sola no demuestra','que tengas un modelo de negocio.'],1010,49,63,G,700)+
+ txt('¿Qué hizo que alguien te eligiera?',70,1165,47,G,500,'start',-.9,true)},
+ {name:'Autoempleo',file:'03-autoempleo',bg:O,ink:G,draw:()=>
+ txt('Autoempleo',65,299,143,G,750,'start',-6.5)+mainArt(work,361)+
+ lines(['Trabajas por tu cuenta. Tus ingresos','dependen del servicio que tú prestas.'],818,49,62,G,600)+
+ txt('¿También puedes emprender?',70,995,55,G,700,'start',-2)+
+ lines(['Sí, si construyes un modelo de negocio y','organizas el trabajo para que tu proyecto','pueda sostenerse en el tiempo.'],1058,44,54,G)},
+ {name:'Emprendimiento',file:'04-emprendimiento',bg:G,ink:C,draw:()=>
+ txt('Emprendimiento',65,296,117,C,750,'start',-5.4)+mainArt(model,360)+
+ lines(['Comprueba que resuelves una necesidad','real y construye un modelo de negocio','que pueda sostenerse.'],799,47,57,C,650)+
+ txt('Formaliza cómo trabajas',70,996,53,O,750,'start',-1.2)+
+ lines(['Define procesos, acuerda quién hace cada','tarea y lleva un registro de tus costos e','ingresos para tomar decisiones.'],1057,44,55,C)},
+ {name:'Pon tu modelo a prueba',file:'05-modelo-a-prueba',bg:M,ink:G,draw:()=>
+ txt('Pon tu modelo',66,275,126,G,750,'start',-6)+txt('a prueba',68,400,136,G,500,'start',-6,true)+
+ mainArt(test,444,.85)+lines(['Esta semana, escucha a quienes usarían tu','solución. Anota qué aprendiste y decide','qué ajuste vas a probar.'],823,45,56,G,600)+
+ round(70,985,940,204,16,G,'none',0)+txt('Descubre tu siguiente paso',111,1069,47,C,700,'start',-1.35)+
+ txt('Explora la metodología 365',111,1131,42,O,500,'start',-.7)+
+ group('translate(814 999) scale(3.911111111111111)',qr.replace('viewBox','width="45" height="45" viewBox'))},
+ {name:'Cartel de la Muestra y el Mercado',file:'06-cartel-muestra-mercado',bg:C,ink:G,draw:()=>
+ txt('MUESTRA EMPRENDEDORA   /   MERCADO EMPRENDEDOR',70,206,30,G,750,'start',1.6)+
+ txt('¿Qué aprendiste',66,337,110,G,750,'start',-5.4)+txt('de quien se fue',66,449,110,G,750,'start',-5.4)+
+ txt('sin comprar?',67,565,114,G,500,'start',-4,true)+
+ group('translate(848 499) rotate(10)',path('M-56 -37H65Q88 -37 88 -14V18Q88 40 66 40H37L7 70 5 40H-56Q-78 40 -78 19V-15Q-78 -37 -56 -37Z',O)+dot(-31,1,8,G)+dot(5,1,8,G)+dot(41,1,8,G))+
+ lines(['Prueba tu propuesta con clientes. Conversa','también con quienes se detienen a mirar.'],664,43,54,G,600)+
+ ['¿Cómo resuelves hoy esta necesidad?','¿Qué te resulta útil de esta propuesta?','¿Qué te haría dudar antes de elegirla?'].map((q,i)=>dot(104,800+i*80,31,O)+txt(i+1,104,813+i*80,37,G,700,'middle')+txt(q,163,815+i*80,43,G,600,'start',-.85)).join('')+
+ round(70,1027,940,163,14,G,'none',0)+lines(['Anota las respuestas sin datos personales.','Decidan en equipo qué van a cambiar y','cómo sabrán si funcionó.'],1074,39,45,C,600,105)}
+];
+const pieces=document.getElementById('piezas');
+const state=document.getElementById('estado');
+document.getElementById('imprimir').onclick=()=>window.print();
+async function save(slide,svg,button){
+ button.disabled=true;
+ state.textContent='Preparando la imagen…';
+ const src=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
+ try {
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve; image.onerror=reject; image.src=src;});
+  const canvas=document.createElement('canvas');
+  canvas.width=1080;canvas.height=1350;
+  canvas.getContext('2d').drawImage(image,0,0,1080,1350);
+  const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!png)throw new Error('PNG');
+  const link=document.createElement('a');
+  link.download='emprende-365-'+slide.file+'.png';
+  link.href=URL.createObjectURL(png);
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  state.textContent='Descarga preparada · '+slide.name;
+ }catch{
+  state.textContent='No se pudo generar la imagen. Vuelve a intentarlo o usa Imprimir todo.';
+  state.scrollIntoView({block:'nearest'});
+ }finally{
+  URL.revokeObjectURL(src);
+  button.disabled=false;
+ }
+}
+for(const [n,s] of slides.entries()){
+ const figure=document.createElement('figure');
+ figure.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titulo'+n+' info'+n+'" class="lamina" viewBox="0 0 1080 1350" width="1080" height="1350"><title id="titulo'+n+'">'+xml(s.name)+'</title><desc id="info'+n+'"></desc>'+round(0,0,1080,1350,0,s.bg,'none',0)+header(n,s.ink)+s.draw()+foot(n,s.ink)+'</svg>'+
+ '<figcaption><h3>'+xml(s.name)+'</h3><button type="button" class="guardar" aria-label="Descargar PNG de '+xml(s.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Descargar</span> PNG</button></figcaption>';
+ pieces.append(figure);
+ const svg=figure.querySelector('.lamina');
+ const words=Array.from(svg.querySelectorAll('text'));
+ // Limita el ancho de cada renglón cuando cambia la tipografía del sistema.
+ for(const t of words){
+  if(t.getAttribute('text-anchor')!=='start')continue;
+  const x=Number(t.getAttribute('x'));
+  let end=1010;
+  if(t.getAttribute('y')==='1292')end=805;
+  if(n===4&&x===111)end=787;
+  if(n===5&&x===105)end=980;
+  const width=t.getComputedTextLength();
+  if(width>end-x){t.setAttribute('lengthAdjust','spacingAndGlyphs');t.setAttribute('textLength',end-x);}
+ }
+ svg.querySelector('desc').textContent=words.slice(2,-1).map(t=>t.textContent).join(' ');
+ const button=figure.querySelector('button');
+ button.onclick=()=>save(s,svg,button);
+}
+</script>
+</body>
+</html>
