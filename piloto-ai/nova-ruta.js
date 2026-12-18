@@ -1,4 +1,4 @@
-import { orientarDDE } from './criterio-dde.js?v=1';
+import { orientarDDE } from './criterio-dde.js?v=2';
 
 // Comparte con el mapa los meses, los objetivos y las preguntas de la planeación.
 (() => {
@@ -24,13 +24,7 @@ import { orientarDDE } from './criterio-dde.js?v=1';
   }
 
   const convocatoria = window.convocatoriaUE;
-  const criterio = {
-    id: 'criterio', nombre: '¿Qué sostiene tu proyecto?',
-    objetivo: 'Identifica qué hace el equipo, cómo obtiene ingresos y qué necesita para darle continuidad al proyecto.',
-    pregunta: '¿Cómo distingo comercialización, autoempleo y emprendimiento para orientar a mi equipo?'
-  };
-  const views = [...phases, criterio];
-  if (convocatoria) views.push(convocatoria, convocatoria.stem);
+  const views = convocatoria ? [...phases, convocatoria, convocatoria.stem] : phases;
   const basesSource = id => source(id, 'Convocatoria Emprende UAEMéx 365 · Promoción 2027', 'convocatoria', 1);
   const academy = phases.find(phase => phase.id === 'academy');
   const academySource = id => source(id, 'Planeación 2027 · Formación del asesor en abril', 'planeacion', 11);
@@ -197,7 +191,7 @@ import { orientarDDE } from './criterio-dde.js?v=1';
     if (/\b(metodologia|cinco pasos|5 pasos)\b/.test(text) && !/\b(calendario|mes a mes|programacion|fases|ruta)\b/.test(text)) {
       const lines = [
         '### Cómo acompañar a un equipo en cinco pasos',
-        'La metodología de Emprende UAEMéx 365 orienta tu trabajo como responsable de unidad [1]. Antes de presentar los servicios, distingue con el equipo qué vende, de qué depende su ingreso y qué estructura le permitirá sostener el proyecto.',
+        'La metodología de Emprende UAEMéx 365 orienta tu trabajo como responsable de unidad [1].',
         '- **1. Detecta el interés.** Pregunta al grupo qué problema quiere investigar y quién desea continuar.',
         '- **2. Diagnostica los perfiles.** Observa quién escucha, quién propone soluciones y quién sabe medir resultados.',
         '- **3. Integra el equipo.** Combina habilidades y acuerda con cada integrante sus tareas y responsabilidades.',
@@ -381,12 +375,8 @@ import { orientarDDE } from './criterio-dde.js?v=1';
     byId('route-preparation').open = false;
     byId('route-timing').textContent = phase.preparacion || '';
     byId('route-evidence').textContent = phase.evidencia || '';
-    const conceptos = phase.id === 'criterio';
-    byId('route-preparation').hidden = conceptos;
-    mapLink(byId('route-map'), conceptos ? phases[0] : phase);
-    byId('route-current').textContent = conceptos ? 'Ver metodología 365' : 'Ver en el mapa';
-    if (conceptos) metodo(byId('route-current'));
-    else mapLink(byId('route-current'), phase);
+    mapLink(byId('route-map'), phase);
+    mapLink(byId('route-current'), phase);
     context.hidden = false;
     if (!input.value.trim() || input.value === autoDraft) {
       autoDraft = phase.pregunta;

@@ -263,7 +263,7 @@
     enviarFase();
   }
   porId('ue-preguntar').onclick = () => consultar(fases[indice].id);
-  document.querySelectorAll('.section.ue [data-consulta]').forEach(boton => {
+  document.querySelectorAll('#actividades [data-consulta]').forEach(boton => {
     boton.onclick = () => consultar(boton.dataset.consulta);
   });
   window.addEventListener('message', e => {
