@@ -30,6 +30,12 @@ MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre".split()
 PLAN = "documentos-2027/Planeacion_Emprende365_2027.pdf"
 CALL = "documentos-2027/Convocatoria_Emprende365_2027.pdf"
 VIDEO = "Videos/Bootcam_Tecamac.mp4"
+PHILOSOPHY = "Filosofía de la Dirección de Desarrollo Empresarial"
+CONTEXTUAL_TOPICS = re.compile(
+    r"autoempleo|comercializa|reventa|muestra emprendedora|mercado emprendedor|"
+    r"qué sostiene tu proyecto|de qué depende su ingreso|antes de presentar los servicios|"
+    r"criterio formativo de la DDE|filosofía de la dirección", re.I
+)
 
 
 class StaticSite(SimpleHTTPRequestHandler):
@@ -223,15 +229,18 @@ class RutaUE(unittest.TestCase):
 
     def test_nova_method_without_examples(self):
         self.page.goto(f"{self.base}piloto-ai/")
+        expect(self.page.locator("#suggest")).not_to_contain_text(CONTEXTUAL_TOPICS)
         self.page.locator(".example").filter(has_text="metodología de Emprende").click()
         self.page.locator("#send").click()
         guide = self.page.locator(".assistant").last
         expect(guide).to_contain_text("cinco pasos")
         expect(guide).not_to_contain_text("cafetería")
+        expect(guide).not_to_contain_text(CONTEXTUAL_TOPICS)
         expect(guide.locator(".sources a").first).to_have_attribute("href", "../index.html#metodologia")
         guide.get_by_text("Ampliar respuesta").click()
         expect(guide).to_contain_text("Tareas y evidencias por fase")
         expect(guide).not_to_contain_text(re.compile(r"cafetería|caso práctico", re.I))
+        expect(guide).not_to_contain_text(CONTEXTUAL_TOPICS)
         for name in PHASES.values():
             expect(guide).to_contain_text(name)
 
@@ -370,7 +379,10 @@ class RutaUE(unittest.TestCase):
     def test_method_and_checklist(self):
         self.page.emulate_media(reduced_motion="reduce")
         self.page.goto(f"{self.base}index.html#metodologia")
-        expect(self.page.locator(".ue-metodo li")).to_have_count(5)
+        method = self.page.locator("#metodologia")
+        expect(method).not_to_contain_text(CONTEXTUAL_TOPICS)
+        expect(method.locator('.ue-criterio, [data-consulta="criterio"], a[href*="campana.html"]')).to_have_count(0)
+        expect(method.locator(".ue-metodo li")).to_have_count(5)
         self.page.locator('#metodologia a[href="#actividades/bootcamp"]').press("Enter")
         self.check_phase("bootcamp")
         expect(self.page.locator("#ue-animar")).to_have_attribute("aria-label", "Reanudar animación")
@@ -652,22 +664,33 @@ class RutaUE(unittest.TestCase):
         expect(last).to_contain_text("Cuota agotada")
         expect(last.locator("button")).to_have_count(0)
 
-    def test_nova_criterio_y_transicion(self):
+    def test_nova_filosofia_contextual_y_transicion(self):
         self.page.set_viewport_size({"width": 360, "height": 800})
         self.page.goto(self.base + "index.html#metodologia")
         self.check_width()
-        expect(self.page.locator(".ue-criterio dt")).to_have_text(
-            ["Comercialización", "Autoempleo", "Emprendimiento"]
-        )
-        self.page.locator('[data-consulta="criterio"]').click()
+        self.page.locator("#nova-launcher").click()
         chat = self.page.frame_locator("#nova-frame")
+        expect(chat.locator("#suggest")).to_be_visible()
+        expect(chat.locator("#suggest")).to_contain_text("Unidad de Emprendimiento")
+        expect(chat.locator("#suggest")).not_to_contain_text(CONTEXTUAL_TOPICS)
+        expect(chat.locator("#messages")).to_be_empty()
         q = chat.locator("#question")
-        expect(q).to_have_value(re.compile("comercialización, autoempleo y emprendimiento"))
+        expect(q).to_have_value("")
+        q.fill("¿Cómo distingo comercialización, autoempleo y emprendimiento para orientar a mi equipo?")
         chat.locator("#send").click()
         reply = chat.locator(".assistant").last
         for word in ("pueden coexistir", "modelo de negocio", "costos e ingresos", "Inspiration Days"):
             expect(reply).to_contain_text(word)
-        expect(reply.locator(".sources a")).to_have_attribute("href", "../index.html#metodologia")
+        reply.locator(".sources summary").click()
+        source = reply.locator(".sources a").filter(has_text=PHILOSOPHY)
+        expect(source).to_have_attribute("href", "../ruta-2027/campana.html#guia")
+        expect(reply.locator('.sources a[href*="#metodologia"]')).to_have_count(0)
+        with self.context.expect_page() as popup:
+            source.click()
+        guide = popup.value
+        expect(guide).to_have_url(self.base + "ruta-2027/campana.html#guia")
+        expect(guide.locator("#guia")).to_be_visible()
+        guide.close()
         q.fill("Mi borrador")
         reply.get_by_role("button", name="Trabajo por mi cuenta").click()
         expect(reply).to_contain_text("a la vez emprender")
@@ -681,10 +704,29 @@ class RutaUE(unittest.TestCase):
         expect(self.page.locator("#nova-window")).to_be_hidden()
         self.page.locator("#nova-launcher").click()
         expect(q).to_have_value("Mi borrador")
-        reply.locator(".sources summary").click()
-        reply.locator(".sources a").click()
-        expect(self.page.locator(".ue-criterio")).to_be_visible()
         self.assertEqual(len(self.context.pages), 1)
+
+    def test_nova_orienta_proyectos_desde_su_actividad_actual(self):
+        for fase, actividad, claves in [
+            ("inspiration", "Nuestro proyecto consiste solo en la reventa de productos.",
+             ("comercialización", "modelo de negocio", "hipótesis")),
+            ("hackathon", "Nuestro proyecto es solo de autoempleo. Ofrecemos servicios por cuenta propia.",
+             ("autoempleo", "emprender", "costos", "ingresos")),
+        ]:
+            with self.subTest(fase=fase):
+                self.page.goto(f"{self.base}index.html?prueba={fase}#actividades")
+                self.page.locator("#nova-launcher").click()
+                chat = self.page.frame_locator("#nova-frame")
+                chat.locator("#question").fill(actividad)
+                chat.locator("#send").click()
+                reply = chat.locator(".assistant").last
+                for clave in claves:
+                    expect(reply.locator(".answer-content")).to_contain_text(clave, ignore_case=True)
+                expect(reply.locator(".sources")).to_contain_text(PHILOSOPHY)
+                reply.locator(".nova-paso a").click()
+                expect(self.page.locator("#nova-window")).to_be_hidden()
+                self.check_phase(fase)
+                self.assertEqual(len(self.context.pages), 1)
 
     def test_nova_ventas_y_validacion(self):
         self.page.goto(self.base + "piloto-ai/")
@@ -715,14 +757,20 @@ class RutaUE(unittest.TestCase):
         mercado.get_by_text("Ampliar respuesta").click()
         expect(replies.last).to_contain_text("Bitácora sugerida")
         expect(ask("¿Cómo distingo el autoempleto del emprendimiento?")).to_contain_text("Autoempleo")
-        expect(ask("¿Cómo explico la metodología de Emprende 365 a las Unidades de Emprendimiento?")).to_contain_text("cinco pasos")
+        # Cambiar de tema debe dejar atrás la filosofía aunque la pregunta
+        # empiece como una continuación de la conversación anterior.
+        pasos = ask("¿Qué sigue en la metodología de Emprende UAEMéx 365?")
+        expect(pasos).to_contain_text("cinco pasos")
+        expect(pasos).not_to_contain_text(CONTEXTUAL_TOPICS)
+        metodo = ask("¿Cómo explico la metodología de Emprende 365 a las Unidades de Emprendimiento?")
+        expect(metodo).to_contain_text("cinco pasos")
+        expect(metodo).not_to_contain_text(CONTEXTUAL_TOPICS)
+        expect(metodo.locator('.sources a[href*="campana.html"]')).to_have_count(0)
 
     def test_campana_para_responsables(self):
-        self.page.goto(self.base + "index.html#metodologia")
-        with self.context.expect_page() as popup:
-            self.page.locator('.ue-criterio a[href="ruta-2027/campana.html"]').click()
-        kit = popup.value
+        kit = self.page
         kit.set_viewport_size({"width": 320, "height": 700})
+        kit.goto(self.base + "ruta-2027/campana.html")
         expect(kit.locator("#piezas .lamina")).to_have_count(6)
         expect(kit.locator("#codigo")).to_have_attribute("href", re.compile("#metodologia$"))
         self.assertLessEqual(kit.locator("html").evaluate("el => el.scrollWidth"), 320)
@@ -732,7 +780,6 @@ class RutaUE(unittest.TestCase):
         self.assertEqual(png[1:4], b"PNG")
         self.assertEqual(int.from_bytes(png[16:20], "big"), 1080)
         self.assertEqual(int.from_bytes(png[20:24], "big"), 1350)
-        kit.close()
 
     def test_nova_draft(self):
         self.page.set_viewport_size({"width": 390, "height": 844})

@@ -68,11 +68,9 @@
   <ol id="route-steps"></ol>
   <p>Consulta la <a href="../documentos-2027/index.html#planeacion-p2" target="_blank" rel="noopener">planeación 2027</a> y confirma las fechas con la DDE.</p>
 </details>
-<section id="suggest"><div class="nova-intro"><img src="nova-avatar.svg" alt="" width="88" height="88"><h2>¡Hola! Soy NOVA 👋</h2></div><p>Te ayudo a orientar a tu equipo con la metodología de Emprende UAEMéx 365. ¿Qué necesidad atiende su proyecto y cómo lo han comprobado?</p>
+<section id="suggest"><div class="nova-intro"><img src="nova-avatar.svg" alt="" width="88" height="88"><h2>¡Hola! Soy NOVA 👋</h2></div><p>Te ayudo a planear las actividades de tu Unidad de Emprendimiento y a dar seguimiento a los equipos. ¿Qué estás preparando?</p>
 <p class="muted">Evita compartir datos personales de estudiantes o información confidencial.</p>
 <div class="actions">
-<button class="secondary example">¿Cómo distingo comercialización, autoempleo y emprendimiento?</button>
-<button class="secondary example">¿Qué registro en la Muestra Emprendedora?</button>
 <button class="secondary example">¿Cómo acompaño la Edición STEM en bachillerato?</button>
 <button class="secondary example">¿Qué establece la convocatoria 2027?</button>
 <button class="secondary example">¿Qué sedes participan y cómo me registro?</button>
@@ -138,6 +136,9 @@ function sourceHref(source) {
   const library = "/PROGRAMA-EMPRENDE-UAEMEX-365/documentos-2027/";
   if (url.pathname === "/PROGRAMA-EMPRENDE-UAEMEX-365/index.html" && url.hash === "#metodologia") {
     return "../index.html#metodologia";
+  }
+  if (url.pathname === "/PROGRAMA-EMPRENDE-UAEMEX-365/ruta-2027/campana.html" && url.hash === "#guia") {
+    return "../ruta-2027/campana.html#guia";
   }
   if (url.pathname !== library + "index.html" && url.pathname !== library) return url.href;
   const known = /^#(academy|hackathon|inspiration|planeacion|alineacion|pasarela|bootcamp|rubrica|convocatoria|moderador)(-p\d+)?$/.exec(url.hash);
@@ -268,5 +269,5 @@ async function sendQuestion(q, detail, previous = turns.at(-1)?.answer) {
 }
 </script>
 <script src="../ruta-2027/datos.js?v=5"></script>
-<script type="module" src="nova-ruta.js?v=6"></script>
+<script type="module" src="nova-ruta.js?v=7"></script>
 </body></html>

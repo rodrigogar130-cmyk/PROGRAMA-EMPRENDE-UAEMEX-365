@@ -329,23 +329,3 @@ body.sidebar-open #nova-launcher {visibility:hidden}
   .ue-bloque {padding:1rem}
   .ue-pesos span {font-size:.8rem}
 }
-
-/* Punto de partida de la conversación con estudiantes. */
-.ue-criterio {padding:clamp(18px,2vw,32px);border:var(--borde);border-radius:22px;background:var(--fondo)}
-.ue-criterio h3 {margin:.65rem 0 .45rem;font-size:clamp(1.4rem,2.2vw,1.9rem)}
-.ue-criterio p:not(.ue-ceja) {max-width:92ch}
-.ue-criterio dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
-.ue-criterio dl div {background:var(--tenue);padding:1.15rem;border-radius:15px}
-.ue-criterio dl div:last-child {background:#174c39;color:#f7fcf8}
-.ue-criterio dt {font-size:1.13rem;font-weight:800;color:var(--tinta)}
-.ue-criterio dd {margin:.38rem 0 0;font-size:.96rem}
-.ue-criterio dd:first-of-type {color:var(--verde);font-weight:700}
-.ue-criterio dl div:last-child dt {color:white}
-.ue-criterio dl div:last-child dd:first-of-type {color:#ffe29d}
-.ue-criterio details {margin:1rem 0;border-block:var(--borde);padding:.9rem 0}
-.ue-criterio summary {cursor:pointer;font-weight:750;color:var(--verde)}
-.ue-criterio details p {margin-top:.6rem}
-@media(max-width:880px) {
-  .ue-criterio dl {grid-template-columns:1fr;gap:.65rem}
-  .ue-criterio dl div {padding:.9rem}
-}
