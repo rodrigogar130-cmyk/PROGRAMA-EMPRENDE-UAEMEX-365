@@ -1,3 +1,5 @@
+import { orientarDDE } from './criterio-dde.js?v=1';
+
 // Comparte con el mapa los meses, los objetivos y las preguntas de la planeación.
 (() => {
   const phases = window.rutaUE;
@@ -22,7 +24,13 @@
   }
 
   const convocatoria = window.convocatoriaUE;
-  const views = convocatoria ? [...phases, convocatoria, convocatoria.stem] : phases;
+  const criterio = {
+    id: 'criterio', nombre: '¿Qué sostiene tu proyecto?',
+    objetivo: 'Identifica qué hace el equipo, cómo obtiene ingresos y qué necesita para darle continuidad al proyecto.',
+    pregunta: '¿Cómo distingo comercialización, autoempleo y emprendimiento para orientar a mi equipo?'
+  };
+  const views = [...phases, criterio];
+  if (convocatoria) views.push(convocatoria, convocatoria.stem);
   const basesSource = id => source(id, 'Convocatoria Emprende UAEMéx 365 · Promoción 2027', 'convocatoria', 1);
   const academy = phases.find(phase => phase.id === 'academy');
   const academySource = id => source(id, 'Planeación 2027 · Formación del asesor en abril', 'planeacion', 11);
@@ -173,6 +181,8 @@
     if (/\b20(?!27)\d\d/.test(text)) return;
     if (question === academy?.pregunta) return academyAnswer(detail);
     if (phases.some(item => item.pregunta === question)) return;
+    const orientacion = orientarDDE(question, detail, previous);
+    if (orientacion) return orientacion;
     if (asksAboutAcademy(text, previous)) return academyAnswer(detail);
     const bases = consultaBases(question, text, detail, previous);
     if (bases) return bases;
@@ -187,7 +197,7 @@
     if (/\b(metodologia|cinco pasos|5 pasos)\b/.test(text) && !/\b(calendario|mes a mes|programacion|fases|ruta)\b/.test(text)) {
       const lines = [
         '### Cómo acompañar a un equipo en cinco pasos',
-        'La metodología de Emprende 365 orienta tu trabajo como responsable de unidad [1].',
+        'La metodología de Emprende UAEMéx 365 orienta tu trabajo como responsable de unidad [1]. Antes de presentar los servicios, distingue con el equipo qué vende, de qué depende su ingreso y qué estructura le permitirá sostener el proyecto.',
         '- **1. Detecta el interés.** Pregunta al grupo qué problema quiere investigar y quién desea continuar.',
         '- **2. Diagnostica los perfiles.** Observa quién escucha, quién propone soluciones y quién sabe medir resultados.',
         '- **3. Integra el equipo.** Combina habilidades y acuerda con cada integrante sus tareas y responsabilidades.',
@@ -267,7 +277,46 @@
     }
     return {answer: lines.join('\n'), sources: [manual]};
   }
-  window.NovaRuta = {consulta, ficha};
+  window.NovaRuta = {consulta, ficha, continuar};
+
+  function metodo(link) {
+    link.href = '../index.html#metodologia';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    if (!embedded) return;
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.parent.postMessage({type: 'nova:metodologia'}, location.origin);
+    };
+  }
+
+  function continuar(node, guia, enviar) {
+    const nav = document.createElement('nav');
+    nav.className = 'nova-paso';
+    nav.setAttribute('aria-label', 'Continuar con Emprende UAEMéx 365');
+    const etapa = phases.find(fase => fase.id === guia.etapa);
+    for (const texto of guia.opciones || []) {
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'secondary';
+      boton.textContent = texto;
+      boton.onclick = () => enviar(texto);
+      nav.append(boton);
+    }
+    const siguiente = document.createElement('a');
+    if (etapa) {
+      mapLink(siguiente, etapa);
+      siguiente.textContent = 'Ver ' + etapa.nombre + ' en el mapa →';
+    } else {
+      metodo(siguiente);
+      siguiente.textContent = 'Ver la metodología de Emprende UAEMéx 365 →';
+    }
+    nav.append(siguiente);
+    for (const cita of node.querySelectorAll('.sources a[href$="#metodologia"]')) metodo(cita);
+    const contenido = node.querySelector('.answer-content');
+    contenido.after(nav);
+  }
 
   function mapLink(link, phase) {
     link.href = '../index.html#actividades/' + phase.id;
@@ -330,10 +379,14 @@
     byId('route-title').textContent = phase.mes ? phase.mes + ' · ' + phaseName(phase) : phase.nombre;
     byId('route-objective').textContent = phase.objetivo;
     byId('route-preparation').open = false;
-    byId('route-timing').textContent = phase.preparacion;
-    byId('route-evidence').textContent = phase.evidencia;
-    mapLink(byId('route-map'), phase);
-    mapLink(byId('route-current'), phase);
+    byId('route-timing').textContent = phase.preparacion || '';
+    byId('route-evidence').textContent = phase.evidencia || '';
+    const conceptos = phase.id === 'criterio';
+    byId('route-preparation').hidden = conceptos;
+    mapLink(byId('route-map'), conceptos ? phases[0] : phase);
+    byId('route-current').textContent = conceptos ? 'Ver metodología 365' : 'Ver en el mapa';
+    if (conceptos) metodo(byId('route-current'));
+    else mapLink(byId('route-current'), phase);
     context.hidden = false;
     if (!input.value.trim() || input.value === autoDraft) {
       autoDraft = phase.pregunta;

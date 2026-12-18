@@ -652,6 +652,88 @@ class RutaUE(unittest.TestCase):
         expect(last).to_contain_text("Cuota agotada")
         expect(last.locator("button")).to_have_count(0)
 
+    def test_nova_criterio_y_transicion(self):
+        self.page.set_viewport_size({"width": 360, "height": 800})
+        self.page.goto(self.base + "index.html#metodologia")
+        self.check_width()
+        expect(self.page.locator(".ue-criterio dt")).to_have_text(
+            ["Comercialización", "Autoempleo", "Emprendimiento"]
+        )
+        self.page.locator('[data-consulta="criterio"]').click()
+        chat = self.page.frame_locator("#nova-frame")
+        q = chat.locator("#question")
+        expect(q).to_have_value(re.compile("comercialización, autoempleo y emprendimiento"))
+        chat.locator("#send").click()
+        reply = chat.locator(".assistant").last
+        for word in ("pueden coexistir", "modelo de negocio", "costos e ingresos", "Inspiration Days"):
+            expect(reply).to_contain_text(word)
+        expect(reply.locator(".sources a")).to_have_attribute("href", "../index.html#metodologia")
+        q.fill("Mi borrador")
+        reply.get_by_role("button", name="Trabajo por mi cuenta").click()
+        expect(reply).to_contain_text("a la vez emprender")
+        expect(q).to_have_value("Mi borrador")
+        reply.get_by_role("button", name="Estoy construyendo un modelo de negocio").click()
+        expect(reply).to_contain_text("quién se encarga")
+        reply.get_by_role("button", name="Ya tengo un prototipo").click()
+        expect(reply).to_contain_text("Prueba tu propuesta")
+        reply.locator(".nova-paso a").click()
+        self.check_phase("bootcamp")
+        expect(self.page.locator("#nova-window")).to_be_hidden()
+        self.page.locator("#nova-launcher").click()
+        expect(q).to_have_value("Mi borrador")
+        reply.locator(".sources summary").click()
+        reply.locator(".sources a").click()
+        expect(self.page.locator(".ue-criterio")).to_be_visible()
+        self.assertEqual(len(self.context.pages), 1)
+
+    def test_nova_ventas_y_validacion(self):
+        self.page.goto(self.base + "piloto-ai/")
+        replies = self.page.locator(".assistant")
+        q = self.page.locator("#question")
+
+        def ask(text):
+            count = replies.count()
+            q.fill(text)
+            self.page.locator("#send").click()
+            expect(replies).to_have_count(count + 1)
+            expect(replies.last.locator(".answer-content")).to_contain_text("Emprende UAEMéx 365")
+            return replies.last
+
+        venta = ask("Compro productos para revender, ¿eso ya es emprender?")
+        expect(venta).to_contain_text("comercialización")
+        expect(venta).to_contain_text("modelo de negocio")
+        for pregunta in ["¿Y si las hago yo?", "¿Y si las compro?"]:
+            respuesta = ask(pregunta)
+            expect(respuesta).to_contain_text("comercialización")
+            expect(respuesta).to_contain_text("hipótesis")
+        muestra = ask("¿Es un bazar la Muestra Emprendedora?")
+        expect(muestra).to_contain_text("sin datos personales")
+        expect(muestra).to_contain_text("sin comprar")
+        expect(muestra).to_contain_text("Bootcamp")
+        expect(ask("¿Me cobran?")).to_contain_text("Confirma las condiciones")
+        mercado = ask("¿Qué aprendo en el Mercado Emprendedor?")
+        mercado.get_by_text("Ampliar respuesta").click()
+        expect(replies.last).to_contain_text("Bitácora sugerida")
+        expect(ask("¿Cómo distingo el autoempleto del emprendimiento?")).to_contain_text("Autoempleo")
+        expect(ask("¿Cómo explico la metodología de Emprende 365 a las Unidades de Emprendimiento?")).to_contain_text("cinco pasos")
+
+    def test_campana_para_responsables(self):
+        self.page.goto(self.base + "index.html#metodologia")
+        with self.context.expect_page() as popup:
+            self.page.locator('.ue-criterio a[href="ruta-2027/campana.html"]').click()
+        kit = popup.value
+        kit.set_viewport_size({"width": 320, "height": 700})
+        expect(kit.locator("#piezas .lamina")).to_have_count(6)
+        expect(kit.locator("#codigo")).to_have_attribute("href", re.compile("#metodologia$"))
+        self.assertLessEqual(kit.locator("html").evaluate("el => el.scrollWidth"), 320)
+        with kit.expect_download() as download:
+            kit.locator(".guardar").last.click()
+        png = download.value.path().read_bytes()
+        self.assertEqual(png[1:4], b"PNG")
+        self.assertEqual(int.from_bytes(png[16:20], "big"), 1080)
+        self.assertEqual(int.from_bytes(png[20:24], "big"), 1350)
+        kit.close()
+
     def test_nova_draft(self):
         self.page.set_viewport_size({"width": 390, "height": 844})
         self.page.goto(f"{self.base}index.html#actividades/bootcamp")
